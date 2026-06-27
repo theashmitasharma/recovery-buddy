@@ -1,8 +1,8 @@
-# Recovery Buddy 🌸
+# My Recovery Buddy 🌸
 
 A supportive web app for post-surgery recovery tracking and guidance.
 
-![Recovery Buddy](logos/header_gentle_bloom.svg)
+![My Recovery Buddy](logos/header_gentle_bloom.svg)
 
 ## Features
 
@@ -66,7 +66,7 @@ This app is deployed on [Streamlit Cloud](https://streamlit.io/cloud).
 
 ## Disclaimer
 
-Recovery Buddy is for informational purposes only and is not a substitute for professional medical advice, diagnosis, or treatment. Always consult your surgeon or healthcare provider with any questions about your medical condition or recovery.
+My Recovery Buddy is for informational purposes only and is not a substitute for professional medical advice, diagnosis, or treatment. Always consult your surgeon or healthcare provider with any questions about your medical condition or recovery.
 
 ## License
 

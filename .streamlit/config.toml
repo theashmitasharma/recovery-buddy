@@ -7,3 +7,9 @@ showSidebarNavigation = false
 
 [ui]
 hideTopBar = true
+
+[theme]
+# Dark green drives the checkbox check-fill and the st.progress bar fill
+primaryColor = "#2E6B2E"
+backgroundColor = "#FFFFFF"
+textColor = "#2D3A2D"

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Recovery Buddy - A supportive post-surgery recovery web app
+My Recovery Buddy - A supportive post-surgery recovery web app
 Built with Streamlit - Luxury Wellness Aesthetic
 """
 
@@ -444,10 +444,10 @@ components.html("""
       if ('serviceWorker' in window.parent.navigator) {
         window.parent.navigator.serviceWorker.register('/app/static/sw.js', {scope: '/'})
           .then(function(registration) {
-            console.log('Recovery Buddy: Service Worker registered with scope:', registration.scope);
+            console.log('My Recovery Buddy: Service Worker registered with scope:', registration.scope);
           })
           .catch(function(error) {
-            console.log('Recovery Buddy: Service Worker registration failed:', error);
+            console.log('My Recovery Buddy: Service Worker registration failed:', error);
           });
       }
     }
@@ -939,6 +939,37 @@ st.markdown("""
     }
 
     .stMultiSelect span {
+        color: #2D3A2D !important;
+    }
+
+    /* Open dropdown menu (popover is rendered OUTSIDE .stSelectbox, so target globally) */
+    div[data-baseweb="popover"],
+    ul[data-baseweb="menu"],
+    div[data-baseweb="popover"] ul {
+        background: #FFFFFF !important;
+    }
+
+    ul[data-baseweb="menu"] li,
+    li[role="option"] {
+        background: #FFFFFF !important;
+        color: #2D3A2D !important;
+    }
+
+    ul[data-baseweb="menu"] li:hover,
+    li[role="option"]:hover,
+    li[role="option"][aria-selected="true"] {
+        background: #E8F0E8 !important;
+        color: #2D3A2D !important;
+    }
+
+    /* Date picker calendar popover */
+    div[data-baseweb="calendar"],
+    div[data-baseweb="calendar"] div {
+        background: #FFFFFF !important;
+        color: #2D3A2D !important;
+    }
+
+    div[data-baseweb="calendar"] button {
         color: #2D3A2D !important;
     }
 
@@ -2029,25 +2060,6 @@ st.markdown("""
         padding-bottom: 100px !important;
     }
 
-    /* Dark mode bottom nav */
-    .dark-mode .bottom-nav {
-        background: linear-gradient(180deg, #1E1E1E 0%, #121212 100%);
-        border-top: 1px solid #333333;
-        box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.3);
-    }
-
-    .dark-mode .bottom-nav-label {
-        color: #888888;
-    }
-
-    .dark-mode .bottom-nav-item.active .bottom-nav-label {
-        color: #A8C5A8;
-    }
-
-    .dark-mode .bottom-nav-item:hover {
-        background: rgba(168, 197, 168, 0.1);
-    }
-
     /* Hide default Streamlit bottom padding */
     .stApp > header + div {
         padding-bottom: 80px;
@@ -2072,18 +2084,11 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# File to store progress data
-PROGRESS_FILE = "recovery_progress.json"
+# Recovery data is stored on the user's own device (browser localStorage),
+# never on a server. This key names the entry in the browser's localStorage.
+PROGRESS_KEY = "recovery_progress"
 
 # Steps configuration
-STEPS = [
-    {"key": "welcome", "label": "Welcome", "icon": "👋"},
-    {"key": "get_info", "label": "About You", "icon": "📋"},
-    {"key": "physical_checkin", "label": "Physical", "icon": "🩺"},
-    {"key": "emotional_checkin", "label": "Emotional", "icon": "💭"},
-    {"key": "daily_tip", "label": "Tips", "icon": "💡"},
-    {"key": "complete", "label": "Complete", "icon": "✨"},
-]
 
 # Procedure categories for organized display
 PROCEDURE_CATEGORIES = {
@@ -3327,73 +3332,92 @@ EMERGENCY_INFO = {
 }
 
 
+def _get_local_storage():
+    """Return a per-session browser localStorage handle.
+
+    Created once per user session and reused so we don't render multiple
+    storage components per script run.
+    """
+    if "_local_storage" not in st.session_state:
+        from streamlit_local_storage import LocalStorage
+        st.session_state["_local_storage"] = LocalStorage()
+    return st.session_state["_local_storage"]
+
+
 def load_progress():
-    if os.path.exists(PROGRESS_FILE):
-        try:
-            with open(PROGRESS_FILE, 'r') as f:
-                return json.load(f)
-        except:
-            return {}
+    """Load this patient's recovery data from their own device.
+
+    Data is stored in the browser's localStorage and never leaves the
+    user's device — there is no server copy and no shared file.
+    """
+    try:
+        raw = _get_local_storage().getItem(PROGRESS_KEY)
+        if raw:
+            return json.loads(raw)
+    except Exception:
+        pass
     return {}
 
 
 def save_progress(data):
-    with open(PROGRESS_FILE, 'w') as f:
-        json.dump(data, f, indent=2)
+    """Persist this patient's recovery data to their own device only."""
+    try:
+        # Unique component key per write so repeated saves in one run don't collide.
+        n = st.session_state.get("_ls_save_n", 0) + 1
+        st.session_state["_ls_save_n"] = n
+        _get_local_storage().setItem(PROGRESS_KEY, json.dumps(data), key=f"ls_set_{n}")
+    except Exception:
+        pass
 
 
-def get_step_index(step_key):
-    for i, step in enumerate(STEPS):
-        if step["key"] == step_key:
-            return i
-    return 0
+# Progress photos are stored under their own device-local key (separate from the
+# main data blob) so routine saves stay small. Each photo is compressed to a
+# small thumbnail to respect the browser's localStorage budget.
+PHOTOS_KEY = "recovery_photos"
+MAX_PHOTOS = 30
 
 
-def render_progress_bar():
-    current_step = st.session_state.get('step', 'welcome')
-    current_index = get_step_index(current_step)
+def load_photos():
+    """Load saved progress photos (dict keyed by recovery day) from this device."""
+    try:
+        raw = _get_local_storage().getItem(PHOTOS_KEY)
+        if raw:
+            return json.loads(raw)
+    except Exception:
+        pass
+    return {}
 
-    # Use Streamlit columns for the progress bar
-    cols = st.columns(len(STEPS))
 
-    for i, step in enumerate(STEPS):
-        with cols[i]:
-            if i < current_index:
-                # Completed step
-                st.markdown(f"""
-                <div style="text-align: center;">
-                    <div style="width: 40px; height: 40px; border-radius: 50%;
-                         background: linear-gradient(135deg, #A8C5A8 0%, #5A7A5A 100%);
-                         color: white; display: flex; align-items: center; justify-content: center;
-                         margin: 0 auto 8px auto; font-size: 16px; font-weight: 600;">✓</div>
-                    <span style="font-size: 11px; color: #3A4A3A; font-weight: 500;">{step['label']}</span>
-                </div>
-                """, unsafe_allow_html=True)
-            elif i == current_index:
-                # Active step
-                st.markdown(f"""
-                <div style="text-align: center;">
-                    <div style="width: 44px; height: 44px; border-radius: 50%;
-                         background: linear-gradient(135deg, #F5D5DC 0%, #E8B4BC 100%);
-                         color: #2D3A2D; display: flex; align-items: center; justify-content: center;
-                         margin: 0 auto 8px auto; font-size: 18px;
-                         box-shadow: 0 4px 15px rgba(232, 180, 188, 0.4);">{step['icon']}</div>
-                    <span style="font-size: 11px; color: #2D3A2D; font-weight: 600;">{step['label']}</span>
-                </div>
-                """, unsafe_allow_html=True)
-            else:
-                # Pending step
-                st.markdown(f"""
-                <div style="text-align: center;">
-                    <div style="width: 40px; height: 40px; border-radius: 50%;
-                         background: #F5F0E8; color: #6B7B6B;
-                         display: flex; align-items: center; justify-content: center;
-                         margin: 0 auto 8px auto; font-size: 16px;">{step['icon']}</div>
-                    <span style="font-size: 11px; color: #6B7B6B; font-weight: 500;">{step['label']}</span>
-                </div>
-                """, unsafe_allow_html=True)
+def save_photos(photos):
+    """Persist progress photos to this device only (separate from main data)."""
+    try:
+        n = st.session_state.get("_ls_save_n", 0) + 1
+        st.session_state["_ls_save_n"] = n
+        _get_local_storage().setItem(PHOTOS_KEY, json.dumps(photos), key=f"ls_photos_{n}")
+    except Exception:
+        pass
 
-    st.markdown("<br>", unsafe_allow_html=True)
+
+def compress_photo(uploaded_file, max_dim=500, quality=65):
+    """Shrink an uploaded image to a small JPEG thumbnail, returned as base64.
+
+    Keeps each stored photo to roughly tens of KB so many fit in localStorage.
+    """
+    try:
+        from PIL import Image
+        import io
+        import base64
+        img = Image.open(uploaded_file).convert("RGB")
+        img.thumbnail((max_dim, max_dim))
+        buf = io.BytesIO()
+        img.save(buf, format="JPEG", quality=quality)
+        return base64.b64encode(buf.getvalue()).decode("ascii")
+    except Exception:
+        return None
+
+
+
+
 
 
 def render_bottom_nav():
@@ -3404,19 +3428,14 @@ def render_bottom_nav():
     step_to_nav = {
         "welcome": "welcome",
         "dashboard": "dashboard",
-        "get_info": "get_info",
-        "physical_checkin": "get_info",
-        "symptom_results": "get_info",
-        "emotional_checkin": "get_info",
-        "daily_tip": "get_info",
-        "complete": "get_info",
-        "mood_tracker": "mood_tracker",
-        "self_care": "mood_tracker",
+        "history": "history",
+        "mood_tracker": "history",
+        "self_care": "history",
         "settings": "settings",
         "about": "settings",
-        "surgery_resources": "dashboard",
-        "faq": "dashboard",
-        "symptom_checker": "get_info",
+        "surgery_resources": "settings",
+        "faq": "settings",
+        "symptom_checker": "settings",
         "emergency_contacts": "settings",
     }
 
@@ -3425,36 +3444,30 @@ def render_bottom_nav():
     # Add divider before navigation
     st.divider()
 
-    # Create bottom navigation with Streamlit columns
-    col1, col2, col3, col4, col5 = st.columns(5)
+    # Create bottom navigation with Streamlit columns (4 calm, text-only tabs)
+    col1, col2, col3, col4 = st.columns(4)
 
     with col1:
         btn_type = "primary" if active_nav == "welcome" else "secondary"
-        if st.button("🏠 Home", key="nav_home", use_container_width=True, type=btn_type):
+        if st.button("Home", key="nav_home", use_container_width=True, type=btn_type):
             st.session_state.step = "welcome"
             st.rerun()
 
     with col2:
         btn_type = "primary" if active_nav == "dashboard" else "secondary"
-        if st.button("📊 Progress", key="nav_progress", use_container_width=True, type=btn_type):
+        if st.button("Progress", key="nav_progress", use_container_width=True, type=btn_type):
             st.session_state.step = "dashboard"
             st.rerun()
 
     with col3:
-        btn_type = "primary" if active_nav == "get_info" else "secondary"
-        if st.button("✅ Check-in", key="nav_checkin", use_container_width=True, type=btn_type):
-            st.session_state.step = "get_info"
+        btn_type = "primary" if active_nav == "history" else "secondary"
+        if st.button("History", key="nav_history", use_container_width=True, type=btn_type):
+            st.session_state.step = "history"
             st.rerun()
 
     with col4:
-        btn_type = "primary" if active_nav == "mood_tracker" else "secondary"
-        if st.button("😊 Mood", key="nav_mood", use_container_width=True, type=btn_type):
-            st.session_state.step = "mood_tracker"
-            st.rerun()
-
-    with col5:
         btn_type = "primary" if active_nav == "settings" else "secondary"
-        if st.button("⚙️ Settings", key="nav_settings", use_container_width=True, type=btn_type):
+        if st.button("More", key="nav_settings", use_container_width=True, type=btn_type):
             st.session_state.step = "settings"
             st.rerun()
 
@@ -3491,11 +3504,12 @@ def render_header():
           <circle cx="65" cy="65" r="13" fill="#FDFBF7" stroke="#E8B4BC" stroke-width="1.5"/>
           <circle cx="65" cy="65" r="8" fill="#A8C5A8" opacity="0.6"/>
           <circle cx="65" cy="65" r="4" fill="#5A7A5A" opacity="0.4"/>
-          <!-- Text: Recovery Buddy - larger -->
-          <text x="145" y="62" font-family="Georgia, serif" font-size="48" font-weight="600" fill="#5A7A5A">Recovery</text>
-          <text x="370" y="62" font-family="Georgia, serif" font-size="48" font-weight="600" fill="#8FB58F">Buddy</text>
-          <!-- Tagline - larger -->
-          <text x="145" y="100" font-family="Arial, sans-serif" font-size="16" fill="#8B9B8B">Bloom through your recovery journey</text>
+          <!-- Text: My Recovery Buddy -->
+          <text x="135" y="60" font-family="Georgia, serif" font-size="34" font-weight="600">
+            <tspan fill="#C99DA6">My </tspan><tspan fill="#5A7A5A">Recovery</tspan><tspan fill="#8FB58F"> Buddy</tspan>
+          </text>
+          <!-- Tagline -->
+          <text x="137" y="92" font-family="Arial, sans-serif" font-size="15" fill="#8B9B8B">Bloom through your recovery journey</text>
         </svg>
     </div>
     """, unsafe_allow_html=True)
@@ -3503,16 +3517,15 @@ def render_header():
 
 def show_terms_of_service():
     """Display Terms of Service page"""
-    render_header()
 
     st.markdown("""
     <div class="legal-page">
         <h1>Terms of Service</h1>
 
-        <p>Welcome to Recovery Buddy. By using this application, you agree to the following terms and conditions.</p>
+        <p>Welcome to My Recovery Buddy. By using this application, you agree to the following terms and conditions.</p>
 
         <h2>1. Informational Purpose Only</h2>
-        <p>Recovery Buddy is designed for informational and educational purposes only. The content provided in this app is intended to support your post-surgery recovery journey by offering general guidance, tracking tools, and emotional support resources.</p>
+        <p>My Recovery Buddy is designed for informational and educational purposes only. The content provided in this app is intended to support your post-surgery recovery journey by offering general guidance, tracking tools, and emotional support resources.</p>
 
         <h2>2. Not Medical Advice</h2>
         <p>This app does not provide medical advice, diagnosis, or treatment. The information presented should never replace professional medical guidance. Always consult your surgeon, physician, or qualified healthcare provider with any questions about your medical condition, recovery progress, or treatment plan.</p>
@@ -3521,7 +3534,7 @@ def show_terms_of_service():
         <p>Users must be 18 years of age or older to use this app. Users under 18 may use this app only with parental or guardian consent and supervision.</p>
 
         <h2>4. Limitation of Liability</h2>
-        <p>Recovery Buddy, its creators, and affiliates are not liable for any decisions, actions, or outcomes based on information provided within this app. You assume full responsibility for how you use the information and tools provided.</p>
+        <p>My Recovery Buddy, its creators, and affiliates are not liable for any decisions, actions, or outcomes based on information provided within this app. You assume full responsibility for how you use the information and tools provided.</p>
 
         <h2>5. No Warranties</h2>
         <p>We make no warranties or guarantees about recovery outcomes, timelines, or results. Every individual's recovery is unique and depends on many factors beyond the scope of this app.</p>
@@ -3530,7 +3543,7 @@ def show_terms_of_service():
         <p>We reserve the right to update, modify, or discontinue any features of this app at any time. These Terms of Service may also be updated periodically. Continued use of the app constitutes acceptance of any changes.</p>
 
         <h2>7. Intellectual Property</h2>
-        <p>All content, design, features, and functionality of Recovery Buddy are the intellectual property of Recovery Buddy and its creators. Users agree not to copy, reproduce, distribute, or create derivative works based on this app without express written permission.</p>
+        <p>All content, design, features, and functionality of My Recovery Buddy are the intellectual property of My Recovery Buddy and its creators. Users agree not to copy, reproduce, distribute, or create derivative works based on this app without express written permission.</p>
 
         <h2>8. User Conduct</h2>
         <p>Users agree to use this app responsibly and not attempt to reverse engineer, hack, or misuse any part of the application.</p>
@@ -3551,16 +3564,15 @@ def show_terms_of_service():
 
 def show_privacy_policy():
     """Display Privacy Policy page"""
-    render_header()
 
     st.markdown("""
     <div class="legal-page">
         <h1>Privacy Policy</h1>
 
-        <p>Your privacy is important to us. This Privacy Policy explains how Recovery Buddy handles your information.</p>
+        <p>Your privacy is important to us. This Privacy Policy explains how My Recovery Buddy handles your information.</p>
 
         <h2>1. Information We Collect</h2>
-        <p>Recovery Buddy may collect the following types of information that you voluntarily provide:</p>
+        <p>My Recovery Buddy may collect the following types of information that you voluntarily provide:</p>
         <ul>
             <li>Your name (for personalized messages)</li>
             <li>Procedure type and surgery date</li>
@@ -3571,7 +3583,7 @@ def show_privacy_policy():
         </ul>
 
         <h2>2. Local Storage Only</h2>
-        <p><strong>Your data stays on your device.</strong> All information you enter into Recovery Buddy is stored locally in your browser's storage. We do not transmit, upload, or store your personal data on external servers.</p>
+        <p><strong>Your data stays on your device.</strong> All information you enter into My Recovery Buddy is stored locally in your browser's storage. We do not transmit, upload, or store your personal data on external servers.</p>
 
         <h2>3. No Data Selling or Sharing</h2>
         <p>We do not sell, trade, rent, or share your personal information with third parties. Your recovery journey is private and stays that way.</p>
@@ -3583,18 +3595,18 @@ def show_privacy_policy():
         <p>We may collect anonymous, aggregated usage statistics (such as page views) to improve the app experience. This data cannot be used to identify individual users.</p>
 
         <h2>6. Deleting Your Data</h2>
-        <p>You have full control over your data. To delete all your Recovery Buddy data:</p>
+        <p>You have full control over your data. To delete all your My Recovery Buddy data:</p>
         <ul>
-            <li>Clear your browser's local storage/site data for this website</li>
-            <li>Use your browser's "Clear browsing data" feature</li>
-            <li>Delete the recovery_progress.json file if running locally</li>
+            <li>Use the "Delete my data" option inside the app, or</li>
+            <li>Clear your browser's local storage / site data for this app</li>
         </ul>
+        <p>Because your data lives only on this device, deleting it here removes it completely — there is no other copy.</p>
 
         <h2>7. Data Security</h2>
-        <p>Since your data is stored locally on your device, its security depends on your device's security. We recommend using a secure, password-protected device.</p>
+        <p>Your recovery data is stored only on your own device (in your browser's local storage). It never leaves your device, is never sent to a server, and we have no account system and no way to access it. Its security therefore depends on your device's security — we recommend using a secure, password-protected device.</p>
 
         <h2>8. Children's Privacy</h2>
-        <p>Recovery Buddy is not intended for use by children under 13. We do not knowingly collect information from children under 13 years of age.</p>
+        <p>My Recovery Buddy is not intended for use by children under 13. We do not knowingly collect information from children under 13 years of age.</p>
 
         <h2>9. Changes to This Policy</h2>
         <p>We may update this Privacy Policy from time to time. Any changes will be reflected on this page with an updated revision date.</p>
@@ -3615,15 +3627,14 @@ def show_privacy_policy():
 
 def show_references():
     """Display Medical References page"""
-    render_header()
 
     st.header("📚 Medical Sources & References")
 
     st.success("✅ Information compiled from board-certified medical sources")
 
-    st.write("The medical information in Recovery Buddy is compiled from the following credible healthcare sources. Always consult with your healthcare provider for personalized medical advice.")
+    st.write("The medical information in My Recovery Buddy is compiled from the following credible healthcare sources. Always consult with your healthcare provider for personalized medical advice.")
 
-    st.warning("⚠️ **Medical Disclaimer:** Recovery Buddy provides general information for educational purposes only. This app is not a substitute for professional medical advice, diagnosis, or treatment.")
+    st.warning("⚠️ **Medical Disclaimer:** My Recovery Buddy provides general information for educational purposes only. This app is not a substitute for professional medical advice, diagnosis, or treatment.")
 
     st.subheader("Our Sources")
 
@@ -3687,9 +3698,181 @@ def show_references():
             st.rerun()
 
 
+def recovery_concern_message():
+    """Return a gentle 'contact your surgeon' nudge if recent data warrants it, else None.
+
+    Intentionally conservative and non-diagnostic — it only suggests contacting the
+    provider, never interprets or advises medically.
+    """
+    pd = st.session_state.progress_data
+    name = pd.get('name', '')
+    entries = pd.get(name, {}).get('entries', []) if name else []
+    if not entries:
+        return None
+    recent = entries[-3:]
+
+    def _pain(e):
+        p = e.get('pain_level', 0)
+        return p if isinstance(p, (int, float)) else 0
+
+    last = entries[-1]
+    if _pain(last) >= 8:
+        return "Your most recent pain level is high. If it isn't improving, please contact your surgeon's office."
+    if sum(1 for e in recent if _pain(e) >= 7) >= 2:
+        return "Your pain has stayed high over your last few check-ins. Consider checking in with your surgeon."
+    if str(last.get('swelling', '')).lower() == 'severe':
+        return "You reported severe swelling recently. If it's worsening, contact your surgeon's office."
+    return None
+
+
+def build_backup():
+    """Serialize ALL on-device data (profile + photos) to a restorable JSON string."""
+    return json.dumps({
+        "app": "my-recovery-buddy",
+        "version": APP_VERSION,
+        "exported_at": datetime.now().strftime('%Y-%m-%d %H:%M'),
+        "progress_data": st.session_state.progress_data,
+        "photos": load_photos(),
+    }, indent=2)
+
+
+def build_meds_ics(medications):
+    """Build an .ics with a daily recurring reminder for each medication that has a time.
+
+    Returns (ics_text, count_of_timed_meds).
+    """
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//My Recovery Buddy//EN"]
+    base = datetime.now().strftime("%Y%m%d")
+    count = 0
+    for idx, m in enumerate(medications):
+        if not isinstance(m, dict):
+            continue
+        t = (m.get('time') or '').strip()
+        if not t:
+            continue
+        hhmm = None
+        for fmt in ("%I:%M %p", "%I %p", "%H:%M", "%I:%M%p"):
+            try:
+                hhmm = datetime.strptime(t.upper().replace('.', ''), fmt).strftime("%H%M%S")
+                break
+            except ValueError:
+                continue
+        if not hhmm:
+            continue
+        name = m.get('name', 'Medication')
+        dose = m.get('dose', '')
+        summary = f"Take {name}" + (f" ({dose})" if dose else "")
+        lines += [
+            "BEGIN:VEVENT",
+            f"UID:recoverybuddy-med-{idx}@local",
+            f"DTSTART:{base}T{hhmm}",
+            "RRULE:FREQ=DAILY",
+            f"SUMMARY:{summary}",
+            "DESCRIPTION:Medication reminder from My Recovery Buddy",
+            "END:VEVENT",
+        ]
+        count += 1
+    lines.append("END:VCALENDAR")
+    return "\r\n".join(lines), count
+
+
+def build_appointments_ics(appointments):
+    """Build an .ics calendar file (all-day events) for follow-up appointments."""
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//My Recovery Buddy//EN"]
+    for idx, a in enumerate(appointments):
+        d = a.get('date', '')
+        if not d:
+            continue
+        dt = d.replace('-', '')  # YYYYMMDD
+        summary = "Follow-up: " + (a.get('doctor') or 'Appointment')
+        desc = a.get('notes', '') or ''
+        if a.get('time'):
+            desc = (f"Time: {a['time']}. " + desc).strip()
+        lines += [
+            "BEGIN:VEVENT",
+            f"UID:recoverybuddy-appt-{idx}-{dt}@local",
+            f"DTSTART;VALUE=DATE:{dt}",
+            f"SUMMARY:{summary}",
+            f"DESCRIPTION:{desc}",
+            "END:VEVENT",
+        ]
+    lines.append("END:VCALENDAR")
+    return "\r\n".join(lines)
+
+
+def build_recovery_report():
+    """Build a self-contained HTML recovery summary to print or share with a surgeon/caregiver."""
+    pd = st.session_state.progress_data
+    name = pd.get('name', 'Patient')
+    age = pd.get('age', '—')
+    proc_key = pd.get('procedure', '')
+    procedure = PROCEDURES.get(proc_key, {}).get('name', proc_key) or '—'
+    surgery_date = pd.get('surgery_date', '—')
+    surgeon = pd.get('surgeon_name') or '—'
+    day = st.session_state.user_data.get('day', pd.get('day', 0))
+    entries = pd.get(name, {}).get('entries', [])
+    meds = pd.get('medications', [])
+    appts = sorted(pd.get('appointments', []), key=lambda a: a.get('date', ''))
+    questions = pd.get('questions', [])
+    generated = datetime.now().strftime('%B %d, %Y')
+
+    def esc(s):
+        return str(s).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+
+    rows_checkins = ''.join(
+        f"<tr><td>Day {esc(e.get('day', '?'))}</td><td>{esc(e.get('date', ''))}</td>"
+        f"<td>{esc(e.get('pain_level', '—'))}/10</td><td>{esc(e.get('emotional_state', '—'))}</td></tr>"
+        for e in entries
+    ) or '<tr><td colspan="4">No check-ins recorded.</td></tr>'
+
+    meds_rows = ''.join(
+        f"<li>{esc(m.get('name', ''))}"
+        + (f" — {esc(m.get('dose', ''))}" if m.get('dose') else '')
+        + (f" at {esc(m.get('time', ''))}" if m.get('time') else '')
+        + f" <em>({len(m.get('taken_dates', []))} doses logged)</em></li>"
+        for m in meds if isinstance(m, dict)
+    ) or '<li>None</li>'
+
+    appt_rows = ''.join(
+        f"<li>{esc(a.get('date', ''))}"
+        + (f" {esc(a.get('time', ''))}" if a.get('time') else '')
+        + (f" — {esc(a.get('doctor', ''))}" if a.get('doctor') else '')
+        + (f" ({esc(a.get('notes', ''))})" if a.get('notes') else '')
+        + "</li>"
+        for a in appts
+    ) or '<li>None scheduled</li>'
+
+    q_rows = ''.join(
+        f"<li>{'✓ ' if q.get('answered') else ''}{esc(q.get('text', ''))}</li>"
+        for q in questions
+    ) or '<li>None</li>'
+
+    return f"""<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>My Recovery Buddy - Report for {esc(name)}</title>
+<style>
+body{{font-family:Arial,Helvetica,sans-serif;color:#2D3A2D;max-width:760px;margin:24px auto;padding:0 16px;}}
+h1{{color:#5A7A5A;}} h2{{color:#5A7A5A;border-bottom:2px solid #E8F0E8;padding-bottom:4px;margin-top:28px;}}
+table{{width:100%;border-collapse:collapse;}} td,th{{border:1px solid #E8F0E8;padding:6px 8px;text-align:left;}}
+th{{background:#F5F0E8;}} .muted{{color:#6B7B6B;font-size:0.9em;}}
+</style></head><body>
+<h1>🌸 My Recovery Buddy — Recovery Report</h1>
+<p class="muted">Generated {generated}</p>
+<h2>Patient</h2>
+<p><strong>Name:</strong> {esc(name)} &nbsp; <strong>Age:</strong> {esc(age)}<br>
+<strong>Procedure:</strong> {esc(procedure)}<br>
+<strong>Surgery date:</strong> {esc(surgery_date)} &nbsp; <strong>Recovery day:</strong> Day {esc(day)}<br>
+<strong>Surgeon:</strong> {esc(surgeon)}</p>
+<h2>Check-in History</h2>
+<table><tr><th>Day</th><th>Date</th><th>Pain</th><th>Mood</th></tr>{rows_checkins}</table>
+<h2>Medications</h2><ul>{meds_rows}</ul>
+<h2>Follow-up Appointments</h2><ul>{appt_rows}</ul>
+<h2>Questions for Surgeon</h2><ul>{q_rows}</ul>
+<p class="muted">This report was generated by My Recovery Buddy for informational purposes only and is not a substitute for professional medical advice.</p>
+</body></html>"""
+
+
 def show_dashboard():
     """My Data - Comprehensive view of all saved recovery data"""
-    render_header()
 
     st.markdown("""
     <div class="wellness-card">
@@ -3710,9 +3893,13 @@ def show_dashboard():
     procedure_key = st.session_state.progress_data.get('procedure', '')
     procedure_name = PROCEDURES.get(procedure_key, {}).get('name', procedure_key) if procedure_key else 'Not set'
     surgery_date = st.session_state.progress_data.get('surgery_date', 'Not set')
+    age = st.session_state.progress_data.get('age', 'Not set')
+    surgeon_name = st.session_state.progress_data.get('surgeon_name') or 'Not set'
     day = st.session_state.user_data.get('day', st.session_state.progress_data.get('day', 0))
     streak = st.session_state.streak
-    total_checkins = len(st.session_state.check_in_history)
+    # Real check-in records are saved under progress_data[name]['entries'].
+    checkin_entries = st.session_state.progress_data.get(name, {}).get('entries', []) if name and name != 'Not set' else []
+    total_checkins = len(checkin_entries)
     total_journals = len([e for e in st.session_state.journal_entries.values() if e and e.strip()])
     medications = st.session_state.progress_data.get('medications', [])
 
@@ -3764,6 +3951,8 @@ def show_dashboard():
         st.markdown(f"""
         <div style="background: #FFFFFF; border: 1px solid #E8F0E8; border-radius: 12px; padding: 1.25rem;">
             <p style="margin: 0.5rem 0;"><strong>Name:</strong> {name}</p>
+            <p style="margin: 0.5rem 0;"><strong>Age:</strong> {age}</p>
+            <p style="margin: 0.5rem 0;"><strong>Surgeon:</strong> {surgeon_name}</p>
             <p style="margin: 0.5rem 0;"><strong>Procedure:</strong> {procedure_name}</p>
             <p style="margin: 0.5rem 0;"><strong>Surgery Date:</strong> {surgery_date}</p>
             <p style="margin: 0.5rem 0;"><strong>Recovery Day:</strong> Day {day}</p>
@@ -3784,27 +3973,42 @@ def show_dashboard():
 
     # ===== PAIN TREND CHART =====
     st.markdown("### 📈 Pain Trend")
-    if st.session_state.pain_history and len(st.session_state.pain_history) > 0:
+    if checkin_entries:
         import pandas as pd
+        import altair as alt
 
-        # Create dataframe for chart
-        pain_data = []
-        for entry in st.session_state.pain_history:
-            pain_data.append({
-                'Day': f"Day {entry.get('day', '?')}",
-                'Pain Level': entry.get('level', 0),
-                'Date': entry.get('date', '')
-            })
-
+        # Build a soft, on-brand area chart from real check-in records
+        pain_data = [{
+            'Day': e.get('day', 0),
+            'Pain': e.get('pain_level', 0),
+            'Date': e.get('date', '')
+        } for e in checkin_entries]
         df = pd.DataFrame(pain_data)
 
-        if len(df) > 1:
-            st.line_chart(df.set_index('Day')['Pain Level'], height=200, use_container_width=True)
-        else:
-            st.bar_chart(df.set_index('Day')['Pain Level'], height=200, use_container_width=True)
+        base = alt.Chart(df).encode(
+            x=alt.X('Day:Q', title='Recovery Day',
+                    axis=alt.Axis(labelColor='#5A7A5A', titleColor='#5A7A5A', grid=False, tickMinStep=1)),
+            y=alt.Y('Pain:Q', title='Pain (0–10)', scale=alt.Scale(domain=[0, 10]),
+                    axis=alt.Axis(labelColor='#5A7A5A', titleColor='#5A7A5A', grid=True, gridColor='#EEF3EE')),
+        )
+        area = base.mark_area(
+            interpolate='monotone',
+            line={'color': '#2E6B2E', 'strokeWidth': 3},
+            color=alt.Gradient(
+                gradient='linear',
+                stops=[alt.GradientStop(color='#FFFFFF', offset=0),
+                       alt.GradientStop(color='#A8C5A8', offset=1)],
+                x1=1, x2=1, y1=1, y2=0,
+            ),
+        )
+        points = base.mark_point(filled=True, size=70, color='#2E6B2E', opacity=1).encode(
+            tooltip=[alt.Tooltip('Day:Q'), alt.Tooltip('Pain:Q'), alt.Tooltip('Date:N')]
+        )
+        chart = (area + points).properties(height=240).configure_view(strokeWidth=0)
+        st.altair_chart(chart, use_container_width=True)
 
         # Show average
-        avg_pain = sum(e.get('level', 0) for e in st.session_state.pain_history) / len(st.session_state.pain_history)
+        avg_pain = sum(e.get('pain_level', 0) for e in checkin_entries) / len(checkin_entries)
         st.markdown(f"**Average pain level:** {avg_pain:.1f}/10")
     else:
         st.markdown("""
@@ -3817,27 +4021,25 @@ def show_dashboard():
 
     # ===== CHECK-IN HISTORY =====
     st.markdown("### 📋 Check-in History")
-    if st.session_state.check_in_history and len(st.session_state.check_in_history) > 0:
+    if checkin_entries:
         # Show all check-ins in an expandable section
-        with st.expander(f"View all {len(st.session_state.check_in_history)} check-ins", expanded=False):
-            for i, checkin in enumerate(reversed(st.session_state.check_in_history)):
+        with st.expander(f"View all {len(checkin_entries)} check-ins", expanded=False):
+            for checkin in reversed(checkin_entries):
                 checkin_day = checkin.get('day', '?')
                 checkin_date = checkin.get('date', 'Unknown date')
                 pain_level = checkin.get('pain_level', 'N/A')
-                mood = checkin.get('mood', 'N/A')
-                symptoms = checkin.get('symptoms', [])
+                mood = checkin.get('emotional_state', 'N/A')
 
                 st.markdown(f"""
                 <div style="background: #FFFFFF; border: 1px solid #E8F0E8; border-radius: 8px; padding: 1rem; margin: 0.5rem 0;">
                     <p style="font-weight: 600; color: #5A7A5A; margin: 0;">Day {checkin_day} - {checkin_date}</p>
                     <p style="margin: 0.25rem 0; color: #3D4D3D;">Pain: {pain_level}/10 • Mood: {mood}</p>
-                    {f'<p style="margin: 0.25rem 0; color: #666; font-size: 0.9rem;">Symptoms: {", ".join(symptoms)}</p>' if symptoms else ''}
                 </div>
                 """, unsafe_allow_html=True)
 
         # Show recent check-ins summary
         st.markdown("**Recent check-ins:**")
-        for entry in st.session_state.check_in_history[-5:]:
+        for entry in checkin_entries[-5:]:
             checkin_date = entry.get('date', 'Unknown')
             pain = entry.get('pain_level', 'N/A')
             st.markdown(f"• Day {entry.get('day', '?')} ({checkin_date}): Pain {pain}/10")
@@ -3880,27 +4082,195 @@ def show_dashboard():
 
     # ===== MEDICATIONS =====
     st.markdown("### 💊 Medications")
-    if medications:
-        for med in medications:
-            st.markdown(f"• {med}")
+    today_str = datetime.now().strftime('%Y-%m-%d')
+    meds_list = st.session_state.progress_data.get('medications', [])
+    # Migrate any legacy plain-string medications to structured entries.
+    _migrated = False
+    for i, m in enumerate(meds_list):
+        if isinstance(m, str):
+            meds_list[i] = {"name": m, "dose": "", "time": "", "taken_dates": []}
+            _migrated = True
+    if _migrated:
+        st.session_state.progress_data['medications'] = meds_list
+        save_progress(st.session_state.progress_data)
+
+    if meds_list:
+        for i, med in enumerate(meds_list):
+            taken_dates = med.get('taken_dates', [])
+            label = med.get('name', '')
+            if med.get('dose'):
+                label += f" · {med['dose']}"
+            if med.get('time'):
+                label += f" · {med['time']}"
+            med_col, del_col = st.columns([6, 1])
+            with med_col:
+                checked = st.checkbox(f"💊 {label}", value=(today_str in taken_dates), key=f"med_taken_{i}")
+                if checked and today_str not in taken_dates:
+                    med['taken_dates'] = taken_dates + [today_str]
+                    save_progress(st.session_state.progress_data)
+                elif not checked and today_str in taken_dates:
+                    med['taken_dates'] = [d for d in taken_dates if d != today_str]
+                    save_progress(st.session_state.progress_data)
+            with del_col:
+                if st.button("🗑️", key=f"del_med_{i}", help="Remove this medication"):
+                    st.session_state.progress_data['medications'] = [mm for j, mm in enumerate(meds_list) if j != i]
+                    save_progress(st.session_state.progress_data)
+                    st.rerun()
+        taken_today = sum(1 for m in meds_list if today_str in m.get('taken_dates', []))
+        st.caption(f"✅ {taken_today} of {len(meds_list)} taken today")
     else:
         st.markdown("""
         <div style="background: #F5F5F5; padding: 1rem; border-radius: 12px;">
-            <p style="color: #666; margin: 0;">No medications recorded. You can add medications below.</p>
+            <p style="color: #666; margin: 0;">No medications recorded. Add them below to track your doses.</p>
         </div>
         """, unsafe_allow_html=True)
 
+    _meds_ics, _meds_ct = build_meds_ics(meds_list)
+    if _meds_ct:
+        st.download_button(
+            "🔔 Add medication reminders to my calendar",
+            data=_meds_ics,
+            file_name="my_medication_reminders.ics",
+            mime="text/calendar",
+            use_container_width=True,
+        )
+
     # Add medication input
     with st.expander("➕ Add a medication"):
-        new_med = st.text_input("Medication name", key="new_medication_input", placeholder="e.g., Ibuprofen 400mg")
+        new_med = st.text_input("Medication name", key="new_medication_input", placeholder="e.g., Ibuprofen")
+        new_med_dose = st.text_input("Dose (optional)", key="new_med_dose", placeholder="e.g., 400mg")
+        new_med_time = st.text_input("Time (optional)", key="new_med_time", placeholder="e.g., 8:00 AM")
         if st.button("Add Medication", key="btn_add_med"):
             if new_med.strip():
-                if 'medications' not in st.session_state.progress_data:
-                    st.session_state.progress_data['medications'] = []
-                st.session_state.progress_data['medications'].append(new_med.strip())
-                save_progress()
+                st.session_state.progress_data.setdefault('medications', [])
+                st.session_state.progress_data['medications'].append({
+                    "name": new_med.strip(),
+                    "dose": new_med_dose.strip(),
+                    "time": new_med_time.strip(),
+                    "taken_dates": [],
+                })
+                save_progress(st.session_state.progress_data)
                 st.success(f"Added: {new_med}")
                 st.rerun()
+
+    st.markdown("<hr class='section-divider'>", unsafe_allow_html=True)
+
+    # ===== FOLLOW-UP APPOINTMENTS =====
+    st.markdown("### 📅 Follow-up Appointments")
+    appointments = sorted(st.session_state.progress_data.get('appointments', []), key=lambda a: a.get('date', ''))
+    if appointments:
+        for idx, appt in enumerate(appointments):
+            adate = appt.get('date', '')
+            atime = appt.get('time', '')
+            doctor = appt.get('doctor', '')
+            notes = appt.get('notes', '')
+            countdown = ''
+            try:
+                days_until = (datetime.strptime(adate, '%Y-%m-%d').date() - datetime.now().date()).days
+                countdown = (f"in {days_until} days" if days_until > 1 else "tomorrow" if days_until == 1
+                             else "today" if days_until == 0 else f"{abs(days_until)} days ago")
+            except (TypeError, ValueError):
+                pass
+            appt_col, del_col = st.columns([6, 1])
+            with appt_col:
+                st.markdown(f"""
+                <div style="background:#FFFFFF;border:1px solid #E8F0E8;border-radius:12px;padding:0.9rem;margin-bottom:0.4rem;">
+                    <strong>📅 {adate}{(' · ' + atime) if atime else ''}</strong>
+                    <span style="color:#5A7A5A;">{(' · ' + countdown) if countdown else ''}</span><br>
+                    <span style="color:#3D4D3D;">{doctor}{(' — ' + notes) if notes else ''}</span>
+                </div>
+                """, unsafe_allow_html=True)
+            with del_col:
+                if st.button("🗑️", key=f"del_appt_{idx}", help="Remove this appointment"):
+                    st.session_state.progress_data['appointments'] = [
+                        a for j, a in enumerate(appointments) if j != idx
+                    ]
+                    save_progress(st.session_state.progress_data)
+                    st.rerun()
+    else:
+        st.markdown("""
+        <div style="background:#F5F5F5;padding:1rem;border-radius:12px;">
+            <p style="color:#666;margin:0;">No appointments yet. Add your next follow-up below so you don't forget.</p>
+        </div>
+        """, unsafe_allow_html=True)
+
+    if appointments:
+        st.download_button(
+            "📅 Add appointments to my calendar",
+            data=build_appointments_ics(appointments),
+            file_name="my_recovery_appointments.ics",
+            mime="text/calendar",
+            use_container_width=True,
+        )
+
+    with st.expander("➕ Add an appointment"):
+        new_appt_date = st.date_input("Appointment date", key="new_appt_date")
+        new_appt_time = st.text_input("Time (optional)", key="new_appt_time", placeholder="e.g., 2:30 PM")
+        new_appt_doctor = st.text_input("Doctor / clinic", key="new_appt_doctor",
+                                        value=st.session_state.progress_data.get('surgeon_name', ''),
+                                        placeholder="e.g., Dr. Patel")
+        new_appt_notes = st.text_input("Notes (optional)", key="new_appt_notes", placeholder="e.g., suture removal")
+        if st.button("Add Appointment", key="btn_add_appt"):
+            st.session_state.progress_data.setdefault('appointments', [])
+            st.session_state.progress_data['appointments'].append({
+                'date': new_appt_date.strftime('%Y-%m-%d'),
+                'time': new_appt_time.strip(),
+                'doctor': new_appt_doctor.strip(),
+                'notes': new_appt_notes.strip(),
+            })
+            save_progress(st.session_state.progress_data)
+            st.success("Appointment added!")
+            st.rerun()
+
+    st.markdown("<hr class='section-divider'>", unsafe_allow_html=True)
+
+    # ===== QUESTIONS FOR MY SURGEON =====
+    st.markdown("### ❓ Questions for My Surgeon")
+    st.caption("Jot down questions as you think of them, then bring this list to your appointment.")
+    questions = st.session_state.progress_data.get('questions', [])
+    if questions:
+        for i, q in enumerate(questions):
+            q_col, done_col, qdel_col = st.columns([6, 1, 1])
+            with q_col:
+                style = "text-decoration:line-through;color:#9AAE9A;" if q.get('answered') else "color:#3D4D3D;"
+                st.markdown(f"<p style='{style} margin:0.4rem 0;'>• {q.get('text', '')}</p>", unsafe_allow_html=True)
+            with done_col:
+                if st.button("✓", key=f"q_done_{i}", help="Mark answered"):
+                    q['answered'] = not q.get('answered', False)
+                    save_progress(st.session_state.progress_data)
+                    st.rerun()
+            with qdel_col:
+                if st.button("🗑️", key=f"q_del_{i}", help="Remove this question"):
+                    st.session_state.progress_data['questions'] = [qq for j, qq in enumerate(questions) if j != i]
+                    save_progress(st.session_state.progress_data)
+                    st.rerun()
+    else:
+        st.markdown("""
+        <div style="background:#F5F5F5;padding:1rem;border-radius:12px;">
+            <p style="color:#666;margin:0;">No questions yet. Add anything you want to ask at your next visit.</p>
+        </div>
+        """, unsafe_allow_html=True)
+    with st.expander("➕ Add a question"):
+        new_q = st.text_input("Your question", key="new_question_input", placeholder="e.g., When can I start exercising?")
+        if st.button("Add Question", key="btn_add_question"):
+            if new_q.strip():
+                st.session_state.progress_data.setdefault('questions', [])
+                st.session_state.progress_data['questions'].append({"text": new_q.strip(), "answered": False})
+                save_progress(st.session_state.progress_data)
+                st.rerun()
+
+    st.markdown("<hr class='section-divider'>", unsafe_allow_html=True)
+
+    # ===== RECOVERY REPORT (print / share with surgeon or caregiver) =====
+    st.markdown("### 📄 Recovery Report")
+    st.caption("A clean summary you can print or share with your surgeon or a caregiver.")
+    st.download_button(
+        "📄 Download Recovery Report",
+        data=build_recovery_report(),
+        file_name="my_recovery_report.html",
+        mime="text/html",
+        use_container_width=True,
+    )
 
     st.markdown("<hr class='section-divider'>", unsafe_allow_html=True)
 
@@ -3909,8 +4279,8 @@ def show_dashboard():
     col1, col2, col3 = st.columns(3)
 
     with col1:
-        if st.button("✏️ Edit My Info", key="dash_edit", use_container_width=True):
-            st.session_state.step = 'get_info'
+        if st.button("✏️ Edit My Info", key="dash_edit", type="primary", use_container_width=True):
+            st.session_state.step = 'onboarding'
             st.rerun()
 
     with col2:
@@ -3947,10 +4317,10 @@ def show_dashboard():
                 "total_checkins": total_checkins,
                 "total_journal_entries": total_journals
             },
-            "pain_history": st.session_state.pain_history,
-            "check_in_history": st.session_state.check_in_history,
+            "check_in_history": checkin_entries,
             "journal_entries": dict(st.session_state.journal_entries),
-            "medications": medications
+            "medications": medications,
+            "appointments": st.session_state.progress_data.get('appointments', [])
         }
 
         export_json = json.dumps(export_data, indent=2)
@@ -3998,9 +4368,13 @@ def show_dashboard():
                 st.session_state.streak = 0
                 st.session_state.is_returning_user = False
 
-                # Delete local file
-                if os.path.exists(LOCAL_DATA_FILE):
-                    os.remove(LOCAL_DATA_FILE)
+                # Erase the copy on this device (browser localStorage).
+                try:
+                    n = st.session_state.get("_ls_save_n", 0) + 1
+                    st.session_state["_ls_save_n"] = n
+                    _get_local_storage().deleteItem(PROGRESS_KEY, key=f"ls_del_{n}")
+                except Exception:
+                    pass
 
                 st.session_state.show_clear_confirm = False
                 st.success("All data has been cleared.")
@@ -4011,9 +4385,8 @@ def show_dashboard():
 
 def show_about():
     """About page with app info and credits"""
-    render_header()
 
-    st.header("🌸 About Recovery Buddy")
+    st.header("🌸 About My Recovery Buddy")
 
     # Two column layout
     col_left, col_right = st.columns(2)
@@ -4025,7 +4398,7 @@ def show_about():
         st.write(f"**Medical Review Date:** {LAST_MEDICAL_REVIEW}")
 
         st.subheader("Our Mission")
-        st.write("Recovery Buddy was created to provide compassionate support during your post-surgery recovery journey. We believe everyone deserves access to helpful recovery information and emotional support.")
+        st.write("My Recovery Buddy was created to provide compassionate support during your post-surgery recovery journey. We believe everyone deserves access to helpful recovery information and emotional support.")
 
         st.subheader("Contact & Support")
         st.write("📧 **Email:** support@recoverybuddy.app")
@@ -4073,19 +4446,18 @@ def show_about():
 
     share_col1, share_col2 = st.columns(2)
     with share_col1:
-        st.success("💌 **Know someone recovering from surgery?** Share Recovery Buddy with them!")
+        st.success("💌 **Know someone recovering from surgery?** Share My Recovery Buddy with them!")
     with share_col2:
         st.info("📝 **Have feedback?** We'd love to hear from you!")
 
 
 def show_settings():
     """Settings page with data management"""
-    render_header()
 
     st.markdown("""
     <div class="wellness-card">
-        <h3>⚙️ Settings</h3>
-        <p style="color: #3D4D3D;">Manage your preferences and data.</p>
+        <h3>⚙️ More</h3>
+        <p style="color: #3D4D3D;">Your preferences, data, resources, and help — all in one place.</p>
     </div>
     """, unsafe_allow_html=True)
 
@@ -4095,10 +4467,11 @@ def show_settings():
     with col_left:
         st.markdown("#### 🎨 Appearance")
 
-        # Dark mode toggle
-        dark_mode = st.toggle("🌙 Dark Mode", value=st.session_state.dark_mode, key="settings_dark_mode")
-        if dark_mode != st.session_state.dark_mode:
-            st.session_state.dark_mode = dark_mode
+        # Larger text for easier reading (older or post-anesthesia patients)
+        large_text = st.toggle("🔠 Larger text", value=st.session_state.progress_data.get('large_text', False), key="settings_large_text")
+        if large_text != st.session_state.progress_data.get('large_text', False):
+            st.session_state.progress_data['large_text'] = large_text
+            save_progress(st.session_state.progress_data)
             st.rerun()
 
         # Celebration style
@@ -4111,8 +4484,22 @@ def show_settings():
         if celebration != st.session_state.celebration_style:
             st.session_state.celebration_style = celebration
 
-        st.markdown("#### 📱 Notifications")
-        st.markdown("*Push notifications coming soon!*")
+        st.markdown("#### 🔔 Reminders")
+        st.markdown("Add your medication and appointment reminders to your phone's calendar from the **Progress** page. (In-app push reminders arrive with the App Store version.)")
+
+        st.markdown("#### 📖 Resources & Help")
+        if st.button("🩺 Symptom Checker", key="more_symptoms", use_container_width=True):
+            st.session_state.step = 'symptom_checker'
+            st.rerun()
+        if st.button("📚 Surgery Resources", key="more_resources", use_container_width=True):
+            st.session_state.step = 'surgery_resources'
+            st.rerun()
+        if st.button("❓ FAQ", key="more_faq", use_container_width=True):
+            st.session_state.step = 'faq'
+            st.rerun()
+        if st.button("ℹ️ About My Recovery Buddy", key="more_about", use_container_width=True):
+            st.session_state.step = 'about'
+            st.rerun()
 
     with col_right:
         st.markdown("#### 🔒 Data & Privacy")
@@ -4123,12 +4510,15 @@ def show_settings():
         </div>
         """, unsafe_allow_html=True)
 
+        _settings_name = st.session_state.progress_data.get('name', '')
+        _settings_checkins = len(st.session_state.progress_data.get(_settings_name, {}).get('entries', [])) if _settings_name else 0
         st.markdown("##### Your Saved Data:")
         st.markdown(f"""
         - **Name:** {st.session_state.progress_data.get('name', 'Not set')}
         - **Procedure:** {st.session_state.progress_data.get('procedure', 'Not set')}
         - **Journal entries:** {len(st.session_state.journal_entries)}
-        - **Check-ins:** {len(st.session_state.check_in_history)}
+        - **Check-ins:** {_settings_checkins}
+        - **Appointments:** {len(st.session_state.progress_data.get('appointments', []))}
         """)
 
         st.markdown("##### Data Management:")
@@ -4154,9 +4544,13 @@ def show_settings():
                     st.session_state.streak = 0
                     st.session_state.is_returning_user = False
                     st.session_state.show_clear_confirm = False
-                    # Clear saved file
-                    if os.path.exists(PROGRESS_FILE):
-                        os.remove(PROGRESS_FILE)
+                    # Erase the copy on this device (browser localStorage).
+                    try:
+                        n = st.session_state.get("_ls_save_n", 0) + 1
+                        st.session_state["_ls_save_n"] = n
+                        _get_local_storage().deleteItem(PROGRESS_KEY, key=f"ls_del_{n}")
+                    except Exception:
+                        pass
                     st.success("✅ All data cleared!")
                     st.rerun()
                 st.markdown('</div>', unsafe_allow_html=True)
@@ -4165,11 +4559,44 @@ def show_settings():
                     st.session_state.show_clear_confirm = False
                     st.rerun()
 
+        st.markdown("##### Backup & Restore:")
+        st.caption("Your data lives only on this device. Back it up so you don't lose it if you clear your browser or switch phones.")
+        st.download_button(
+            "💾 Download full backup",
+            data=build_backup(),
+            file_name="my_recovery_buddy_backup.json",
+            mime="application/json",
+            use_container_width=True,
+        )
+        restore_file = st.file_uploader("Restore from a backup file", type=['json'], key="restore_uploader")
+        if restore_file is not None:
+            try:
+                restore_file.seek(0)
+                bundle = json.load(restore_file)
+            except Exception:
+                bundle = None
+                st.error("Couldn't read that file. Make sure it's a backup downloaded from this app.")
+            if isinstance(bundle, dict) and 'progress_data' in bundle:
+                if st.button("⚠️ Restore (replaces current data)", key="confirm_restore"):
+                    st.session_state.progress_data = bundle.get('progress_data') or {}
+                    save_progress(st.session_state.progress_data)
+                    _restored_photos = bundle.get('photos') or {}
+                    if _restored_photos:
+                        save_photos(_restored_photos)
+                    # Drop cached session copies so restored data reloads fresh.
+                    for _k in ['user_data', 'journal_entries', 'mood_history', 'medications',
+                               'emergency_contacts', 'streak', 'is_returning_user', 'last_check_in']:
+                        st.session_state.pop(_k, None)
+                    st.session_state.step = 'welcome'
+                    st.success("✅ Backup restored!")
+                    st.rerun()
+            elif bundle is not None:
+                st.error("That doesn't look like a My Recovery Buddy backup file.")
+
 
 
 def show_surgery_resources():
     """Surgery Resources page with links to official sources"""
-    render_header()
 
     st.markdown("""
     <div class="wellness-card">
@@ -4197,7 +4624,6 @@ def show_surgery_resources():
 
 def show_faq():
     """FAQ page with common questions"""
-    render_header()
 
     st.markdown("""
     <div class="wellness-card">
@@ -4224,7 +4650,6 @@ def show_faq():
 
 def show_symptom_checker_page():
     """Symptom checker - Is this normal?"""
-    render_header()
 
     st.markdown("""
     <div class="wellness-card">
@@ -4305,7 +4730,6 @@ def show_symptom_checker_page():
 
 def show_emergency_contacts():
     """Emergency contacts page"""
-    render_header()
 
     st.markdown("""
     <div class="wellness-card">
@@ -4322,6 +4746,19 @@ def show_emergency_contacts():
         </p>
     </div>
     """, unsafe_allow_html=True)
+
+    # Warning signs — kept collapsed so the page stays calm, open when needed.
+    with st.expander("🔴 Call 911 immediately if:"):
+        for item in EMERGENCY_INFO["call_911"]:
+            st.markdown(f"<p style='color: #C0392B; margin: 0.25rem 0 0.25rem 0.5rem;'>🔴 {item}</p>", unsafe_allow_html=True)
+    with st.expander("🟠 Call your surgeon urgently if:"):
+        for item in EMERGENCY_INFO["call_surgeon_urgent"]:
+            st.markdown(f"<p style='color: #E67E22; margin: 0.25rem 0 0.25rem 0.5rem;'>🟠 {item}</p>", unsafe_allow_html=True)
+    with st.expander("🟡 Call your surgeon soon if:"):
+        for item in EMERGENCY_INFO["call_surgeon_soon"]:
+            st.markdown(f"<p style='color: #B7950B; margin: 0.25rem 0 0.25rem 0.5rem;'>🟡 {item}</p>", unsafe_allow_html=True)
+
+    st.markdown("<hr class='section-divider'>", unsafe_allow_html=True)
 
     # Surgeon info
     st.markdown("### 👨‍⚕️ Your Surgeon")
@@ -4357,7 +4794,6 @@ def show_emergency_contacts():
 
 def show_self_care():
     """Daily self-care checklist"""
-    render_header()
 
     st.markdown("""
     <div class="wellness-card">
@@ -4421,7 +4857,6 @@ def show_self_care():
 
 def show_mood_tracker():
     """Mood tracker page"""
-    render_header()
 
     st.markdown("""
     <div class="wellness-card">
@@ -4429,6 +4864,10 @@ def show_mood_tracker():
         <p style="color: #333;">Track your emotional wellbeing during recovery.</p>
     </div>
     """, unsafe_allow_html=True)
+
+    if st.button("💚 Self-Care Ideas", key="mood_selfcare", use_container_width=True):
+        st.session_state.step = 'self_care'
+        st.rerun()
 
     st.markdown("### Select your mood today:")
 
@@ -4481,7 +4920,7 @@ def main():
         st.markdown("""
         <div class="loading-screen">
             <div class="loading-icon">🌸</div>
-            <div class="loading-text">Loading Recovery Buddy</div>
+            <div class="loading-text">Loading My Recovery Buddy</div>
         </div>
         """, unsafe_allow_html=True)
 
@@ -4492,13 +4931,10 @@ def main():
         st.session_state.user_data = {}
     if 'progress_data' not in st.session_state:
         st.session_state.progress_data = load_progress()
-    if 'dark_mode' not in st.session_state:
-        # Load dark mode preference from saved data
-        st.session_state.dark_mode = st.session_state.progress_data.get('dark_mode', False)
     if 'checklist' not in st.session_state:
         st.session_state.checklist = {}
     if 'journal_entries' not in st.session_state:
-        st.session_state.journal_entries = {}
+        st.session_state.journal_entries = st.session_state.progress_data.get('journal_entries', {})
     if 'celebration_shown' not in st.session_state:
         st.session_state.celebration_shown = False
     if 'celebration_style' not in st.session_state:
@@ -4514,6 +4950,20 @@ def main():
         # Check if user has saved data
         saved_data = st.session_state.progress_data
         st.session_state.is_returning_user = bool(saved_data.get('name') or saved_data.get('procedure'))
+
+    # Keep the working profile + current recovery day in sync from saved data,
+    # so the check-in flow uses the one-time intake instead of asking again.
+    _pd = st.session_state.progress_data
+    if _pd.get('onboarded'):
+        st.session_state.user_data['name'] = _pd.get('name', st.session_state.user_data.get('name', ''))
+        st.session_state.user_data['procedure'] = _pd.get('procedure', st.session_state.user_data.get('procedure', ''))
+        _sd = _pd.get('surgery_date')
+        if _sd:
+            try:
+                st.session_state.user_data['day'] = max(1, (datetime.now() - datetime.strptime(_sd, '%Y-%m-%d')).days + 1)
+            except (TypeError, ValueError):
+                pass
+
     if 'last_check_in' not in st.session_state:
         st.session_state.last_check_in = st.session_state.progress_data.get('last_check_in')
     if 'streak' not in st.session_state:
@@ -4540,13 +4990,24 @@ def main():
     if 'affirmation_index' not in st.session_state:
         st.session_state.affirmation_index = random.randint(0, len(AFFIRMATIONS) - 1)
 
+    # Larger-text accessibility mode (opt-in, persisted)
+    if st.session_state.progress_data.get('large_text'):
+        st.markdown("""
+        <style>
+        html, body, [class*="st-"], .stMarkdown, .stMarkdown p, .stMarkdown li,
+        .stButton button, .stText, label, p, li { font-size: 1.18rem !important; line-height: 1.6 !important; }
+        h1 { font-size: 2.4rem !important; } h2 { font-size: 2rem !important; }
+        h3 { font-size: 1.6rem !important; } h4 { font-size: 1.35rem !important; }
+        </style>
+        """, unsafe_allow_html=True)
+
     # Show disclaimer popup on first visit
     if not st.session_state.disclaimer_accepted:
         st.header("⚠️ Important Medical Disclaimer")
 
         st.warning("🏥 This app provides **general recovery information only** and is NOT medical advice.")
 
-        st.write("**Recovery Buddy does NOT:**")
+        st.write("**My Recovery Buddy does NOT:**")
         st.write("• Provide medical diagnosis or treatment recommendations")
         st.write("• Replace professional medical advice from your surgeon")
         st.write("• Serve as an emergency medical resource")
@@ -4566,278 +5027,26 @@ def main():
                 st.rerun()
         return  # Don't show rest of app until disclaimer accepted
 
-    # Save dark mode preference
-    if 'dark_mode' in st.session_state:
-        st.session_state.progress_data['dark_mode'] = st.session_state.dark_mode
-        save_progress(st.session_state.progress_data)
-
-    # Apply dark mode if enabled
-    if st.session_state.dark_mode:
-        st.markdown("""
-        <style>
-        /* ===== COMPREHENSIVE DARK MODE ===== */
-
-        /* Main app background */
-        .stApp {
-            background: #121212 !important;
-        }
-
-        .main .block-container {
-            background: #121212 !important;
-        }
-
-        /* All cards and containers */
-        .wellness-card, .tip-card, .info-box, .success-box, .warning-box, .danger-box,
-        .stat-card, .source-card, .legal-page, .disclaimer-modal {
-            background: #1E1E1E !important;
-            border-color: #333333 !important;
-        }
-
-        /* Headers - light text */
-        h1, h2, h3, h4, h5, h6,
-        .wellness-card h2, .wellness-card h3, .wellness-card h4,
-        .tip-card h2, .tip-card h3, .tip-card h4,
-        .stat-card .stat-value, .source-card h3, .legal-page h1, .legal-page h2 {
-            color: #FFFFFF !important;
-        }
-
-        /* Body text - slightly dimmed white */
-        p, li, span, label, td, th,
-        .wellness-card p, .tip-card p, .info-box p,
-        .stat-card .stat-label, .source-card p, .legal-page p, .legal-page li,
-        [data-testid="stMarkdownContainer"] p,
-        [data-testid="stMarkdownContainer"] li {
-            color: #E0E0E0 !important;
-        }
-
-        /* Logo */
-        .logo-title {
-            color: #A8C5A8 !important;
-        }
-        .logo-subtitle {
-            color: #8AA88A !important;
-        }
-
-        /* Progress container */
-        .progress-container {
-            background: #1E1E1E !important;
-        }
-
-        /* Input fields */
-        .stTextInput input, .stTextArea textarea, .stSelectbox > div > div,
-        .stNumberInput input {
-            background: #2D2D2D !important;
-            color: #FFFFFF !important;
-            border-color: #444444 !important;
-        }
-
-        /* Sidebar */
-        section[data-testid="stSidebar"] {
-            background: #1A1A1A !important;
-        }
-        section[data-testid="stSidebar"] h1,
-        section[data-testid="stSidebar"] h2,
-        section[data-testid="stSidebar"] h3,
-        section[data-testid="stSidebar"] p,
-        section[data-testid="stSidebar"] label {
-            color: #E0E0E0 !important;
-        }
-
-        /* Expanders */
-        [data-testid="stExpander"] {
-            background: #1E1E1E !important;
-            border-color: #333333 !important;
-        }
-        [data-testid="stExpander"] > details > summary {
-            background: #1E1E1E !important;
-            color: #E0E0E0 !important;
-        }
-        [data-testid="stExpander"] > details > div {
-            background: #252525 !important;
-        }
-
-        /* Buttons - keep accent colors */
-        .stButton > button {
-            background: linear-gradient(135deg, #4A6B4A 0%, #3A5A3A 100%) !important;
-            color: white !important;
-        }
-
-        /* Links */
-        a {
-            color: #7CB7FF !important;
-        }
-
-        /* Privacy badge */
-        .privacy-badge {
-            background: #2D3A2D !important;
-            border-color: #4A6B4A !important;
-            color: #A8C5A8 !important;
-        }
-
-        /* Dividers */
-        hr, .section-divider {
-            background: #333333 !important;
-        }
-
-        /* Checkbox and toggle text */
-        .stCheckbox label, .stToggle label {
-            color: #E0E0E0 !important;
-        }
-
-        /* Bottom navigation dark mode */
-        .bottom-nav {
-            background: linear-gradient(180deg, #1E1E1E 0%, #121212 100%) !important;
-            border-top: 1px solid #333333 !important;
-            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.3) !important;
-        }
-
-        .bottom-nav-label {
-            color: #888888 !important;
-        }
-
-        .bottom-nav-item.active .bottom-nav-label {
-            color: #A8C5A8 !important;
-        }
-
-        .bottom-nav-item:hover {
-            background: rgba(168, 197, 168, 0.1) !important;
-        }
-
-        .bottom-nav-item.active {
-            background: rgba(168, 197, 168, 0.15) !important;
-        }
-        </style>
-        """, unsafe_allow_html=True)
-
-    # Sidebar with dark mode and emergency info
-    with st.sidebar:
-        st.markdown("### 📊 Navigation")
-        if st.button("🏠 Home", key="sidebar_home", use_container_width=True):
-            st.session_state.step = 'welcome'
-            st.rerun()
-        if st.button("📊 My Data", key="sidebar_my_data", use_container_width=True):
-            st.session_state.step = 'dashboard'
-            st.rerun()
-        if st.button("😊 Mood Tracker", key="sidebar_mood", use_container_width=True):
-            st.session_state.step = 'mood_tracker'
-            st.rerun()
-        if st.button("✅ Self-Care", key="sidebar_selfcare", use_container_width=True):
-            st.session_state.step = 'self_care'
-            st.rerun()
-        if st.button("🩺 Symptom Checker", key="sidebar_symptoms", use_container_width=True):
-            st.session_state.step = 'symptom_checker'
-            st.rerun()
-        if st.button("📞 Emergency Contacts", key="sidebar_contacts", use_container_width=True):
-            st.session_state.step = 'emergency_contacts'
-            st.rerun()
-        if st.button("📚 Surgery Resources", key="sidebar_resources", use_container_width=True):
-            st.session_state.step = 'surgery_resources'
-            st.rerun()
-        if st.button("❓ FAQ", key="sidebar_faq", use_container_width=True):
-            st.session_state.step = 'faq'
-            st.rerun()
-
-        st.markdown("---")
-        st.markdown("### ⚙️ Settings")
-        dark_mode = st.toggle("🌙 Dark Mode", value=st.session_state.dark_mode, key="toggle_dark_mode")
-        if dark_mode != st.session_state.dark_mode:
-            st.session_state.dark_mode = dark_mode
-            st.rerun()
-
-        # Celebration style selector
-        celebration_options = [
-            "🎈 Balloons",
-            "❄️ Snow",
-            "🫧 Bubbles",
-            "❤️ Hearts",
-            "🎊 Confetti",
-            "✨ Sparkles",
-            "🦋 Butterflies"
-        ]
-        current_index = celebration_options.index(st.session_state.celebration_style) if st.session_state.celebration_style in celebration_options else 0
-        celebration_style = st.selectbox(
-            "🎉 Celebration Style",
-            celebration_options,
-            index=current_index,
-            key="select_celebration_style"
-        )
-        if celebration_style != st.session_state.celebration_style:
-            st.session_state.celebration_style = celebration_style
-
-        st.markdown("---")
-
-        # PROMINENT Emergency Warning Banner
-        st.markdown("""
-        <div style="background: linear-gradient(135deg, #FFE5E5 0%, #FFCCCC 100%);
-                    border: 2px solid #E74C3C; border-radius: 10px; padding: 0.75rem; margin-bottom: 1rem; text-align: center;">
-            <p style="color: #C0392B; font-weight: 700; margin: 0; font-size: 0.9rem;">
-                🚨 MEDICAL EMERGENCY?
-            </p>
-            <p style="color: #E74C3C; margin: 0.25rem 0 0 0; font-size: 0.85rem; font-weight: 600;">
-                Call 911 or go to the ER
-            </p>
-        </div>
-        """, unsafe_allow_html=True)
-
-        # Emergency Info Box - Always visible
-        st.markdown("### 🚨 Emergency Info")
-
-        # Call 911 section - more prominent
-        st.markdown("""
-        <p style="color: #C0392B; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.5rem;">
-            🔴 <strong>Call 911 Immediately If:</strong>
-        </p>
-        """, unsafe_allow_html=True)
-        show_911 = st.checkbox("Show 911 warning signs", key="show_911", value=False)
-        if show_911:
-            for item in EMERGENCY_INFO["call_911"]:
-                st.markdown(f"<p style='color: #C0392B; font-size: 0.85rem; margin: 0.25rem 0 0.25rem 1rem;'>🔴 {item}</p>", unsafe_allow_html=True)
-
-        # Call Surgeon Urgently section
-        st.markdown("""
-        <p style="color: #E67E22; font-weight: 600; font-size: 0.9rem; margin: 0.75rem 0 0.5rem 0;">
-            🟠 <strong>Call Surgeon Urgently If:</strong>
-        </p>
-        """, unsafe_allow_html=True)
-        show_urgent = st.checkbox("Show urgent warning signs", key="show_urgent", value=False)
-        if show_urgent:
-            for item in EMERGENCY_INFO["call_surgeon_urgent"]:
-                st.markdown(f"<p style='color: #E67E22; font-size: 0.85rem; margin: 0.25rem 0 0.25rem 1rem;'>🟠 {item}</p>", unsafe_allow_html=True)
-
-        # Call Surgeon Soon section
-        st.markdown("""
-        <p style="color: #F1C40F; font-weight: 600; font-size: 0.9rem; margin: 0.75rem 0 0.5rem 0;">
-            🟡 <strong>Call Surgeon Soon If:</strong>
-        </p>
-        """, unsafe_allow_html=True)
-        show_soon = st.checkbox("Show other warning signs", key="show_soon", value=False)
-        if show_soon:
-            for item in EMERGENCY_INFO["call_surgeon_soon"]:
-                st.markdown(f"<p style='color: #B7950B; font-size: 0.85rem; margin: 0.25rem 0 0.25rem 1rem;'>🟡 {item}</p>", unsafe_allow_html=True)
-
-        st.markdown("---")
-        st.markdown("""
-        <p style="font-size: 0.8rem; color: #444;">
-        💚 <strong>Your Surgeon's Office:</strong><br>
-        <em>Add your surgeon's contact info here</em>
-        </p>
-        """, unsafe_allow_html=True)
-
-        st.markdown("---")
-        st.markdown("### 📚 Medical Info")
-        st.markdown("""
-        <p style="font-size: 0.75rem; color: #444; line-height: 1.4;">
-        Information sourced from <strong>ASPS</strong>, <strong>Mayo Clinic</strong>,
-        <strong>Cleveland Clinic</strong>, <strong>WebMD</strong>, and <strong>RealSelf</strong>.
-        </p>
-        <p style="font-size: 0.75rem; color: #555; margin-top: 0.5rem;">
-        ⚠️ <em>This app provides general information only and is not a substitute for professional medical advice.</em>
-        </p>
-        """, unsafe_allow_html=True)
 
     # Render header and progress
     render_header()
-    render_progress_bar()
+
+    # Persistent quick access to emergency help — available on every screen,
+    # so an anxious patient is always one tap away from contacts and 911 guidance.
+    _, _hdr_em = st.columns([3, 1])
+    with _hdr_em:
+        st.markdown('<div class="danger-btn">', unsafe_allow_html=True)
+        if st.button("📞 Emergency", key="header_emergency", use_container_width=True):
+            st.session_state.step = 'emergency_contacts'
+            st.rerun()
+        st.markdown('</div>', unsafe_allow_html=True)
+
+    # One-time 'Get to Know You' intake — collect the basics once so the app
+    # never re-asks. Emergency stays reachable even before intake is complete.
+    if (not st.session_state.progress_data.get('onboarded') or st.session_state.step == 'onboarding') \
+            and st.session_state.step != 'emergency_contacts':
+        show_onboarding()
+        return
 
     # Check for legal pages first (they have their own layout)
     if st.session_state.step == 'terms':
@@ -4853,8 +5062,6 @@ def main():
     # Main content
     if st.session_state.step == 'welcome':
         show_welcome()
-    elif st.session_state.step == 'get_info':
-        show_get_info()
     elif st.session_state.step == 'physical_checkin':
         show_physical_checkin()
     elif st.session_state.step == 'symptom_results':
@@ -4883,6 +5090,8 @@ def main():
         show_self_care()
     elif st.session_state.step == 'mood_tracker':
         show_mood_tracker()
+    elif st.session_state.step == 'history':
+        show_history()
 
     # Render bottom navigation bar (mobile-style)
     render_bottom_nav()
@@ -4931,8 +5140,68 @@ def show_welcome():
                 st.metric("🔥 Streak", f"{st.session_state.streak} days")
 
     else:
-        st.header("🌸 Welcome to Recovery Buddy")
+        st.header("🌸 Welcome to My Recovery Buddy")
         st.write("I'm here to support you through your post-surgery healing journey.")
+
+    # Next follow-up appointment reminder
+    _appts = sorted(st.session_state.progress_data.get('appointments', []), key=lambda a: a.get('date', ''))
+    _today = datetime.now().date()
+    _next_appt = None
+    for _a in _appts:
+        try:
+            if datetime.strptime(_a.get('date', ''), '%Y-%m-%d').date() >= _today:
+                _next_appt = _a
+                break
+        except (TypeError, ValueError):
+            continue
+    if _next_appt:
+        _d = _next_appt.get('date', '')
+        try:
+            _days = (datetime.strptime(_d, '%Y-%m-%d').date() - _today).days
+            _when = "today" if _days == 0 else "tomorrow" if _days == 1 else f"in {_days} days"
+        except (TypeError, ValueError):
+            _when = ""
+        _doc = _next_appt.get('doctor', '')
+        _tm = _next_appt.get('time', '')
+        st.info(f"📅 **Next appointment {_when}** — {_d}{(' at ' + _tm) if _tm else ''}{(' with ' + _doc) if _doc else ''}")
+
+    # --- Today's reminders ---
+    _name = st.session_state.progress_data.get('name', '')
+    _entries = st.session_state.progress_data.get(_name, {}).get('entries', []) if _name else []
+    _today_str = datetime.now().strftime('%Y-%m-%d')
+    _checked_in = any(e.get('date') == _today_str for e in _entries)
+    if not _checked_in:
+        st.info("📋 You haven't checked in today — tap **Begin Check-In** below to log how you're doing.")
+
+    # Medications still to take today
+    _untaken = [m for m in st.session_state.progress_data.get('medications', [])
+                if isinstance(m, dict) and _today_str not in m.get('taken_dates', [])]
+    if _untaken:
+        _names = ", ".join(
+            (m.get('name', '') + (f" ({m.get('time')})" if m.get('time') else "")) for m in _untaken[:3]
+        )
+        st.warning(f"💊 Still to take today: {_names}")
+
+    # Procedure-specific care tip for the current recovery day
+    _proc = PROCEDURES.get(st.session_state.progress_data.get('procedure', ''), {})
+    _tips = _proc.get('tips', {}) if isinstance(_proc, dict) else {}
+    if _tips:
+        try:
+            _rday = int(st.session_state.user_data.get('day', recovery_day) or 0)
+            _eligible = [d for d in _tips.keys() if int(d) <= _rday]
+            if _eligible:
+                _tip_day = max(_eligible, key=lambda d: int(d))
+                st.success(f"🌿 **Care tip (Day {_tip_day}):** {_tips[_tip_day]}")
+        except (TypeError, ValueError):
+            pass
+
+    # Gentle safety nudge based on recent check-in data
+    _concern = recovery_concern_message()
+    if _concern:
+        st.warning(f"⚠️ {_concern}")
+        if st.button("📞 Contact options", key="home_concern_contact"):
+            st.session_state.step = 'emergency_contacts'
+            st.rerun()
 
     st.divider()
 
@@ -4949,6 +5218,10 @@ def show_welcome():
         st.write("• Support your emotional wellbeing")
         st.write("• Provide personalized daily tips")
         st.write("• Track your healing progress")
+
+        if st.button("Begin Check-In", key="welcome_begin_checkin", type="primary", use_container_width=True):
+            st.session_state.step = 'physical_checkin'
+            st.rerun()
 
     with col_right:
         # Daily Tip
@@ -4967,7 +5240,7 @@ def show_welcome():
             label_visibility="collapsed"
         )
 
-        if st.button("Log Mood", key="log_mood_btn", type="primary"):
+        if st.button("Log Mood", key="log_mood_btn"):
             # Parse the selection
             emoji = selected_mood.split()[0]
             label = selected_mood.split()[1]
@@ -4982,6 +5255,25 @@ def show_welcome():
             save_progress(st.session_state.progress_data)
             st.success(f"✅ Mood logged: {emoji} {label}")
 
+        # Today's basics: water + rest (persisted per day)
+        st.subheader("🌿 Today's Basics")
+        _dl = st.session_state.progress_data.get('daily_log', {})
+        _today_dl = dict(_dl.get(_today_str, {"water": 0, "rested": False}))
+        st.markdown(f"💧 Water today: **{_today_dl.get('water', 0)}** glasses")
+        if st.button("➕ Add a glass of water", key="add_water"):
+            _today_dl['water'] = _today_dl.get('water', 0) + 1
+            _dl[_today_str] = _today_dl
+            st.session_state.progress_data['daily_log'] = _dl
+            save_progress(st.session_state.progress_data)
+            st.rerun()
+        _rested = st.checkbox("😴 Rested well today", value=_today_dl.get('rested', False), key="rested_today")
+        if _rested != _today_dl.get('rested', False):
+            _today_dl['rested'] = _rested
+            _dl[_today_str] = _today_dl
+            st.session_state.progress_data['daily_log'] = _dl
+            save_progress(st.session_state.progress_data)
+            st.rerun()
+
     st.divider()
 
     # Privacy and disclaimer
@@ -4990,83 +5282,128 @@ def show_welcome():
     st.caption("💚 Remember: I'm here to support you, not replace medical advice. Always follow your surgeon's instructions.")
 
 
-def show_get_info():
+def show_history():
+    """Read-only history of past check-ins and moods over time."""
     st.markdown("""
     <div class="wellness-card">
-        <h3>📋 Tell Me About You</h3>
-        <p style="color: #3D4D3D;">Let's personalize your recovery experience.</p>
+        <h3>📜 Your History</h3>
+        <p style="color: #3D4D3D;">Look back on your check-ins and moods over time.</p>
     </div>
     """, unsafe_allow_html=True)
 
-    # Name input
-    name = st.text_input("What should I call you?", value=st.session_state.user_data.get('name', ''),
-                         placeholder="Enter your name", key="input_name")
+    name = st.session_state.progress_data.get('name', '')
+    entries = st.session_state.progress_data.get(name, {}).get('entries', []) if name else []
+    moods = st.session_state.get('mood_history', [])
 
-    if name and name in st.session_state.progress_data:
-        st.markdown(f"""
-        <div class="success-box">
-            <p>🌟 Welcome back, <strong>{name}</strong>! I have your previous check-ins saved.</p>
-        </div>
-        """, unsafe_allow_html=True)
+    if st.button("😊 Log Today's Mood", key="history_log_mood", use_container_width=True):
+        st.session_state.step = 'mood_tracker'
+        st.rerun()
 
-    st.markdown("---")
+    st.markdown("<hr class='section-divider'>", unsafe_allow_html=True)
 
-    # Procedure selection
-    st.markdown("#### What procedure did you have?")
+    # ===== Check-in history (days) =====
+    st.markdown("### 📋 Check-in History")
+    if entries:
+        for e in reversed(entries):
+            day = e.get('day', '?')
+            date = e.get('date', '')
+            pain = e.get('pain_level', 'N/A')
+            mood = e.get('emotional_state', '—')
+            st.markdown(f"""
+            <div style="background:#FFFFFF;border:1px solid #E8F0E8;border-radius:12px;padding:0.9rem;margin-bottom:0.6rem;">
+                <strong>Day {day}</strong> <span style="color:#6B7B6B;">· {date}</span><br>
+                <span style="color:#3D4D3D;">Pain {pain}/10 · {mood}</span>
+            </div>
+            """, unsafe_allow_html=True)
+    else:
+        st.info("No check-ins yet. Tap **Begin Check-In** on the Home screen to start tracking.")
 
-    selected_procedure = st.session_state.user_data.get('procedure', '')
+    st.markdown("<hr class='section-divider'>", unsafe_allow_html=True)
 
-    # Display procedures organized by category using expanders
-    for cat_key, cat_info in PROCEDURE_CATEGORIES.items():
-        with st.expander(f"{cat_info['name']}", expanded=False):
-            for proc_key in cat_info['procedures']:
-                if proc_key in PROCEDURES:
-                    proc = PROCEDURES[proc_key]
-                    # Format: Common Name (Medical Term)
-                    btn_label = f"{proc['name']} ({proc['medical_term']})"
-                    if st.button(btn_label, key=f"proc_{proc_key}", use_container_width=True):
-                        selected_procedure = proc_key
-                        st.session_state.user_data['procedure'] = proc_key
-                        st.rerun()
+    # ===== Mood history =====
+    st.markdown("### 😊 Mood History")
+    if moods:
+        for m in reversed(moods[-30:]):
+            st.markdown(
+                f"- {m.get('emoji', '')} **{m.get('mood', '')}** "
+                f"<span style='color:#6B7B6B;'>· {m.get('date', '')} {m.get('time', '')}</span>",
+                unsafe_allow_html=True,
+            )
+    else:
+        st.info("No moods logged yet. Use **Log Today's Mood** above.")
 
-    if selected_procedure and selected_procedure in PROCEDURES:
-        proc = PROCEDURES[selected_procedure]
-        st.success(f"Selected: **{proc['name']}** ({proc['medical_term']})")
-        st.caption(f"Recovery: {proc.get('recovery_timeline', 'Varies')}")
-        st.markdown(f"[View ASPS Information]({proc['asps_url']})")
 
-    st.markdown("---")
+def show_onboarding():
+    """One-time 'Get to Know You' intake.
 
-    # Post-op day
-    st.markdown("#### What day of recovery are you on?")
-    day = st.number_input("Post-op day", min_value=1, max_value=365,
-                          value=st.session_state.user_data.get('day', 1),
-                          label_visibility="collapsed", key="input_day")
+    Collects the basics once (name, age, surgeon, surgery date, procedure) and
+    saves them to the device, so the rest of the app never has to ask again.
+    Also used (prefilled) as the 'Edit My Info' screen.
+    """
+    pd = st.session_state.progress_data
+    editing = bool(pd.get('onboarded'))
 
     st.markdown(f"""
-    <p style="color: #3A4A3A; font-size: 0.9rem;">
-        Day {day} of your healing journey 🌱
-    </p>
+    <div class="wellness-card">
+        <h3>🌸 {'Edit Your Details' if editing else "Let's Get to Know You"}</h3>
+        <p style="color: #3D4D3D;">{'Update anything that has changed.' if editing else "A few details so I can personalize your recovery. I only ask once, and everything stays on your device."}</p>
+    </div>
     """, unsafe_allow_html=True)
 
-    # Continue button
-    st.markdown("<br>", unsafe_allow_html=True)
+    proc_keys = list(PROCEDURES.keys())
 
-    if name and selected_procedure:
-        st.session_state.user_data['name'] = name
-        st.session_state.user_data['day'] = day
+    # Prefill from any saved data (empty on first run)
+    default_name = pd.get('name', '')
+    try:
+        default_age = int(pd.get('age', 30))
+    except (TypeError, ValueError):
+        default_age = 30
+    default_surgeon = pd.get('surgeon_name', st.session_state.emergency_contacts.get('surgeon_name', ''))
+    try:
+        default_date = datetime.strptime(pd.get('surgery_date', ''), '%Y-%m-%d').date()
+    except (TypeError, ValueError):
+        default_date = datetime.now().date()
+    default_proc_index = proc_keys.index(pd['procedure']) if pd.get('procedure') in proc_keys else 0
 
-        col1, col2, col3 = st.columns([1, 2, 1])
-        with col2:
-            if st.button("Continue", key="btn_continue_info", type="primary", use_container_width=True):
-                st.session_state.step = 'physical_checkin'
-                st.rerun()
-    else:
-        st.markdown("""
-        <p style="text-align: center; color: #3A4A3A;">
-            Please enter your name and select your procedure to continue.
-        </p>
-        """, unsafe_allow_html=True)
+    with st.form("onboarding_form"):
+        name = st.text_input("What's your first name?", value=default_name, placeholder="e.g. Sarah")
+        age = st.number_input("Your age", min_value=18, max_value=100, value=default_age, step=1)
+        surgeon = st.text_input("Your surgeon's name", value=default_surgeon, placeholder="e.g. Dr. Patel")
+        surgery_date = st.date_input("Surgery date", value=default_date, max_value=datetime.now().date())
+        procedure = st.selectbox(
+            "Which procedure did you have?", proc_keys,
+            index=default_proc_index, format_func=lambda k: PROCEDURES[k]['name']
+        )
+        submitted = st.form_submit_button(
+            "Save & Continue 🌸" if editing else "Start My Recovery 🌸",
+            type="primary", use_container_width=True
+        )
+
+    if submitted:
+        if not name.strip():
+            st.error("Please enter your first name so I know what to call you.")
+            return
+        recovery_day = max(1, (datetime.now().date() - surgery_date).days + 1)
+        pd['name'] = name.strip()
+        pd['age'] = int(age)
+        pd['surgeon_name'] = surgeon.strip()
+        pd['surgery_date'] = surgery_date.strftime('%Y-%m-%d')
+        pd['procedure'] = procedure
+        pd['day'] = recovery_day
+        pd['onboarded'] = True
+        # Mirror surgeon into emergency contacts so the Emergency page is prefilled.
+        st.session_state.emergency_contacts['surgeon_name'] = surgeon.strip()
+        pd['emergency_contacts'] = st.session_state.emergency_contacts
+        # Populate the working profile the check-in flow reads.
+        st.session_state.user_data['name'] = name.strip()
+        st.session_state.user_data['procedure'] = procedure
+        st.session_state.user_data['day'] = recovery_day
+        st.session_state.is_returning_user = True
+        save_progress(pd)
+        st.session_state.step = 'welcome'
+        st.rerun()
+
+
 
 
 def show_physical_checkin():
@@ -5769,7 +6106,7 @@ def show_daily_tip():
             from datetime import timedelta
             ics_content = """BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//Recovery Buddy//Medication Reminders//EN
+PRODID:-//My Recovery Buddy//Medication Reminders//EN
 """
             base_date = datetime.now()
 
@@ -5790,7 +6127,7 @@ PRODID:-//Recovery Buddy//Medication Reminders//EN
 DTSTART:{dtstart}
 DTEND:{dtend}
 SUMMARY:💊 {med_name if med_name else 'Take Medication'}
-DESCRIPTION:Recovery Buddy Reminder - Day {d+1} of recovery
+DESCRIPTION:My Recovery Buddy Reminder - Day {d+1} of recovery
 BEGIN:VALARM
 TRIGGER:-PT5M
 ACTION:DISPLAY
@@ -5822,7 +6159,14 @@ END:VEVENT
     if name not in st.session_state.progress_data:
         st.session_state.progress_data[name] = {'procedure': procedure_key, 'entries': []}
 
-    st.session_state.progress_data[name]['entries'].append(today_entry)
+    # Record one entry per day: update today's if it already exists, else add it.
+    # (This block re-runs on every interaction, so a plain append would duplicate.)
+    _entries = st.session_state.progress_data[name].setdefault('entries', [])
+    _existing_today = next((e for e in _entries if e.get('date') == today), None)
+    if _existing_today:
+        _existing_today.update(today_entry)
+    else:
+        _entries.append(today_entry)
     save_progress(st.session_state.progress_data)
 
     # Progress summary
@@ -5945,6 +6289,9 @@ def show_complete():
 
         if st.button("Save Journal Entry", key="btn_save_journal"):
             st.session_state.journal_entries[journal_key] = journal_entry
+            # Persist to the device so journals survive a refresh.
+            st.session_state.progress_data['journal_entries'] = st.session_state.journal_entries
+            save_progress(st.session_state.progress_data)
             st.success("Journal entry saved! 💚")
 
         # Show previous entries
@@ -5969,12 +6316,17 @@ def show_complete():
 
     show_photos = st.checkbox("📸 Click to track your visual progress", key="show_photos")
     if show_photos:
+        import base64
+
         st.markdown("""
         <div class="info-box">
-            <p>📱 <strong>Privacy Note:</strong> Photos are stored only on your device and are never uploaded to any server.
-            This is your private record of your healing journey.</p>
+            <p>📱 <strong>Privacy Note:</strong> Photos are saved only on your device (compressed),
+            never uploaded to any server. This is your private healing record.</p>
         </div>
         """, unsafe_allow_html=True)
+
+        photos = load_photos()
+        day_key = str(day)
 
         uploaded_file = st.file_uploader(
             f"Upload Day {day} photo",
@@ -5984,36 +6336,44 @@ def show_complete():
         )
 
         if uploaded_file is not None:
-            st.image(uploaded_file, caption=f"Day {day} - {datetime.now().strftime('%B %d, %Y')}", use_container_width=True)
-
-            # Save to session state for comparison
-            photo_key = f"photo_{name}_{day}"
-            if 'photos' not in st.session_state:
-                st.session_state.photos = {}
-            st.session_state.photos[photo_key] = uploaded_file
-
-            st.success(f"Photo saved for Day {day}! 📸")
+            thumb = compress_photo(uploaded_file)
+            if thumb:
+                photos[day_key] = {"data": thumb, "date": datetime.now().strftime('%Y-%m-%d')}
+                # Respect the device storage budget: keep the most recent days only.
+                if len(photos) > MAX_PHOTOS:
+                    for old in sorted(photos, key=lambda k: int(k))[:-MAX_PHOTOS]:
+                        photos.pop(old, None)
+                    st.warning(f"Keeping your most recent {MAX_PHOTOS} photos to stay within device storage.")
+                save_photos(photos)
+                st.image(base64.b64decode(thumb), caption=f"Day {day} - {datetime.now().strftime('%B %d, %Y')}", use_container_width=True)
+                st.success(f"Photo saved for Day {day}! 📸")
+            else:
+                st.error("Sorry, that image couldn't be processed. Try a JPG or PNG.")
+        elif day_key in photos:
+            st.image(base64.b64decode(photos[day_key]["data"]), caption=f"Day {day} (saved)", use_container_width=True)
+            if st.button("🗑️ Remove this day's photo", key="del_photo_today"):
+                photos.pop(day_key, None)
+                save_photos(photos)
+                st.rerun()
 
         # Show comparison if multiple photos exist
-        if 'photos' in st.session_state and len(st.session_state.photos) > 1:
+        if len(photos) > 1:
             st.markdown("---")
             st.markdown("**Compare Progress:**")
 
-            photo_days = sorted([int(k.split("_")[-1]) for k in st.session_state.photos.keys()])
+            photo_days = sorted(int(k) for k in photos.keys())
+            col1, col2 = st.columns(2)
+            with col1:
+                day1 = st.selectbox("Compare Day:", photo_days[:-1], key="compare_day1")
+            with col2:
+                day2 = st.selectbox("With Day:", [d for d in photo_days if d > day1], key="compare_day2")
 
-            if len(photo_days) >= 2:
-                col1, col2 = st.columns(2)
-                with col1:
-                    day1 = st.selectbox("Compare Day:", photo_days[:-1], key="compare_day1")
-                with col2:
-                    day2 = st.selectbox("With Day:", [d for d in photo_days if d > day1], key="compare_day2")
-
-                if f"photo_{name}_{day1}" in st.session_state.photos and f"photo_{name}_{day2}" in st.session_state.photos:
-                    col1, col2 = st.columns(2)
-                    with col1:
-                        st.image(st.session_state.photos[f"photo_{name}_{day1}"], caption=f"Day {day1}")
-                    with col2:
-                        st.image(st.session_state.photos[f"photo_{name}_{day2}"], caption=f"Day {day2}")
+            if str(day1) in photos and str(day2) in photos:
+                c1, c2 = st.columns(2)
+                with c1:
+                    st.image(base64.b64decode(photos[str(day1)]["data"]), caption=f"Day {day1}")
+                with c2:
+                    st.image(base64.b64decode(photos[str(day2)]["data"]), caption=f"Day {day2}")
 
     st.markdown("<br>", unsafe_allow_html=True)
 
@@ -6028,7 +6388,7 @@ def show_complete():
     st.markdown(f"""
     <div class="app-footer">
         <p class="copyright-text">
-            © 2026 Recovery Buddy. All rights reserved.<br>
+            © 2026 My Recovery Buddy. All rights reserved.<br>
             For informational purposes only. Not a substitute for professional medical advice.
         </p>
         <p class="copyright-text">
@@ -6048,34 +6408,8 @@ def show_complete():
     </p>
     """, unsafe_allow_html=True)
 
-    # Footer navigation links
-    st.markdown("<div style='text-align: center; margin-top: 0.5rem;'>", unsafe_allow_html=True)
-    footer_cols = st.columns([1, 1, 1, 1, 1, 1])
-    with footer_cols[0]:
-        if st.button("🏠 Home", key="footer_home"):
-            st.session_state.step = 'welcome'
-            st.rerun()
-    with footer_cols[1]:
-        if st.button("📊 Progress", key="footer_progress"):
-            st.session_state.step = 'dashboard'
-            st.rerun()
-    with footer_cols[2]:
-        if st.button("Terms", key="footer_terms"):
-            st.session_state.step = 'terms'
-            st.rerun()
-    with footer_cols[3]:
-        if st.button("Privacy", key="footer_privacy"):
-            st.session_state.step = 'privacy'
-            st.rerun()
-    with footer_cols[4]:
-        if st.button("References", key="footer_references"):
-            st.session_state.step = 'references'
-            st.rerun()
-    with footer_cols[5]:
-        if st.button("About", key="footer_about"):
-            st.session_state.step = 'about'
-            st.rerun()
-    st.markdown("</div>", unsafe_allow_html=True)
+    # Home and Progress live in the bottom nav; Terms/Privacy/References/About
+    # live under the "More" tab — so no redundant footer button pile here.
 
 
 def run_with_error_handling():
@@ -6096,7 +6430,7 @@ def run_with_error_handling():
         """, unsafe_allow_html=True)
         # Log the actual error for debugging (won't show to user)
         import logging
-        logging.error(f"Recovery Buddy Error: {str(e)}")
+        logging.error(f"My Recovery Buddy Error: {str(e)}")
 
 
 if __name__ == "__main__":
