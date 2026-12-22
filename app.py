@@ -3287,6 +3287,21 @@ JOURNALING_PROMPTS = [
     {"prompt": "What does healing mean to you beyond the physical?", "category": "emotional"},
     {"prompt": "How are you staying positive during challenging moments?", "category": "strength"},
     {"prompt": "What advice would you give yourself from day one of recovery?", "category": "wisdom"},
+    {"prompt": "What does your body need from you right now?", "category": "awareness"},
+    {"prompt": "Who in your life are you most thankful for during this time?", "category": "gratitude"},
+    {"prompt": "What's one worry you can gently let go of today?", "category": "self-care"},
+    {"prompt": "How have you grown more patient since your surgery?", "category": "strength"},
+    {"prompt": "What song, show, or book has comforted you lately?", "category": "positivity"},
+    {"prompt": "Describe a small win from today, no matter how tiny.", "category": "positivity"},
+    {"prompt": "What does 'rest' look like for you right now?", "category": "self-care"},
+    {"prompt": "What are you proud of about how you're handling recovery?", "category": "strength"},
+    {"prompt": "How do you want to celebrate when you're fully healed?", "category": "hope"},
+    {"prompt": "What boundary helped (or would help) protect your healing?", "category": "self-care"},
+    {"prompt": "Write three words that describe today.", "category": "reflection"},
+    {"prompt": "What part of your routine helps you feel like yourself?", "category": "wellness"},
+    {"prompt": "What would you say to comfort a friend recovering like you?", "category": "wisdom"},
+    {"prompt": "How has asking for help felt during this season?", "category": "emotional"},
+    {"prompt": "What are you hopeful about for the week ahead?", "category": "hope"},
 ]
 
 # Daily recovery checklist
@@ -4932,7 +4947,7 @@ def main():
     if 'progress_data' not in st.session_state:
         st.session_state.progress_data = load_progress()
     if 'checklist' not in st.session_state:
-        st.session_state.checklist = {}
+        st.session_state.checklist = st.session_state.progress_data.get('checklist', {})
     if 'journal_entries' not in st.session_state:
         st.session_state.journal_entries = st.session_state.progress_data.get('journal_entries', {})
     if 'celebration_shown' not in st.session_state:
@@ -5814,6 +5829,44 @@ def show_emotional_checkin():
                 st.rerun()
 
 
+def play_celebration(style=None):
+    """Play the patient's chosen celebration animation. Works for first completion and replay."""
+    style = style or st.session_state.get('celebration_style', '🎈 Balloons')
+    if "Balloons" in style:
+        st.balloons()
+        return
+    if "Snow" in style:
+        st.snow()
+        return
+    emoji_map = {"Bubbles": "🫧", "Hearts": "❤️", "Confetti": "🎊", "Sparkles": "✨", "Butterflies": "🦋"}
+    emoji = next((v for k, v in emoji_map.items() if k in style), "🎉")
+    # Many particles with varied positions/delays/durations for a full-screen effect.
+    particles = ""
+    for i in range(28):
+        left = (i * 37) % 100
+        delay = (i % 7) * 0.25
+        dur = 3.5 + (i % 5) * 0.4
+        size = 1.6 + (i % 4) * 0.4
+        particles += (f'<div class="celebration-particle" style="left:{left}%;'
+                      f'animation-delay:{delay:.2f}s;animation-duration:{dur:.1f}s;'
+                      f'font-size:{size:.1f}rem;">{emoji}</div>')
+    st.markdown(f"""
+    <style>
+    @keyframes rb-fall {{
+        0%   {{ transform: translateY(-15vh) rotate(0deg); opacity: 1; }}
+        10%  {{ opacity: 1; }}
+        92%  {{ opacity: 1; }}
+        100% {{ transform: translateY(115vh) rotate(360deg); opacity: 0; }}
+    }}
+    .celebration-particle {{
+        position: fixed; top: 0; z-index: 99999; pointer-events: none;
+        animation-name: rb-fall; animation-timing-function: linear; animation-fill-mode: forwards;
+    }}
+    </style>
+    {particles}
+    """, unsafe_allow_html=True)
+
+
 def show_daily_tip():
     procedure_key = st.session_state.user_data.get('procedure', 'other')
     day = st.session_state.user_data.get('day', 1)
@@ -5954,76 +6007,42 @@ def show_daily_tip():
         with tab:
             for idx, task in enumerate(tasks):
                 task_key = f"checklist_{time_period}_{idx}_{hash(task['task']) % 10000}"
+                prev = st.session_state.checklist[today_key].get(task['task'], False)
                 checked = st.checkbox(
                     f"{task['icon']} {task['task']}",
-                    value=st.session_state.checklist[today_key].get(task['task'], False),
+                    value=prev,
                     key=task_key
                 )
-                st.session_state.checklist[today_key][task['task']] = checked
+                if checked != prev:
+                    st.session_state.checklist[today_key][task['task']] = checked
+                    # Persist so the checklist survives a refresh.
+                    st.session_state.progress_data['checklist'] = st.session_state.checklist
+                    save_progress(st.session_state.progress_data)
 
     # Show completion percentage
     total_tasks = len(DAILY_CHECKLIST)
     completed_tasks = sum(1 for t in DAILY_CHECKLIST if st.session_state.checklist[today_key].get(t['task'], False))
     completion_pct = int((completed_tasks / total_tasks) * 100)
 
+    # Replay the celebration on demand (so patients can enjoy it again).
+    if st.session_state.get('replay_celebration'):
+        st.session_state.replay_celebration = False
+        play_celebration()
+
     if completion_pct == 100:
-        # Only show celebration ONCE when 100% is first reached
+        # Show celebration once when 100% is first reached this session.
         if not st.session_state.celebration_shown:
             st.session_state.celebration_shown = True
-            celebration = st.session_state.celebration_style
-
-            # Built-in Streamlit animations
-            if "Balloons" in celebration:
-                st.balloons()
-            elif "Snow" in celebration:
-                st.snow()
-            else:
-                # Custom CSS animations for other celebration types
-                if "Bubbles" in celebration:
-                    animation_emoji = "🫧"
-                elif "Hearts" in celebration:
-                    animation_emoji = "❤️"
-                elif "Confetti" in celebration:
-                    animation_emoji = "🎊"
-                elif "Sparkles" in celebration:
-                    animation_emoji = "✨"
-                elif "Butterflies" in celebration:
-                    animation_emoji = "🦋"
-                else:
-                    animation_emoji = "🎉"
-
-                # Custom falling animation CSS
-                st.markdown(f"""
-                <style>
-                @keyframes fall {{
-                    0% {{ transform: translateY(-100vh) rotate(0deg); opacity: 1; }}
-                    100% {{ transform: translateY(100vh) rotate(720deg); opacity: 0; }}
-                }}
-                .celebration-particle {{
-                    position: fixed;
-                    top: -20px;
-                    font-size: 2rem;
-                    animation: fall 3s ease-in forwards;
-                    z-index: 9999;
-                    pointer-events: none;
-                }}
-                </style>
-                <div class="celebration-particle" style="left: 10%; animation-delay: 0s;">{animation_emoji}</div>
-                <div class="celebration-particle" style="left: 20%; animation-delay: 0.2s;">{animation_emoji}</div>
-                <div class="celebration-particle" style="left: 30%; animation-delay: 0.4s;">{animation_emoji}</div>
-                <div class="celebration-particle" style="left: 40%; animation-delay: 0.1s;">{animation_emoji}</div>
-                <div class="celebration-particle" style="left: 50%; animation-delay: 0.3s;">{animation_emoji}</div>
-                <div class="celebration-particle" style="left: 60%; animation-delay: 0.5s;">{animation_emoji}</div>
-                <div class="celebration-particle" style="left: 70%; animation-delay: 0.2s;">{animation_emoji}</div>
-                <div class="celebration-particle" style="left: 80%; animation-delay: 0.4s;">{animation_emoji}</div>
-                <div class="celebration-particle" style="left: 90%; animation-delay: 0.1s;">{animation_emoji}</div>
-                """, unsafe_allow_html=True)
+            play_celebration()
 
         st.markdown("""
         <div class="success-box">
             <p>🎉 <strong>Amazing!</strong> You completed all your recovery tasks today!</p>
         </div>
         """, unsafe_allow_html=True)
+        if st.button("🎉 Replay celebration", key="replay_celebration_btn", use_container_width=True):
+            st.session_state.replay_celebration = True
+            st.rerun()
     else:
         # Reset celebration flag when not at 100% (allows celebration again tomorrow)
         st.session_state.celebration_shown = False
