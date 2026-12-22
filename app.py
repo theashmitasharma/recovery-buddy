@@ -37,6 +37,187 @@ APP_CREATOR = "Ashmita Sharma"
 LAST_MEDICAL_REVIEW = "January 2026"
 
 # ============================================
+# TRANSLATIONS / i18n
+# ============================================
+# Languages the app offers. (code, native label). English first = default.
+LANGUAGES = [
+    ("en", "English"),
+    ("es", "Español"),
+    ("zh", "中文"),
+    ("fr", "Français"),
+    ("ar", "العربية"),
+    ("hi", "हिन्दी"),
+]
+LANG_LABELS = dict(LANGUAGES)
+# Right-to-left languages need the whole layout mirrored.
+RTL_LANGS = {"ar"}
+
+# Translation table: key -> {lang_code: text}. Covers core UI chrome
+# (navigation, disclaimer, settings, onboarding). Any key missing a
+# language falls back to English, and any key missing entirely falls
+# back to the key itself, so partial coverage never crashes the app.
+TRANSLATIONS = {
+    # --- Bottom navigation ---
+    "nav_home": {"en": "Home", "es": "Inicio", "zh": "主页", "fr": "Accueil", "ar": "الرئيسية", "hi": "होम"},
+    "nav_progress": {"en": "Progress", "es": "Progreso", "zh": "进度", "fr": "Progrès", "ar": "التقدم", "hi": "प्रगति"},
+    "nav_history": {"en": "History", "es": "Historial", "zh": "历史", "fr": "Historique", "ar": "السجل", "hi": "इतिहास"},
+    "nav_more": {"en": "More", "es": "Más", "zh": "更多", "fr": "Plus", "ar": "المزيد", "hi": "और"},
+    "emergency": {"en": "📞 Emergency", "es": "📞 Emergencia", "zh": "📞 紧急", "fr": "📞 Urgence", "ar": "📞 طوارئ", "hi": "📞 आपातकाल"},
+
+    # --- Medical disclaimer (first screen everyone sees) ---
+    "disc_title": {
+        "en": "⚠️ Important Medical Disclaimer", "es": "⚠️ Aviso médico importante",
+        "zh": "⚠️ 重要医疗免责声明", "fr": "⚠️ Avertissement médical important",
+        "ar": "⚠️ إخلاء مسؤولية طبية هام", "hi": "⚠️ महत्वपूर्ण चिकित्सा अस्वीकरण",
+    },
+    "disc_warning": {
+        "en": "🏥 This app provides **general recovery information only** and is NOT medical advice.",
+        "es": "🏥 Esta aplicación ofrece **solo información general de recuperación** y NO es asesoramiento médico.",
+        "zh": "🏥 本应用仅提供**一般康复信息**，并非医疗建议。",
+        "fr": "🏥 Cette application fournit **uniquement des informations générales de rétablissement** et ne constitue PAS un avis médical.",
+        "ar": "🏥 يقدّم هذا التطبيق **معلومات عامة عن التعافي فقط** وليس نصيحة طبية.",
+        "hi": "🏥 यह ऐप **केवल सामान्य रिकवरी जानकारी** प्रदान करता है और यह चिकित्सीय सलाह नहीं है।",
+    },
+    "disc_doesnot": {
+        "en": "**My Recovery Buddy does NOT:**", "es": "**My Recovery Buddy NO:**",
+        "zh": "**My Recovery Buddy 不会：**", "fr": "**My Recovery Buddy NE :**",
+        "ar": "**لا يقوم My Recovery Buddy بما يلي:**", "hi": "**My Recovery Buddy निम्नलिखित नहीं करता:**",
+    },
+    "disc_b1": {
+        "en": "• Provide medical diagnosis or treatment recommendations",
+        "es": "• Proporcionar diagnóstico médico ni recomendaciones de tratamiento",
+        "zh": "• 提供医疗诊断或治疗建议",
+        "fr": "• Fournir un diagnostic médical ou des recommandations de traitement",
+        "ar": "• تقديم تشخيص طبي أو توصيات علاجية",
+        "hi": "• चिकित्सीय निदान या उपचार संबंधी सिफारिशें प्रदान करना",
+    },
+    "disc_b2": {
+        "en": "• Replace professional medical advice from your surgeon",
+        "es": "• Reemplazar el consejo médico profesional de su cirujano",
+        "zh": "• 替代您外科医生的专业医疗建议",
+        "fr": "• Remplacer les conseils médicaux professionnels de votre chirurgien",
+        "ar": "• استبدال النصيحة الطبية المتخصصة من جرّاحك",
+        "hi": "• आपके सर्जन की पेशेवर चिकित्सीय सलाह का स्थान लेना",
+    },
+    "disc_b3": {
+        "en": "• Serve as an emergency medical resource",
+        "es": "• Servir como recurso médico de emergencia",
+        "zh": "• 作为紧急医疗资源",
+        "fr": "• Servir de ressource médicale d'urgence",
+        "ar": "• العمل كمورد طبي للطوارئ",
+        "hi": "• आपातकालीन चिकित्सा संसाधन के रूप में काम करना",
+    },
+    "disc_consult": {
+        "en": "**Always consult your surgeon or healthcare provider** for personalized medical guidance about your recovery.",
+        "es": "**Consulte siempre a su cirujano o proveedor de atención médica** para obtener orientación médica personalizada sobre su recuperación.",
+        "zh": "**请始终咨询您的外科医生或医疗服务提供者**，以获取有关您康复的个性化医疗指导。",
+        "fr": "**Consultez toujours votre chirurgien ou votre professionnel de santé** pour des conseils médicaux personnalisés sur votre rétablissement.",
+        "ar": "**استشر دائمًا جرّاحك أو مقدّم الرعاية الصحية** للحصول على إرشادات طبية مخصصة بشأن تعافيك.",
+        "hi": "अपनी रिकवरी के बारे में व्यक्तिगत चिकित्सीय मार्गदर्शन के लिए **हमेशा अपने सर्जन या स्वास्थ्य सेवा प्रदाता से परामर्श करें।**",
+    },
+    "disc_emergency": {
+        "en": "🚨 **MEDICAL EMERGENCY?** Call 911 or go to the nearest emergency room immediately.",
+        "es": "🚨 **¿EMERGENCIA MÉDICA?** Llame al 911 o acuda de inmediato a la sala de emergencias más cercana.",
+        "zh": "🚨 **医疗紧急情况？** 请立即拨打 911 或前往最近的急诊室。",
+        "fr": "🚨 **URGENCE MÉDICALE ?** Appelez le 911 ou rendez-vous immédiatement aux urgences les plus proches.",
+        "ar": "🚨 **حالة طبية طارئة؟** اتصل بالرقم 911 أو توجّه فورًا إلى أقرب غرفة طوارئ.",
+        "hi": "🚨 **चिकित्सीय आपातकाल?** 911 पर कॉल करें या तुरंत निकटतम आपातकालीन कक्ष में जाएँ।",
+    },
+    "disc_sources": {
+        "en": "*Information compiled from board-certified medical sources including the American Society of Plastic Surgeons, Mayo Clinic, Cleveland Clinic, WebMD, and RealSelf.*",
+        "es": "*Información recopilada de fuentes médicas certificadas, incluidas la American Society of Plastic Surgeons, Mayo Clinic, Cleveland Clinic, WebMD y RealSelf.*",
+        "zh": "*信息汇编自权威认证的医疗来源，包括美国整形外科医师协会、梅奥诊所、克利夫兰诊所、WebMD 和 RealSelf。*",
+        "fr": "*Informations compilées à partir de sources médicales certifiées, notamment l'American Society of Plastic Surgeons, Mayo Clinic, Cleveland Clinic, WebMD et RealSelf.*",
+        "ar": "*معلومات مجمّعة من مصادر طبية معتمدة تشمل American Society of Plastic Surgeons وMayo Clinic وCleveland Clinic وWebMD وRealSelf.*",
+        "hi": "*जानकारी बोर्ड-प्रमाणित चिकित्सा स्रोतों से संकलित की गई है, जिनमें American Society of Plastic Surgeons, Mayo Clinic, Cleveland Clinic, WebMD और RealSelf शामिल हैं।*",
+    },
+    "disc_accept": {
+        "en": "I Understand - Continue to App", "es": "Entiendo: continuar a la aplicación",
+        "zh": "我已了解 — 进入应用", "fr": "J'ai compris — continuer vers l'application",
+        "ar": "أوافق — المتابعة إلى التطبيق", "hi": "मैं समझता/समझती हूँ — ऐप पर जारी रखें",
+    },
+
+    # --- Settings / More ---
+    "more_title": {"en": "⚙️ More", "es": "⚙️ Más", "zh": "⚙️ 更多", "fr": "⚙️ Plus", "ar": "⚙️ المزيد", "hi": "⚙️ और"},
+    "more_subtitle": {
+        "en": "Your preferences, data, resources, and help — all in one place.",
+        "es": "Tus preferencias, datos, recursos y ayuda, todo en un solo lugar.",
+        "zh": "您的偏好设置、数据、资源和帮助，尽在一处。",
+        "fr": "Vos préférences, données, ressources et aide, tout au même endroit.",
+        "ar": "تفضيلاتك وبياناتك ومواردك والمساعدة، كلها في مكان واحد.",
+        "hi": "आपकी प्राथमिकताएँ, डेटा, संसाधन और सहायता — सब एक ही जगह।",
+    },
+    "appearance": {"en": "🎨 Appearance", "es": "🎨 Apariencia", "zh": "🎨 外观", "fr": "🎨 Apparence", "ar": "🎨 المظهر", "hi": "🎨 रूप-रंग"},
+    "language_label": {"en": "🌐 Language", "es": "🌐 Idioma", "zh": "🌐 语言", "fr": "🌐 Langue", "ar": "🌐 اللغة", "hi": "🌐 भाषा"},
+    "larger_text": {"en": "🔠 Larger text", "es": "🔠 Texto más grande", "zh": "🔠 更大字体", "fr": "🔠 Texte plus grand", "ar": "🔠 نص أكبر", "hi": "🔠 बड़ा टेक्स्ट"},
+    "celebration_style": {"en": "🎉 Celebration Style", "es": "🎉 Estilo de celebración", "zh": "🎉 庆祝样式", "fr": "🎉 Style de célébration", "ar": "🎉 نمط الاحتفال", "hi": "🎉 उत्सव शैली"},
+    "reminders_h": {"en": "🔔 Reminders", "es": "🔔 Recordatorios", "zh": "🔔 提醒", "fr": "🔔 Rappels", "ar": "🔔 التذكيرات", "hi": "🔔 अनुस्मारक"},
+    "resources_help": {"en": "📖 Resources & Help", "es": "📖 Recursos y ayuda", "zh": "📖 资源与帮助", "fr": "📖 Ressources et aide", "ar": "📖 الموارد والمساعدة", "hi": "📖 संसाधन और सहायता"},
+    "symptom_checker_btn": {"en": "🩺 Symptom Checker", "es": "🩺 Verificador de síntomas", "zh": "🩺 症状自查", "fr": "🩺 Vérificateur de symptômes", "ar": "🩺 فاحص الأعراض", "hi": "🩺 लक्षण जांचकर्ता"},
+    "surgery_resources_btn": {"en": "📚 Surgery Resources", "es": "📚 Recursos quirúrgicos", "zh": "📚 手术资源", "fr": "📚 Ressources chirurgicales", "ar": "📚 موارد الجراحة", "hi": "📚 सर्जरी संसाधन"},
+    "faq_btn": {"en": "❓ FAQ", "es": "❓ Preguntas frecuentes", "zh": "❓ 常见问题", "fr": "❓ FAQ", "ar": "❓ الأسئلة الشائعة", "hi": "❓ अक्सर पूछे जाने वाले प्रश्न"},
+    "about_btn": {"en": "ℹ️ About My Recovery Buddy", "es": "ℹ️ Acerca de My Recovery Buddy", "zh": "ℹ️ 关于 My Recovery Buddy", "fr": "ℹ️ À propos de My Recovery Buddy", "ar": "ℹ️ حول My Recovery Buddy", "hi": "ℹ️ My Recovery Buddy के बारे में"},
+    "data_privacy": {"en": "🔒 Data & Privacy", "es": "🔒 Datos y privacidad", "zh": "🔒 数据与隐私", "fr": "🔒 Données et confidentialité", "ar": "🔒 البيانات والخصوصية", "hi": "🔒 डेटा और गोपनीयता"},
+
+    # --- Onboarding / intake ---
+    "ob_title_new": {"en": "Let's Get to Know You", "es": "Conozcámonos", "zh": "让我们了解您", "fr": "Faisons connaissance", "ar": "لنتعرّف عليك", "hi": "आइए आपको जानें"},
+    "ob_title_edit": {"en": "Edit Your Details", "es": "Edita tus datos", "zh": "编辑您的信息", "fr": "Modifier vos informations", "ar": "عدّل بياناتك", "hi": "अपनी जानकारी संपादित करें"},
+    "ob_sub_new": {
+        "en": "A few details so I can personalize your recovery. I only ask once, and everything stays on your device.",
+        "es": "Algunos datos para personalizar tu recuperación. Solo lo pregunto una vez y todo queda en tu dispositivo.",
+        "zh": "填写一些信息，以便为您定制康复计划。我只会询问一次，所有信息都保存在您的设备上。",
+        "fr": "Quelques détails pour personnaliser votre rétablissement. Je ne le demande qu'une fois, et tout reste sur votre appareil.",
+        "ar": "بعض التفاصيل حتى أخصّص رحلة تعافيك. أسألك مرة واحدة فقط، وكل شيء يبقى على جهازك.",
+        "hi": "आपकी रिकवरी को व्यक्तिगत बनाने के लिए कुछ जानकारी। मैं केवल एक बार पूछता हूँ, और सब कुछ आपके डिवाइस पर ही रहता है।",
+    },
+    "ob_sub_edit": {
+        "en": "Update anything that has changed.", "es": "Actualiza lo que haya cambiado.",
+        "zh": "更新任何有变化的信息。", "fr": "Mettez à jour tout ce qui a changé.",
+        "ar": "حدّث أي شيء تغيّر.", "hi": "जो कुछ भी बदला है उसे अपडेट करें।",
+    },
+    "ob_name": {"en": "What's your first name?", "es": "¿Cuál es tu nombre?", "zh": "您的名字是？", "fr": "Quel est votre prénom ?", "ar": "ما اسمك الأول؟", "hi": "आपका पहला नाम क्या है?"},
+    "ob_age": {"en": "Your age", "es": "Tu edad", "zh": "您的年龄", "fr": "Votre âge", "ar": "عمرك", "hi": "आपकी उम्र"},
+    "ob_surgeon": {"en": "Your surgeon's name", "es": "Nombre de tu cirujano", "zh": "您外科医生的姓名", "fr": "Le nom de votre chirurgien", "ar": "اسم جرّاحك", "hi": "आपके सर्जन का नाम"},
+    "ob_surgery_date": {"en": "Surgery date", "es": "Fecha de la cirugía", "zh": "手术日期", "fr": "Date de l'opération", "ar": "تاريخ الجراحة", "hi": "सर्जरी की तारीख"},
+    "ob_procedure": {"en": "Which procedure did you have?", "es": "¿Qué procedimiento te realizaron?", "zh": "您做了哪种手术？", "fr": "Quelle intervention avez-vous eue ?", "ar": "ما الإجراء الذي خضعت له؟", "hi": "आपकी कौन-सी प्रक्रिया हुई थी?"},
+    "ob_start": {"en": "Start My Recovery 🌸", "es": "Comenzar mi recuperación 🌸", "zh": "开始我的康复 🌸", "fr": "Commencer mon rétablissement 🌸", "ar": "ابدأ تعافيي 🌸", "hi": "मेरी रिकवरी शुरू करें 🌸"},
+    "ob_save": {"en": "Save & Continue 🌸", "es": "Guardar y continuar 🌸", "zh": "保存并继续 🌸", "fr": "Enregistrer et continuer 🌸", "ar": "حفظ ومتابعة 🌸", "hi": "सहेजें और जारी रखें 🌸"},
+    "ob_name_error": {
+        "en": "Please enter your first name so I know what to call you.",
+        "es": "Ingresa tu nombre para saber cómo llamarte.",
+        "zh": "请输入您的名字，以便我知道如何称呼您。",
+        "fr": "Veuillez saisir votre prénom pour que je sache comment vous appeler.",
+        "ar": "من فضلك أدخل اسمك الأول حتى أعرف كيف أناديك.",
+        "hi": "कृपया अपना पहला नाम दर्ज करें ताकि मुझे पता चले कि आपको क्या कहकर बुलाऊँ।",
+    },
+}
+
+
+def get_lang():
+    """Current UI language code; defaults to English."""
+    try:
+        return st.session_state.get("lang", "en")
+    except Exception:
+        return "en"
+
+
+def t(key, **kwargs):
+    """Translate a UI key into the active language.
+
+    Falls back to English, then to the raw key, so missing translations
+    degrade gracefully instead of crashing. Optional kwargs are applied
+    with str.format() for interpolated strings.
+    """
+    entry = TRANSLATIONS.get(key, {})
+    text = entry.get(get_lang()) or entry.get("en") or key
+    if kwargs:
+        try:
+            text = text.format(**kwargs)
+        except (KeyError, IndexError, ValueError):
+            pass
+    return text
+
+# ============================================
 # COZY MESSAGES AND AFFIRMATIONS
 # ============================================
 
@@ -3464,25 +3645,25 @@ def render_bottom_nav():
 
     with col1:
         btn_type = "primary" if active_nav == "welcome" else "secondary"
-        if st.button("Home", key="nav_home", use_container_width=True, type=btn_type):
+        if st.button(t("nav_home"), key="nav_home", use_container_width=True, type=btn_type):
             st.session_state.step = "welcome"
             st.rerun()
 
     with col2:
         btn_type = "primary" if active_nav == "dashboard" else "secondary"
-        if st.button("Progress", key="nav_progress", use_container_width=True, type=btn_type):
+        if st.button(t("nav_progress"), key="nav_progress", use_container_width=True, type=btn_type):
             st.session_state.step = "dashboard"
             st.rerun()
 
     with col3:
         btn_type = "primary" if active_nav == "history" else "secondary"
-        if st.button("History", key="nav_history", use_container_width=True, type=btn_type):
+        if st.button(t("nav_history"), key="nav_history", use_container_width=True, type=btn_type):
             st.session_state.step = "history"
             st.rerun()
 
     with col4:
         btn_type = "primary" if active_nav == "settings" else "secondary"
-        if st.button("More", key="nav_settings", use_container_width=True, type=btn_type):
+        if st.button(t("nav_more"), key="nav_settings", use_container_width=True, type=btn_type):
             st.session_state.step = "settings"
             st.rerun()
 
@@ -4469,10 +4650,10 @@ def show_about():
 def show_settings():
     """Settings page with data management"""
 
-    st.markdown("""
+    st.markdown(f"""
     <div class="wellness-card">
-        <h3>⚙️ More</h3>
-        <p style="color: #3D4D3D;">Your preferences, data, resources, and help — all in one place.</p>
+        <h3>{t("more_title")}</h3>
+        <p style="color: #3D4D3D;">{t("more_subtitle")}</p>
     </div>
     """, unsafe_allow_html=True)
 
@@ -4480,10 +4661,23 @@ def show_settings():
     col_left, col_right = st.columns(2)
 
     with col_left:
-        st.markdown("#### 🎨 Appearance")
+        st.markdown(f"#### {t('appearance')}")
+
+        # Language picker — changes the whole app's UI language on the fly.
+        lang_codes = [code for code, _ in LANGUAGES]
+        current_lang_index = lang_codes.index(get_lang()) if get_lang() in lang_codes else 0
+        chosen_lang = st.selectbox(
+            t("language_label"), lang_codes, index=current_lang_index,
+            format_func=lambda code: LANG_LABELS.get(code, code), key="settings_language",
+        )
+        if chosen_lang != get_lang():
+            st.session_state.lang = chosen_lang
+            st.session_state.progress_data['lang'] = chosen_lang
+            save_progress(st.session_state.progress_data)
+            st.rerun()
 
         # Larger text for easier reading (older or post-anesthesia patients)
-        large_text = st.toggle("🔠 Larger text", value=st.session_state.progress_data.get('large_text', False), key="settings_large_text")
+        large_text = st.toggle(t("larger_text"), value=st.session_state.progress_data.get('large_text', False), key="settings_large_text")
         if large_text != st.session_state.progress_data.get('large_text', False):
             st.session_state.progress_data['large_text'] = large_text
             save_progress(st.session_state.progress_data)
@@ -4495,29 +4689,29 @@ def show_settings():
             "🎊 Confetti", "✨ Sparkles", "🦋 Butterflies"
         ]
         current_index = celebration_options.index(st.session_state.celebration_style) if st.session_state.celebration_style in celebration_options else 0
-        celebration = st.selectbox("🎉 Celebration Style", celebration_options, index=current_index, key="settings_celebration")
+        celebration = st.selectbox(t("celebration_style"), celebration_options, index=current_index, key="settings_celebration")
         if celebration != st.session_state.celebration_style:
             st.session_state.celebration_style = celebration
 
-        st.markdown("#### 🔔 Reminders")
+        st.markdown(f"#### {t('reminders_h')}")
         st.markdown("Add your medication and appointment reminders to your phone's calendar from the **Progress** page. (In-app push reminders arrive with the App Store version.)")
 
-        st.markdown("#### 📖 Resources & Help")
-        if st.button("🩺 Symptom Checker", key="more_symptoms", use_container_width=True):
+        st.markdown(f"#### {t('resources_help')}")
+        if st.button(t("symptom_checker_btn"), key="more_symptoms", use_container_width=True):
             st.session_state.step = 'symptom_checker'
             st.rerun()
-        if st.button("📚 Surgery Resources", key="more_resources", use_container_width=True):
+        if st.button(t("surgery_resources_btn"), key="more_resources", use_container_width=True):
             st.session_state.step = 'surgery_resources'
             st.rerun()
-        if st.button("❓ FAQ", key="more_faq", use_container_width=True):
+        if st.button(t("faq_btn"), key="more_faq", use_container_width=True):
             st.session_state.step = 'faq'
             st.rerun()
-        if st.button("ℹ️ About My Recovery Buddy", key="more_about", use_container_width=True):
+        if st.button(t("about_btn"), key="more_about", use_container_width=True):
             st.session_state.step = 'about'
             st.rerun()
 
     with col_right:
-        st.markdown("#### 🔒 Data & Privacy")
+        st.markdown(f"#### {t('data_privacy')}")
 
         st.markdown("""
         <div class="privacy-badge" style="margin-bottom: 1rem;">
@@ -4946,6 +5140,10 @@ def main():
         st.session_state.user_data = {}
     if 'progress_data' not in st.session_state:
         st.session_state.progress_data = load_progress()
+    # UI language — restored from saved data so the choice survives a refresh.
+    if 'lang' not in st.session_state:
+        saved_lang = st.session_state.progress_data.get('lang', 'en')
+        st.session_state.lang = saved_lang if saved_lang in LANG_LABELS else 'en'
     if 'checklist' not in st.session_state:
         st.session_state.checklist = st.session_state.progress_data.get('checklist', {})
     if 'journal_entries' not in st.session_state:
@@ -5016,28 +5214,41 @@ def main():
         </style>
         """, unsafe_allow_html=True)
 
+    # Right-to-left layout for Arabic (and any future RTL language).
+    if get_lang() in RTL_LANGS:
+        st.markdown("""
+        <style>
+        .stApp, [data-testid="stAppViewContainer"], .main .block-container {
+            direction: rtl !important;
+            text-align: right !important;
+        }
+        .stMarkdown, .stMarkdown p, .stMarkdown li, label, .stButton button,
+        .stTextInput label, .stSelectbox label, .stNumberInput label { text-align: right !important; }
+        </style>
+        """, unsafe_allow_html=True)
+
     # Show disclaimer popup on first visit
     if not st.session_state.disclaimer_accepted:
-        st.header("⚠️ Important Medical Disclaimer")
+        st.header(t("disc_title"))
 
-        st.warning("🏥 This app provides **general recovery information only** and is NOT medical advice.")
+        st.warning(t("disc_warning"))
 
-        st.write("**My Recovery Buddy does NOT:**")
-        st.write("• Provide medical diagnosis or treatment recommendations")
-        st.write("• Replace professional medical advice from your surgeon")
-        st.write("• Serve as an emergency medical resource")
+        st.write(t("disc_doesnot"))
+        st.write(t("disc_b1"))
+        st.write(t("disc_b2"))
+        st.write(t("disc_b3"))
 
-        st.write("**Always consult your surgeon or healthcare provider** for personalized medical guidance about your recovery.")
+        st.write(t("disc_consult"))
 
-        st.error("🚨 **MEDICAL EMERGENCY?** Call 911 or go to the nearest emergency room immediately.")
+        st.error(t("disc_emergency"))
 
-        st.caption("*Information compiled from board-certified medical sources including the American Society of Plastic Surgeons, Mayo Clinic, Cleveland Clinic, WebMD, and RealSelf.*")
+        st.caption(t("disc_sources"))
 
         st.divider()
 
         col1, col2, col3 = st.columns([1, 2, 1])
         with col2:
-            if st.button("I Understand - Continue to App", key="btn_accept_disclaimer", type="primary", use_container_width=True):
+            if st.button(t("disc_accept"), key="btn_accept_disclaimer", type="primary", use_container_width=True):
                 st.session_state.disclaimer_accepted = True
                 st.rerun()
         return  # Don't show rest of app until disclaimer accepted
@@ -5051,7 +5262,7 @@ def main():
     _, _hdr_em = st.columns([3, 1])
     with _hdr_em:
         st.markdown('<div class="danger-btn">', unsafe_allow_html=True)
-        if st.button("📞 Emergency", key="header_emergency", use_container_width=True):
+        if st.button(t("emergency"), key="header_emergency", use_container_width=True):
             st.session_state.step = 'emergency_contacts'
             st.rerun()
         st.markdown('</div>', unsafe_allow_html=True)
@@ -5360,8 +5571,8 @@ def show_onboarding():
 
     st.markdown(f"""
     <div class="wellness-card">
-        <h3>🌸 {'Edit Your Details' if editing else "Let's Get to Know You"}</h3>
-        <p style="color: #3D4D3D;">{'Update anything that has changed.' if editing else "A few details so I can personalize your recovery. I only ask once, and everything stays on your device."}</p>
+        <h3>🌸 {t('ob_title_edit') if editing else t('ob_title_new')}</h3>
+        <p style="color: #3D4D3D;">{t('ob_sub_edit') if editing else t('ob_sub_new')}</p>
     </div>
     """, unsafe_allow_html=True)
 
@@ -5381,22 +5592,22 @@ def show_onboarding():
     default_proc_index = proc_keys.index(pd['procedure']) if pd.get('procedure') in proc_keys else 0
 
     with st.form("onboarding_form"):
-        name = st.text_input("What's your first name?", value=default_name, placeholder="e.g. Sarah")
-        age = st.number_input("Your age", min_value=18, max_value=100, value=default_age, step=1)
-        surgeon = st.text_input("Your surgeon's name", value=default_surgeon, placeholder="e.g. Dr. Patel")
-        surgery_date = st.date_input("Surgery date", value=default_date, max_value=datetime.now().date())
+        name = st.text_input(t("ob_name"), value=default_name, placeholder="e.g. Sarah")
+        age = st.number_input(t("ob_age"), min_value=18, max_value=100, value=default_age, step=1)
+        surgeon = st.text_input(t("ob_surgeon"), value=default_surgeon, placeholder="e.g. Dr. Patel")
+        surgery_date = st.date_input(t("ob_surgery_date"), value=default_date, max_value=datetime.now().date())
         procedure = st.selectbox(
-            "Which procedure did you have?", proc_keys,
+            t("ob_procedure"), proc_keys,
             index=default_proc_index, format_func=lambda k: PROCEDURES[k]['name']
         )
         submitted = st.form_submit_button(
-            "Save & Continue 🌸" if editing else "Start My Recovery 🌸",
+            t("ob_save") if editing else t("ob_start"),
             type="primary", use_container_width=True
         )
 
     if submitted:
         if not name.strip():
-            st.error("Please enter your first name so I know what to call you.")
+            st.error(t("ob_name_error"))
             return
         recovery_day = max(1, (datetime.now().date() - surgery_date).days + 1)
         pd['name'] = name.strip()
