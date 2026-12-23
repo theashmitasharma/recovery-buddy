@@ -424,6 +424,24 @@ def loc_list(val):
         return val.get(get_lang()) or val.get("en") or []
     return val
 
+
+def render_language_picker(key, label_visibility="visible"):
+    """Language dropdown that persists the choice and reruns on change.
+    Shared by the disclaimer gate (so non-English users can switch before
+    reading anything) and the Settings page."""
+    lang_codes = [code for code, _ in LANGUAGES]
+    idx = lang_codes.index(get_lang()) if get_lang() in lang_codes else 0
+    chosen = st.selectbox(
+        t("language_label"), lang_codes, index=idx,
+        format_func=lambda code: LANG_LABELS.get(code, code),
+        key=key, label_visibility=label_visibility,
+    )
+    if chosen != get_lang():
+        st.session_state.lang = chosen
+        st.session_state.progress_data['lang'] = chosen
+        save_progress(st.session_state.progress_data)
+        st.rerun()
+
 # ============================================
 # COZY MESSAGES AND AFFIRMATIONS
 # ============================================
@@ -5102,17 +5120,7 @@ def show_settings():
         st.markdown(f"#### {t('appearance')}")
 
         # Language picker — changes the whole app's UI language on the fly.
-        lang_codes = [code for code, _ in LANGUAGES]
-        current_lang_index = lang_codes.index(get_lang()) if get_lang() in lang_codes else 0
-        chosen_lang = st.selectbox(
-            t("language_label"), lang_codes, index=current_lang_index,
-            format_func=lambda code: LANG_LABELS.get(code, code), key="settings_language",
-        )
-        if chosen_lang != get_lang():
-            st.session_state.lang = chosen_lang
-            st.session_state.progress_data['lang'] = chosen_lang
-            save_progress(st.session_state.progress_data)
-            st.rerun()
+        render_language_picker("settings_language")
 
         # Larger text for easier reading (older or post-anesthesia patients)
         large_text = st.toggle(t("larger_text"), value=st.session_state.progress_data.get('large_text', False), key="settings_large_text")
@@ -5668,6 +5676,12 @@ def main():
 
     # Show disclaimer popup on first visit
     if not st.session_state.disclaimer_accepted:
+        # Language picker top-right — this is the first screen, so a non-English
+        # speaker can switch languages before being asked to "Continue to App".
+        _dsc_sp, _dsc_lang = st.columns([2, 1])
+        with _dsc_lang:
+            render_language_picker("disclaimer_language")
+
         st.header(t("disc_title"))
 
         st.warning(t("disc_warning"))
