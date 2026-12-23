@@ -13,21 +13,31 @@ import random
 # Page config must be first Streamlit command
 st.set_page_config(page_title="My Recovery Buddy", page_icon="🌸", layout="wide")
 
-# Hide Streamlit branding for professional appearance
+# Hide Streamlit branding for professional appearance.
+# NOTE: the bottom-right "Hosted with Streamlit" badge uses hashed class names
+# that change between Streamlit versions, so we target it with WILDCARDS
+# ([class*="viewerBadge"]) and by the streamlit.io link it wraps, rather than
+# exact class names — those break on every Streamlit upgrade.
 st.markdown("""
 <style>
     #MainMenu {visibility: hidden;}
     footer {visibility: hidden;}
     header {visibility: hidden;}
-    .stDeployButton {display: none;}
-    [data-testid="stToolbar"] {display: none;}
-    [data-testid="stDecoration"] {display: none;}
-    [data-testid="stStatusWidget"] {display: none;}
-    .viewerBadge_container__1QSob {display: none;}
-    .styles_viewerBadge__1yB5_ {display: none;}
-    #stStreamlitLogo {display: none;}
-    .css-1rs6os {display: none;}
-    .css-17ziqus {display: none;}
+    .stDeployButton {display: none !important;}
+    [data-testid="stToolbar"] {display: none !important;}
+    [data-testid="stDecoration"] {display: none !important;}
+    [data-testid="stStatusWidget"] {display: none !important;}
+    [data-testid="stAppDeployButton"] {display: none !important;}
+    [data-testid="stMainMenu"] {display: none !important;}
+    #stStreamlitLogo {display: none !important;}
+    /* Bottom-right "Hosted with Streamlit" viewer badge (version-proof) */
+    [class*="viewerBadge"] {display: none !important;}
+    [class*="viewerBadge_container"] {display: none !important;}
+    [class*="viewerBadge_link"] {display: none !important;}
+    a[href*="streamlit.io"] {display: none !important;}
+    a[href*="share.streamlit.io"] {display: none !important;}
+    /* Catch-all: any fixed element pinned to the very bottom-right corner */
+    .stApp > a[href^="https://streamlit.io"] {display: none !important;}
 </style>
 """, unsafe_allow_html=True)
 
