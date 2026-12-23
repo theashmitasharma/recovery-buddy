@@ -190,6 +190,61 @@ TRANSLATIONS = {
         "ar": "من فضلك أدخل اسمك الأول حتى أعرف كيف أناديك.",
         "hi": "कृपया अपना पहला नाम दर्ज करें ताकि मुझे पता चले कि आपको क्या कहकर बुलाऊँ।",
     },
+
+    # --- Time-based greeting ({name}) ---
+    "greet_morning": {"en": "Good morning, {name}! How are you feeling today? ☀️", "es": "¡Buenos días, {name}! ¿Cómo te sientes hoy? ☀️", "zh": "早上好，{name}！今天感觉怎么样？☀️", "fr": "Bonjour, {name} ! Comment vous sentez-vous aujourd'hui ? ☀️", "ar": "صباح الخير يا {name}! كيف تشعر اليوم؟ ☀️", "hi": "सुप्रभात, {name}! आज आप कैसा महसूस कर रहे हैं? ☀️"},
+    "greet_afternoon": {"en": "Good afternoon, {name}! Hope you're having a gentle day 🌸", "es": "¡Buenas tardes, {name}! Espero que tengas un día tranquilo 🌸", "zh": "下午好，{name}！希望你今天过得平静 🌸", "fr": "Bon après-midi, {name} ! J'espère que votre journée est douce 🌸", "ar": "مساء الخير يا {name}! أتمنى أن يكون يومك لطيفًا 🌸", "hi": "नमस्कार, {name}! आशा है आपका दिन सुकून भरा हो 🌸"},
+    "greet_evening": {"en": "Good evening, {name}! Time to rest and heal 🌙", "es": "¡Buenas noches, {name}! Es hora de descansar y sanar 🌙", "zh": "晚上好，{name}！该休息和康复了 🌙", "fr": "Bonsoir, {name} ! Il est temps de vous reposer et de guérir 🌙", "ar": "مساء الخير يا {name}! حان وقت الراحة والتعافي 🌙", "hi": "शुभ संध्या, {name}! अब आराम करने और ठीक होने का समय है 🌙"},
+    "greet_night": {"en": "Hey {name}, remember to get good sleep tonight 💤", "es": "Hola {name}, recuerda dormir bien esta noche 💤", "zh": "嗨 {name}，记得今晚好好睡觉 💤", "fr": "Bonsoir {name}, pensez à bien dormir cette nuit 💤", "ar": "مرحبًا {name}، تذكّر أن تنام جيدًا الليلة 💤", "hi": "अरे {name}, आज रात अच्छी नींद लेना न भूलें 💤"},
+
+    # --- Mascot speech bubbles ---
+    "mascot_d3": {"en": "Hang in there! The first few days are the hardest.", "es": "¡Aguanta! Los primeros días son los más difíciles.", "zh": "坚持住！最初几天是最艰难的。", "fr": "Tenez bon ! Les premiers jours sont les plus difficiles.", "ar": "اصمد! الأيام الأولى هي الأصعب.", "hi": "डटे रहें! शुरुआती कुछ दिन सबसे कठिन होते हैं।"},
+    "mascot_d7": {"en": "You're doing great! Keep resting!", "es": "¡Lo estás haciendo muy bien! ¡Sigue descansando!", "zh": "你做得很好！继续休息！", "fr": "Vous vous en sortez très bien ! Continuez à vous reposer !", "ar": "أنت تبلي بلاءً حسنًا! واصل الراحة!", "hi": "आप बहुत अच्छा कर रहे हैं! आराम करते रहें!"},
+    "mascot_d14": {"en": "Look at you go! Over a week of healing!", "es": "¡Mírate! ¡Más de una semana de recuperación!", "zh": "瞧瞧你！已经康复一周多了！", "fr": "Regardez-vous ! Plus d'une semaine de guérison !", "ar": "انظر إلى تقدمك! أكثر من أسبوع من التعافي!", "hi": "देखो तुम कितना आगे बढ़े! एक हफ्ते से ज़्यादा की रिकवरी!"},
+    "mascot_d30": {"en": "Amazing progress! You're a healing superstar!", "es": "¡Un progreso increíble! ¡Eres una estrella de la recuperación!", "zh": "进步惊人！你是康复超级明星！", "fr": "Des progrès incroyables ! Vous êtes une star de la guérison !", "ar": "تقدّم مذهل! أنت نجم في التعافي!", "hi": "शानदार प्रगति! आप रिकवरी के सुपरस्टार हैं!"},
+    "mascot_d31": {"en": "Look how far you've come! 🎉", "es": "¡Mira cuánto has avanzado! 🎉", "zh": "看看你走了多远！🎉", "fr": "Regardez le chemin parcouru ! 🎉", "ar": "انظر كم قطعت من طريق! 🎉", "hi": "देखिए आप कितना आगे आ गए हैं! 🎉"},
+    "mascot_welcome_back": {"en": "Welcome back to your recovery journey!", "es": "¡Bienvenido de nuevo a tu viaje de recuperación!", "zh": "欢迎回到你的康复之旅！", "fr": "Bienvenue à nouveau dans votre parcours de rétablissement !", "ar": "مرحبًا بعودتك إلى رحلة تعافيك!", "hi": "आपकी रिकवरी यात्रा में फिर से स्वागत है!"},
+
+    # --- Home screen ---
+    "home_welcome_title": {"en": "🌸 Welcome to My Recovery Buddy", "es": "🌸 Bienvenido a My Recovery Buddy", "zh": "🌸 欢迎使用 My Recovery Buddy", "fr": "🌸 Bienvenue sur My Recovery Buddy", "ar": "🌸 مرحبًا بك في My Recovery Buddy", "hi": "🌸 My Recovery Buddy में आपका स्वागत है"},
+    "home_welcome_sub": {"en": "I'm here to support you through your post-surgery healing journey.", "es": "Estoy aquí para apoyarte en tu recuperación después de la cirugía.", "zh": "我在这里陪伴你度过术后的康复旅程。", "fr": "Je suis là pour vous accompagner dans votre rétablissement après l'opération.", "ar": "أنا هنا لدعمك خلال رحلة تعافيك بعد الجراحة.", "hi": "मैं आपकी सर्जरी के बाद की रिकवरी यात्रा में आपका साथ देने के लिए यहाँ हूँ।"},
+    "home_day_of_recovery": {"en": "Day {day} of Recovery", "es": "Día {day} de recuperación", "zh": "康复第 {day} 天", "fr": "Jour {day} du rétablissement", "ar": "اليوم {day} من التعافي", "hi": "रिकवरी का दिन {day}"},
+    "metric_last_checkin": {"en": "📅 Last Check-in", "es": "📅 Último registro", "zh": "📅 上次签到", "fr": "📅 Dernier bilan", "ar": "📅 آخر تسجيل", "hi": "📅 पिछली जांच"},
+    "metric_streak": {"en": "🔥 Streak", "es": "🔥 Racha", "zh": "🔥 连续天数", "fr": "🔥 Série", "ar": "🔥 التتابع", "hi": "🔥 निरंतरता"},
+    "metric_days": {"en": "{n} days", "es": "{n} días", "zh": "{n} 天", "fr": "{n} jours", "ar": "{n} يوم", "hi": "{n} दिन"},
+    "when_today": {"en": "today", "es": "hoy", "zh": "今天", "fr": "aujourd'hui", "ar": "اليوم", "hi": "आज"},
+    "when_tomorrow": {"en": "tomorrow", "es": "mañana", "zh": "明天", "fr": "demain", "ar": "غدًا", "hi": "कल"},
+    "when_in_days": {"en": "in {n} days", "es": "en {n} días", "zh": "{n} 天后", "fr": "dans {n} jours", "ar": "خلال {n} يوم", "hi": "{n} दिन में"},
+    "appt_next_label": {"en": "📅 **Next appointment {when}** —", "es": "📅 **Próxima cita {when}** —", "zh": "📅 **下次预约 {when}** —", "fr": "📅 **Prochain rendez-vous {when}** —", "ar": "📅 **الموعد القادم {when}** —", "hi": "📅 **अगली अपॉइंटमेंट {when}** —"},
+    "appt_at": {"en": " at {time}", "es": " a las {time}", "zh": " {time}", "fr": " à {time}", "ar": " الساعة {time}", "hi": " {time} बजे"},
+    "appt_with": {"en": " with {doc}", "es": " con {doc}", "zh": " 与 {doc}", "fr": " avec {doc}", "ar": " مع {doc}", "hi": " {doc} के साथ"},
+    "reminder_checkin": {"en": "📋 You haven't checked in today — tap **Begin Check-In** below to log how you're doing.", "es": "📋 Aún no has registrado hoy — toca **Comenzar registro** abajo para anotar cómo estás.", "zh": "📋 你今天还没有签到——点击下方的**开始签到**来记录你的状态。", "fr": "📋 Vous n'avez pas encore fait votre bilan aujourd'hui — appuyez sur **Commencer le bilan** ci-dessous pour noter comment vous allez.", "ar": "📋 لم تسجّل اليوم بعد — اضغط **ابدأ التسجيل** بالأسفل لتدوين حالتك.", "hi": "📋 आपने आज जांच नहीं की है — नीचे **जांच शुरू करें** दबाकर दर्ज करें कि आप कैसा महसूस कर रहे हैं।"},
+    "reminder_meds": {"en": "💊 Still to take today: {names}", "es": "💊 Aún por tomar hoy: {names}", "zh": "💊 今天还需服用：{names}", "fr": "💊 Encore à prendre aujourd'hui : {names}", "ar": "💊 ما زال يجب تناوله اليوم: {names}", "hi": "💊 आज अभी भी लेना बाकी: {names}"},
+    "care_tip_label": {"en": "🌿 **Care tip (Day {day}):** ", "es": "🌿 **Consejo de cuidado (Día {day}):** ", "zh": "🌿 **护理提示（第 {day} 天）：** ", "fr": "🌿 **Conseil de soin (Jour {day}) :** ", "ar": "🌿 **نصيحة العناية (اليوم {day}):** ", "hi": "🌿 **देखभाल सुझाव (दिन {day}):** "},
+    "concern_contact_btn": {"en": "📞 Contact options", "es": "📞 Opciones de contacto", "zh": "📞 联系方式", "fr": "📞 Options de contact", "ar": "📞 خيارات التواصل", "hi": "📞 संपर्क विकल्प"},
+    "home_affirmation_h": {"en": "✨ Today's Affirmation", "es": "✨ Afirmación de hoy", "zh": "✨ 今日肯定语", "fr": "✨ Affirmation du jour", "ar": "✨ تأكيد اليوم", "hi": "✨ आज की प्रेरणा"},
+    "home_wedo_h": {"en": "🌟 What We Do Together", "es": "🌟 Lo que hacemos juntos", "zh": "🌟 我们一起做的事", "fr": "🌟 Ce que nous faisons ensemble", "ar": "🌟 ما نقوم به معًا", "hi": "🌟 हम मिलकर क्या करते हैं"},
+    "home_wedo_1": {"en": "• Check your physical symptoms", "es": "• Revisar tus síntomas físicos", "zh": "• 检查你的身体症状", "fr": "• Vérifier vos symptômes physiques", "ar": "• فحص أعراضك الجسدية", "hi": "• आपके शारीरिक लक्षणों की जांच"},
+    "home_wedo_2": {"en": "• Support your emotional wellbeing", "es": "• Apoyar tu bienestar emocional", "zh": "• 支持你的情绪健康", "fr": "• Soutenir votre bien-être émotionnel", "ar": "• دعم صحتك العاطفية", "hi": "• आपकी भावनात्मक भलाई का समर्थन"},
+    "home_wedo_3": {"en": "• Provide personalized daily tips", "es": "• Ofrecer consejos diarios personalizados", "zh": "• 提供个性化的每日建议", "fr": "• Fournir des conseils quotidiens personnalisés", "ar": "• تقديم نصائح يومية مخصصة", "hi": "• व्यक्तिगत दैनिक सुझाव देना"},
+    "home_wedo_4": {"en": "• Track your healing progress", "es": "• Seguir tu progreso de recuperación", "zh": "• 跟踪你的康复进展", "fr": "• Suivre vos progrès de guérison", "ar": "• متابعة تقدّم تعافيك", "hi": "• आपकी रिकवरी प्रगति को ट्रैक करना"},
+    "begin_checkin_btn": {"en": "Begin Check-In", "es": "Comenzar registro", "zh": "开始签到", "fr": "Commencer le bilan", "ar": "ابدأ التسجيل", "hi": "जांच शुरू करें"},
+    "tip_of_day_h": {"en": "Tip of the Day", "es": "Consejo del día", "zh": "每日小贴士", "fr": "Astuce du jour", "ar": "نصيحة اليوم", "hi": "आज का सुझाव"},
+    "quick_mood_h": {"en": "😊 Quick Mood Check", "es": "😊 Chequeo rápido de ánimo", "zh": "😊 快速心情检查", "fr": "😊 Vérification rapide de l'humeur", "ar": "😊 فحص سريع للمزاج", "hi": "😊 त्वरित मूड जांच"},
+    "mood_q": {"en": "How are you feeling right now?", "es": "¿Cómo te sientes ahora mismo?", "zh": "你现在感觉如何？", "fr": "Comment vous sentez-vous en ce moment ?", "ar": "كيف تشعر الآن؟", "hi": "आप अभी कैसा महसूस कर रहे हैं?"},
+    "mood_struggling": {"en": "😢 Struggling", "es": "😢 Con dificultad", "zh": "😢 很难受", "fr": "😢 En difficulté", "ar": "😢 أعاني", "hi": "😢 संघर्ष"},
+    "mood_okay": {"en": "😐 Okay", "es": "😐 Regular", "zh": "😐 还行", "fr": "😐 Correct", "ar": "😐 لا بأس", "hi": "😐 ठीक-ठाक"},
+    "mood_good": {"en": "🙂 Good", "es": "🙂 Bien", "zh": "🙂 不错", "fr": "🙂 Bien", "ar": "🙂 جيد", "hi": "🙂 अच्छा"},
+    "mood_great": {"en": "😊 Great", "es": "😊 Genial", "zh": "😊 很好", "fr": "😊 Très bien", "ar": "😊 رائع", "hi": "😊 बहुत बढ़िया"},
+    "log_mood_btn": {"en": "Log Mood", "es": "Registrar ánimo", "zh": "记录心情", "fr": "Enregistrer l'humeur", "ar": "سجّل المزاج", "hi": "मूड दर्ज करें"},
+    "mood_logged": {"en": "✅ Mood logged: {mood}", "es": "✅ Ánimo registrado: {mood}", "zh": "✅ 心情已记录：{mood}", "fr": "✅ Humeur enregistrée : {mood}", "ar": "✅ تم تسجيل المزاج: {mood}", "hi": "✅ मूड दर्ज किया गया: {mood}"},
+    "todays_basics_h": {"en": "🌿 Today's Basics", "es": "🌿 Lo básico de hoy", "zh": "🌿 今日基础事项", "fr": "🌿 L'essentiel du jour", "ar": "🌿 أساسيات اليوم", "hi": "🌿 आज की बुनियादी बातें"},
+    "water_today": {"en": "💧 Water today: **{n}** glasses", "es": "💧 Agua hoy: **{n}** vasos", "zh": "💧 今日饮水：**{n}** 杯", "fr": "💧 Eau aujourd'hui : **{n}** verres", "ar": "💧 الماء اليوم: **{n}** أكواب", "hi": "💧 आज पानी: **{n}** गिलास"},
+    "add_water_btn": {"en": "➕ Add a glass of water", "es": "➕ Agregar un vaso de agua", "zh": "➕ 添加一杯水", "fr": "➕ Ajouter un verre d'eau", "ar": "➕ أضف كوب ماء", "hi": "➕ एक गिलास पानी जोड़ें"},
+    "rested_today": {"en": "😴 Rested well today", "es": "😴 Descansé bien hoy", "zh": "😴 今天休息得好", "fr": "😴 Bien reposé aujourd'hui", "ar": "😴 ارتحت جيدًا اليوم", "hi": "😴 आज अच्छा आराम किया"},
+    "home_privacy": {"en": "🔒 **Your data stays on your device** — We don't collect or store your personal information on external servers.", "es": "🔒 **Tus datos permanecen en tu dispositivo** — No recopilamos ni almacenamos tu información personal en servidores externos.", "zh": "🔒 **你的数据只保存在你的设备上** — 我们不会在外部服务器收集或存储你的个人信息。", "fr": "🔒 **Vos données restent sur votre appareil** — Nous ne collectons ni ne stockons vos informations personnelles sur des serveurs externes.", "ar": "🔒 **بياناتك تبقى على جهازك** — نحن لا نجمع أو نخزّن معلوماتك الشخصية على خوادم خارجية.", "hi": "🔒 **आपका डेटा आपके डिवाइस पर ही रहता है** — हम आपकी व्यक्तिगत जानकारी बाहरी सर्वरों पर एकत्र या संग्रहीत नहीं करते।"},
+    "home_review_caption": {"en": "📚 Medical information last reviewed: {date}", "es": "📚 Información médica revisada por última vez: {date}", "zh": "📚 医疗信息最后审核时间：{date}", "fr": "📚 Informations médicales revues pour la dernière fois : {date}", "ar": "📚 آخر مراجعة للمعلومات الطبية: {date}", "hi": "📚 चिकित्सा जानकारी की अंतिम समीक्षा: {date}"},
+    "home_disclaimer_caption": {"en": "💚 Remember: I'm here to support you, not replace medical advice. Always follow your surgeon's instructions.", "es": "💚 Recuerda: estoy aquí para apoyarte, no para reemplazar el consejo médico. Sigue siempre las instrucciones de tu cirujano.", "zh": "💚 请记住：我在这里支持你，而不是替代医疗建议。请始终遵循外科医生的指示。", "fr": "💚 N'oubliez pas : je suis là pour vous soutenir, pas pour remplacer un avis médical. Suivez toujours les instructions de votre chirurgien.", "ar": "💚 تذكّر: أنا هنا لدعمك، لا لأحلّ محل النصيحة الطبية. اتبع دائمًا تعليمات جرّاحك.", "hi": "💚 याद रखें: मैं आपका साथ देने के लिए हूँ, चिकित्सीय सलाह की जगह लेने के लिए नहीं। हमेशा अपने सर्जन के निर्देशों का पालन करें।"},
 }
 
 
@@ -217,6 +272,22 @@ def t(key, **kwargs):
             pass
     return text
 
+
+def loc(val):
+    """Resolve a {lang: str} dict to the active language (fallback English).
+    Passes non-dict values through unchanged, so it's safe on plain strings."""
+    if isinstance(val, dict):
+        return val.get(get_lang()) or val.get("en") or ""
+    return val
+
+
+def loc_list(val):
+    """Resolve a {lang: [...]} dict to the active language's list (fallback English).
+    Passes a plain list through unchanged."""
+    if isinstance(val, dict):
+        return val.get(get_lang()) or val.get("en") or []
+    return val
+
 # ============================================
 # COZY MESSAGES AND AFFIRMATIONS
 # ============================================
@@ -225,13 +296,13 @@ def get_time_greeting(name):
     """Get time-based greeting"""
     hour = datetime.now().hour
     if 5 <= hour < 12:
-        return f"Good morning, {name}! How are you feeling today? ☀️"
+        return t("greet_morning", name=name)
     elif 12 <= hour < 17:
-        return f"Good afternoon, {name}! Hope you're having a gentle day 🌸"
+        return t("greet_afternoon", name=name)
     elif 17 <= hour < 21:
-        return f"Good evening, {name}! Time to rest and heal 🌙"
+        return t("greet_evening", name=name)
     else:
-        return f"Hey {name}, remember to get good sleep tonight 💤"
+        return t("greet_night", name=name)
 
 AFFIRMATIONS = [
     "You're doing amazing 💚",
@@ -289,31 +360,122 @@ DAILY_TIPS = [
     {"tip": "Be patient with bruising - it can take weeks to fade 💜", "icon": "💜"}
 ]
 
-# Recovery milestones by day
+# Localized tip text, aligned 1:1 (by index) with DAILY_TIPS above.
+# Rendered with loc_list(DAILY_TIPS_L)[index]; icons come from DAILY_TIPS.
+DAILY_TIPS_L = {
+    "en": [tip["tip"] for tip in DAILY_TIPS],
+    "es": [
+        "¡Mantente hidratado! Intenta tomar 8 vasos de agua hoy 💧",
+        "Duerme con la cabeza elevada para reducir la hinchazón 🛏️",
+        "Evita las comidas saladas: aumentan la hinchazón 🧂",
+        "Da paseos cortos si tu cirujano lo aprueba 🚶",
+        "Aplica hielo según las indicaciones (20 min sí, 20 min no) 🧊",
+        "Usa tus prendas de compresión según las instrucciones 👕",
+        "Evita mirar demasiado hacia abajo al teléfono 📱",
+        "¡No faltes a tus citas de seguimiento! 📅",
+        "No te saltes comidas: tu cuerpo necesita energía para sanar 🍎",
+        "Evita el alcohol: puede aumentar la hinchazón y los moretones 🍷",
+        "¡No fumes! Retrasa mucho la recuperación 🚭",
+        "Toma tus medicamentos a tiempo ⏰",
+        "Consume suficiente proteína para reparar los tejidos 🥚",
+        "Evita las actividades intensas hasta que te lo autoricen 🏃",
+        "Ten paciencia con los moretones: pueden tardar semanas en desaparecer 💜",
+    ],
+    "zh": [
+        "保持水分！今天争取喝 8 杯水 💧",
+        "垫高头部睡觉以减轻肿胀 🛏️",
+        "避免咸食——会加重肿胀 🧂",
+        "如果外科医生允许，可以短距离散步 🚶",
+        "按指示冰敷（敷 20 分钟，停 20 分钟）🧊",
+        "按指示穿戴你的加压衣物 👕",
+        "避免过度低头看手机 📱",
+        "按时参加复诊！📅",
+        "不要不吃饭——身体需要能量来愈合 🍎",
+        "避免饮酒——它会加重肿胀和淤青 🍷",
+        "不要吸烟！它会显著延缓愈合 🚭",
+        "按时服药 ⏰",
+        "摄入充足蛋白质以修复组织 🥚",
+        "在获得许可前避免剧烈活动 🏃",
+        "对淤青要有耐心——可能需要数周才能消退 💜",
+    ],
+    "fr": [
+        "Restez hydraté ! Visez 8 verres d'eau aujourd'hui 💧",
+        "Dormez surélevé pour réduire le gonflement 🛏️",
+        "Évitez les aliments salés : ils augmentent le gonflement 🧂",
+        "Faites de courtes marches si votre chirurgien l'autorise 🚶",
+        "Appliquez de la glace selon les indications (20 min oui, 20 min non) 🧊",
+        "Portez vos vêtements de compression comme indiqué 👕",
+        "Évitez de trop baisser la tête vers votre téléphone 📱",
+        "Ne manquez pas vos rendez-vous de suivi ! 📅",
+        "Ne sautez pas de repas : votre corps a besoin d'énergie pour guérir 🍎",
+        "Évitez l'alcool : il peut augmenter le gonflement et les ecchymoses 🍷",
+        "Ne fumez pas ! Cela retarde considérablement la guérison 🚭",
+        "Prenez vos médicaments à l'heure ⏰",
+        "Consommez suffisamment de protéines pour réparer les tissus 🥚",
+        "Évitez les activités intenses jusqu'à autorisation 🏃",
+        "Soyez patient avec les ecchymoses : elles peuvent mettre des semaines à disparaître 💜",
+    ],
+    "ar": [
+        "حافظ على ترطيب جسمك! استهدف 8 أكواب ماء اليوم 💧",
+        "نم مع رفع رأسك لتقليل التورّم 🛏️",
+        "تجنّب الأطعمة المالحة؛ فهي تزيد التورّم 🧂",
+        "قم بنزهات قصيرة إذا سمح جرّاحك 🚶",
+        "ضع الثلج حسب التعليمات (20 دقيقة وضعًا، 20 دقيقة راحة) 🧊",
+        "ارتدِ ملابس الضغط حسب التعليمات 👕",
+        "تجنّب النظر إلى هاتفك للأسفل كثيرًا 📱",
+        "لا تفوّت مواعيد المتابعة! 📅",
+        "لا تتخطَّ الوجبات؛ جسدك يحتاج الطاقة للشفاء 🍎",
+        "تجنّب الكحول؛ فقد يزيد التورّم والكدمات 🍷",
+        "ممنوع التدخين! فهو يؤخّر الشفاء كثيرًا 🚭",
+        "تناول أدويتك في مواعيدها ⏰",
+        "احصل على كمية كافية من البروتين لإصلاح الأنسجة 🥚",
+        "تجنّب الأنشطة الشاقة حتى يُسمح لك 🏃",
+        "كن صبورًا مع الكدمات؛ فقد تستغرق أسابيع لتختفي 💜",
+    ],
+    "hi": [
+        "हाइड्रेटेड रहें! आज 8 गिलास पानी पीने का लक्ष्य रखें 💧",
+        "सूजन कम करने के लिए सिर ऊँचा करके सोएं 🛏️",
+        "नमकीन भोजन से बचें — ये सूजन बढ़ाते हैं 🧂",
+        "यदि आपके सर्जन अनुमति दें तो छोटी सैर करें 🚶",
+        "निर्देशानुसार बर्फ लगाएं (20 मिनट लगाएं, 20 मिनट हटाएं) 🧊",
+        "निर्देशानुसार अपने कम्प्रेशन गारमेंट पहनें 👕",
+        "फ़ोन की ओर बहुत देर तक नीचे देखने से बचें 📱",
+        "अपनी फ़ॉलो-अप अपॉइंटमेंट न चूकें! 📅",
+        "भोजन न छोड़ें — ठीक होने के लिए आपके शरीर को ऊर्जा चाहिए 🍎",
+        "शराब से बचें — इससे सूजन और नील बढ़ सकते हैं 🍷",
+        "धूम्रपान न करें! यह उपचार को काफी धीमा कर देता है 🚭",
+        "अपनी दवाएं समय पर लें ⏰",
+        "ऊतकों की मरम्मत के लिए पर्याप्त प्रोटीन लें 🥚",
+        "अनुमति मिलने तक कठिन गतिविधियों से बचें 🏃",
+        "नील के प्रति धैर्य रखें — इन्हें फीका होने में हफ्ते लग सकते हैं 💜",
+    ],
+}
+
+# Recovery milestones by day. title/message are {lang: str} — resolve with loc().
 RECOVERY_MILESTONES = {
-    1: {"title": "Day 1 - Rest Day", "message": "Focus on rest. Swelling is normal.", "icon": "🛏️"},
-    3: {"title": "Day 3 - Peak Swelling", "message": "Swelling peaks around day 2-3. This is normal!", "icon": "📈"},
-    7: {"title": "Week 1 Complete!", "message": "Major milestone! Stitches may be removed soon.", "icon": "🎉"},
-    14: {"title": "Two Weeks!", "message": "Swelling starts decreasing. Bruising fading.", "icon": "🌟"},
-    21: {"title": "Three Weeks!", "message": "Most bruising should be gone. Feeling more normal!", "icon": "✨"},
-    30: {"title": "One Month!", "message": "Major healing accomplished. Results emerging!", "icon": "🏆"},
-    60: {"title": "Two Months!", "message": "Swelling continues to improve. Almost there!", "icon": "🌸"},
-    90: {"title": "Three Months!", "message": "Final results starting to show!", "icon": "💫"}
+    1: {"title": {"en": "Day 1 - Rest Day", "es": "Día 1 - Día de descanso", "zh": "第 1 天 - 休息日", "fr": "Jour 1 - Journée de repos", "ar": "اليوم 1 - يوم راحة", "hi": "दिन 1 - आराम का दिन"}, "message": {"en": "Focus on rest. Swelling is normal.", "es": "Concéntrate en descansar. La hinchazón es normal.", "zh": "专注休息。肿胀是正常的。", "fr": "Concentrez-vous sur le repos. Le gonflement est normal.", "ar": "ركّز على الراحة. التورّم أمر طبيعي.", "hi": "आराम पर ध्यान दें। सूजन सामान्य है।"}, "icon": "🛏️"},
+    3: {"title": {"en": "Day 3 - Peak Swelling", "es": "Día 3 - Máxima hinchazón", "zh": "第 3 天 - 肿胀高峰", "fr": "Jour 3 - Pic de gonflement", "ar": "اليوم 3 - ذروة التورّم", "hi": "दिन 3 - सबसे अधिक सूजन"}, "message": {"en": "Swelling peaks around day 2-3. This is normal!", "es": "La hinchazón alcanza su punto máximo alrededor del día 2-3. ¡Es normal!", "zh": "肿胀通常在第 2-3 天达到高峰。这是正常的！", "fr": "Le gonflement culmine vers le 2e-3e jour. C'est normal !", "ar": "يبلغ التورّم ذروته حوالي اليوم 2-3. هذا طبيعي!", "hi": "सूजन दूसरे-तीसरे दिन के आसपास चरम पर होती है। यह सामान्य है!"}, "icon": "📈"},
+    7: {"title": {"en": "Week 1 Complete!", "es": "¡Primera semana completa!", "zh": "第一周完成！", "fr": "Première semaine terminée !", "ar": "اكتمل الأسبوع الأول!", "hi": "पहला सप्ताह पूरा!"}, "message": {"en": "Major milestone! Stitches may be removed soon.", "es": "¡Un gran logro! Pronto podrían retirarte los puntos.", "zh": "重要里程碑！缝线可能很快就会拆除。", "fr": "Étape importante ! Les points de suture pourraient bientôt être retirés.", "ar": "إنجاز كبير! قد تُزال الغرز قريبًا.", "hi": "बड़ी उपलब्धि! टांके जल्द ही हट सकते हैं।"}, "icon": "🎉"},
+    14: {"title": {"en": "Two Weeks!", "es": "¡Dos semanas!", "zh": "两周了！", "fr": "Deux semaines !", "ar": "أسبوعان!", "hi": "दो सप्ताह!"}, "message": {"en": "Swelling starts decreasing. Bruising fading.", "es": "La hinchazón comienza a disminuir. Los moretones se desvanecen.", "zh": "肿胀开始消退，淤青逐渐消失。", "fr": "Le gonflement commence à diminuer. Les ecchymoses s'estompent.", "ar": "يبدأ التورّم بالانحسار. والكدمات تتلاشى.", "hi": "सूजन कम होने लगती है। नील फीके पड़ने लगते हैं।"}, "icon": "🌟"},
+    21: {"title": {"en": "Three Weeks!", "es": "¡Tres semanas!", "zh": "三周了！", "fr": "Trois semaines !", "ar": "ثلاثة أسابيع!", "hi": "तीन सप्ताह!"}, "message": {"en": "Most bruising should be gone. Feeling more normal!", "es": "La mayoría de los moretones deberían haber desaparecido. ¡Te sientes más normal!", "zh": "大部分淤青应该已经消退。感觉更正常了！", "fr": "La plupart des ecchymoses devraient avoir disparu. Vous vous sentez plus normal !", "ar": "من المفترض أن تكون معظم الكدمات قد زالت. تشعر بحال أفضل!", "hi": "अधिकांश नील चले जाने चाहिए। अब अधिक सामान्य महसूस हो रहा है!"}, "icon": "✨"},
+    30: {"title": {"en": "One Month!", "es": "¡Un mes!", "zh": "一个月了！", "fr": "Un mois !", "ar": "شهر واحد!", "hi": "एक महीना!"}, "message": {"en": "Major healing accomplished. Results emerging!", "es": "Gran parte de la recuperación lograda. ¡Los resultados empiezan a verse!", "zh": "主要的愈合已完成。效果开始显现！", "fr": "La majeure partie de la guérison est accomplie. Les résultats apparaissent !", "ar": "تحقّق جزء كبير من الشفاء. وبدأت النتائج بالظهور!", "hi": "अधिकांश उपचार पूरा हुआ। परिणाम दिखने लगे हैं!"}, "icon": "🏆"},
+    60: {"title": {"en": "Two Months!", "es": "¡Dos meses!", "zh": "两个月了！", "fr": "Deux mois !", "ar": "شهران!", "hi": "दो महीने!"}, "message": {"en": "Swelling continues to improve. Almost there!", "es": "La hinchazón sigue mejorando. ¡Ya casi llegas!", "zh": "肿胀持续改善。就快好了！", "fr": "Le gonflement continue de s'améliorer. Vous y êtes presque !", "ar": "يستمر التورّم في التحسّن. أوشكت على الوصول!", "hi": "सूजन में सुधार जारी है। बस पहुँचने ही वाले हैं!"}, "icon": "🌸"},
+    90: {"title": {"en": "Three Months!", "es": "¡Tres meses!", "zh": "三个月了！", "fr": "Trois mois !", "ar": "ثلاثة أشهر!", "hi": "तीन महीने!"}, "message": {"en": "Final results starting to show!", "es": "¡Los resultados finales empiezan a notarse!", "zh": "最终效果开始显现！", "fr": "Les résultats définitifs commencent à apparaître !", "ar": "بدأت النتائج النهائية بالظهور!", "hi": "अंतिम परिणाम दिखने लगे हैं!"}, "icon": "💫"}
 }
 
 # Mascot expressions based on recovery day
 def get_mascot_message(day):
     """Get mascot message based on recovery day"""
     if day <= 3:
-        return {"emoji": "🌸", "expression": "determined", "message": "Hang in there! The first few days are the hardest."}
+        return {"emoji": "🌸", "expression": "determined", "message": t("mascot_d3")}
     elif day <= 7:
-        return {"emoji": "🌸", "expression": "encouraging", "message": "You're doing great! Keep resting!"}
+        return {"emoji": "🌸", "expression": "encouraging", "message": t("mascot_d7")}
     elif day <= 14:
-        return {"emoji": "🌸", "expression": "happy", "message": "Look at you go! Over a week of healing!"}
+        return {"emoji": "🌸", "expression": "happy", "message": t("mascot_d14")}
     elif day <= 30:
-        return {"emoji": "🌸", "expression": "proud", "message": "Amazing progress! You're a healing superstar!"}
+        return {"emoji": "🌸", "expression": "proud", "message": t("mascot_d30")}
     else:
-        return {"emoji": "🌸", "expression": "celebrating", "message": "Look how far you've come! 🎉"}
+        return {"emoji": "🌸", "expression": "celebrating", "message": t("mascot_d31")}
 
 # Self-care checklist items
 SELF_CARE_CHECKLIST = [
@@ -3290,16 +3452,70 @@ DEFAULT_TIPS = {
 }
 
 # Affirmations
-AFFIRMATIONS = [
-    "Healing is not linear, and that's perfectly okay.",
-    "Your body is doing incredible work right now.",
-    "Rest is not lazy - it's essential for recovery.",
-    "Be patient with yourself. You're doing better than you think.",
-    "Every day brings you closer to your final results.",
-    "It's okay to have hard days. They don't last forever.",
-    "You are brave for taking this step for yourself.",
-    "Trust the process. Trust your body. Trust yourself.",
-]
+# Localized {lang: [...]} — resolve with loc_list(AFFIRMATIONS). Lists stay the
+# same length across languages so index-based access works in every language.
+AFFIRMATIONS = {
+    "en": [
+        "Healing is not linear, and that's perfectly okay.",
+        "Your body is doing incredible work right now.",
+        "Rest is not lazy - it's essential for recovery.",
+        "Be patient with yourself. You're doing better than you think.",
+        "Every day brings you closer to your final results.",
+        "It's okay to have hard days. They don't last forever.",
+        "You are brave for taking this step for yourself.",
+        "Trust the process. Trust your body. Trust yourself.",
+    ],
+    "es": [
+        "La recuperación no es lineal, y eso está perfectamente bien.",
+        "Tu cuerpo está haciendo un trabajo increíble en este momento.",
+        "Descansar no es pereza: es esencial para la recuperación.",
+        "Ten paciencia contigo mismo. Lo estás haciendo mejor de lo que crees.",
+        "Cada día te acerca más a tus resultados finales.",
+        "Está bien tener días difíciles. No duran para siempre.",
+        "Eres valiente por dar este paso por ti mismo.",
+        "Confía en el proceso. Confía en tu cuerpo. Confía en ti.",
+    ],
+    "zh": [
+        "康复不是一条直线，这完全没关系。",
+        "你的身体此刻正在做着了不起的工作。",
+        "休息不是懒惰——它对康复至关重要。",
+        "对自己耐心一点。你做得比你想象的更好。",
+        "每一天都让你更接近最终的效果。",
+        "有艰难的日子也没关系，它们不会永远持续。",
+        "为自己迈出这一步，你很勇敢。",
+        "相信过程，相信你的身体，相信你自己。",
+    ],
+    "fr": [
+        "La guérison n'est pas linéaire, et c'est tout à fait normal.",
+        "Votre corps accomplit un travail incroyable en ce moment.",
+        "Se reposer n'est pas de la paresse : c'est essentiel pour la guérison.",
+        "Soyez patient avec vous-même. Vous vous en sortez mieux que vous ne le pensez.",
+        "Chaque jour vous rapproche de vos résultats définitifs.",
+        "Il est normal d'avoir des jours difficiles. Ils ne durent pas éternellement.",
+        "Vous êtes courageux d'avoir franchi ce pas pour vous-même.",
+        "Faites confiance au processus. Faites confiance à votre corps. Faites-vous confiance.",
+    ],
+    "ar": [
+        "التعافي ليس خطًّا مستقيمًا، وهذا أمر طبيعي تمامًا.",
+        "جسدك يقوم بعمل رائع الآن.",
+        "الراحة ليست كسلًا، بل ضرورية للتعافي.",
+        "كن صبورًا مع نفسك. أنت تبلي أفضل مما تظن.",
+        "كل يوم يقرّبك من نتائجك النهائية.",
+        "لا بأس أن تمر بأيام صعبة. فهي لا تدوم إلى الأبد.",
+        "أنت شجاع لأنك اتخذت هذه الخطوة من أجل نفسك.",
+        "ثق بالعملية. ثق بجسدك. ثق بنفسك.",
+    ],
+    "hi": [
+        "रिकवरी सीधी रेखा में नहीं होती, और यह बिल्कुल ठीक है।",
+        "आपका शरीर इस समय अद्भुत काम कर रहा है।",
+        "आराम करना आलस्य नहीं है — यह रिकवरी के लिए ज़रूरी है।",
+        "खुद के साथ धैर्य रखें। आप जितना सोचते हैं उससे बेहतर कर रहे हैं।",
+        "हर दिन आपको आपके अंतिम परिणामों के करीब लाता है।",
+        "कठिन दिन आना सामान्य है। वे हमेशा नहीं रहते।",
+        "अपने लिए यह कदम उठाने के लिए आप बहादुर हैं।",
+        "प्रक्रिया पर भरोसा रखें। अपने शरीर पर भरोसा रखें। खुद पर भरोसा रखें।",
+    ],
+}
 
 # Community recovery quotes
 COMMUNITY_QUOTES = [
@@ -5015,7 +5231,8 @@ def show_self_care():
     today = datetime.now().strftime('%Y-%m-%d')
 
     # Show affirmation
-    affirmation = AFFIRMATIONS[st.session_state.affirmation_index]
+    _affs = loc_list(AFFIRMATIONS)
+    affirmation = _affs[st.session_state.affirmation_index % len(_affs)]
     st.markdown(f"""
     <div class="info-box" style="text-align: center;">
         <p style="font-size: 1.1rem; font-style: italic;">✨ {affirmation}</p>
@@ -5201,7 +5418,7 @@ def main():
         # Use day of year for consistent daily tips
         st.session_state.daily_tip_index = datetime.now().timetuple().tm_yday % len(DAILY_TIPS)
     if 'affirmation_index' not in st.session_state:
-        st.session_state.affirmation_index = random.randint(0, len(AFFIRMATIONS) - 1)
+        st.session_state.affirmation_index = random.randint(0, len(loc_list(AFFIRMATIONS)) - 1)
 
     # Larger-text accessibility mode (opt-in, persisted)
     if st.session_state.progress_data.get('large_text'):
@@ -5346,7 +5563,7 @@ def show_welcome():
         greeting = get_time_greeting(saved_name)
         st.header(greeting)
 
-        mascot = get_mascot_message(recovery_day) if recovery_day > 0 else {"emoji": "🌸", "message": "Welcome back to your recovery journey!"}
+        mascot = get_mascot_message(recovery_day) if recovery_day > 0 else {"emoji": "🌸", "message": t("mascot_welcome_back")}
         st.write(f"{mascot['emoji']} *\"{mascot['message']}\"*")
 
         # Show recovery milestone if applicable
@@ -5354,20 +5571,20 @@ def show_welcome():
             milestone_days = sorted([d for d in RECOVERY_MILESTONES.keys() if d <= recovery_day], reverse=True)
             if milestone_days:
                 milestone = RECOVERY_MILESTONES[milestone_days[0]]
-                st.success(f"{milestone['icon']} **{milestone['title']}** — Day {recovery_day} of Recovery\n\n{milestone['message']}")
+                st.success(f"{milestone['icon']} **{loc(milestone['title'])}** — {t('home_day_of_recovery', day=recovery_day)}\n\n{loc(milestone['message'])}")
 
         # Show stats
         last_check = st.session_state.progress_data.get('last_check_in')
         if last_check:
             col1, col2 = st.columns(2)
             with col1:
-                st.metric("📅 Last Check-in", last_check)
+                st.metric(t("metric_last_checkin"), last_check)
             with col2:
-                st.metric("🔥 Streak", f"{st.session_state.streak} days")
+                st.metric(t("metric_streak"), t("metric_days", n=st.session_state.streak))
 
     else:
-        st.header("🌸 Welcome to My Recovery Buddy")
-        st.write("I'm here to support you through your post-surgery healing journey.")
+        st.header(t("home_welcome_title"))
+        st.write(t("home_welcome_sub"))
 
     # Next follow-up appointment reminder
     _appts = sorted(st.session_state.progress_data.get('appointments', []), key=lambda a: a.get('date', ''))
@@ -5384,12 +5601,14 @@ def show_welcome():
         _d = _next_appt.get('date', '')
         try:
             _days = (datetime.strptime(_d, '%Y-%m-%d').date() - _today).days
-            _when = "today" if _days == 0 else "tomorrow" if _days == 1 else f"in {_days} days"
+            _when = t("when_today") if _days == 0 else t("when_tomorrow") if _days == 1 else t("when_in_days", n=_days)
         except (TypeError, ValueError):
             _when = ""
         _doc = _next_appt.get('doctor', '')
         _tm = _next_appt.get('time', '')
-        st.info(f"📅 **Next appointment {_when}** — {_d}{(' at ' + _tm) if _tm else ''}{(' with ' + _doc) if _doc else ''}")
+        _at = t("appt_at", time=_tm) if _tm else ''
+        _wth = t("appt_with", doc=_doc) if _doc else ''
+        st.info(f"{t('appt_next_label', when=_when)} {_d}{_at}{_wth}")
 
     # --- Today's reminders ---
     _name = st.session_state.progress_data.get('name', '')
@@ -5397,7 +5616,7 @@ def show_welcome():
     _today_str = datetime.now().strftime('%Y-%m-%d')
     _checked_in = any(e.get('date') == _today_str for e in _entries)
     if not _checked_in:
-        st.info("📋 You haven't checked in today — tap **Begin Check-In** below to log how you're doing.")
+        st.info(t("reminder_checkin"))
 
     # Medications still to take today
     _untaken = [m for m in st.session_state.progress_data.get('medications', [])
@@ -5406,7 +5625,7 @@ def show_welcome():
         _names = ", ".join(
             (m.get('name', '') + (f" ({m.get('time')})" if m.get('time') else "")) for m in _untaken[:3]
         )
-        st.warning(f"💊 Still to take today: {_names}")
+        st.warning(t("reminder_meds", names=_names))
 
     # Procedure-specific care tip for the current recovery day
     _proc = PROCEDURES.get(st.session_state.progress_data.get('procedure', ''), {})
@@ -5417,7 +5636,7 @@ def show_welcome():
             _eligible = [d for d in _tips.keys() if int(d) <= _rday]
             if _eligible:
                 _tip_day = max(_eligible, key=lambda d: int(d))
-                st.success(f"🌿 **Care tip (Day {_tip_day}):** {_tips[_tip_day]}")
+                st.success(f"{t('care_tip_label', day=_tip_day)}{_tips[_tip_day]}")
         except (TypeError, ValueError):
             pass
 
@@ -5425,7 +5644,7 @@ def show_welcome():
     _concern = recovery_concern_message()
     if _concern:
         st.warning(f"⚠️ {_concern}")
-        if st.button("📞 Contact options", key="home_concern_contact"):
+        if st.button(t("concern_contact_btn"), key="home_concern_contact"):
             st.session_state.step = 'emergency_contacts'
             st.rerun()
 
@@ -5435,41 +5654,44 @@ def show_welcome():
     col_left, col_right = st.columns(2)
 
     with col_left:
-        st.subheader("✨ Today's Affirmation")
-        affirmation = random.choice(AFFIRMATIONS)
+        st.subheader(t("home_affirmation_h"))
+        affirmation = random.choice(loc_list(AFFIRMATIONS))
         st.info(f"*\"{affirmation}\"*")
 
-        st.subheader("🌟 What We Do Together")
-        st.write("• Check your physical symptoms")
-        st.write("• Support your emotional wellbeing")
-        st.write("• Provide personalized daily tips")
-        st.write("• Track your healing progress")
+        st.subheader(t("home_wedo_h"))
+        st.write(t("home_wedo_1"))
+        st.write(t("home_wedo_2"))
+        st.write(t("home_wedo_3"))
+        st.write(t("home_wedo_4"))
 
-        if st.button("Begin Check-In", key="welcome_begin_checkin", type="primary", use_container_width=True):
+        if st.button(t("begin_checkin_btn"), key="welcome_begin_checkin", type="primary", use_container_width=True):
             st.session_state.step = 'physical_checkin'
             st.rerun()
 
     with col_right:
-        # Daily Tip
-        daily_tip = DAILY_TIPS[st.session_state.daily_tip_index]
-        st.subheader(f"{daily_tip['icon']} Tip of the Day")
-        st.warning(daily_tip['tip'])
+        # Daily Tip (icon from DAILY_TIPS, text localized via DAILY_TIPS_L)
+        _tip_idx = st.session_state.daily_tip_index
+        _tips_loc = loc_list(DAILY_TIPS_L)
+        daily_tip = DAILY_TIPS[_tip_idx]
+        st.subheader(f"{daily_tip['icon']} {t('tip_of_day_h')}")
+        st.warning(_tips_loc[_tip_idx % len(_tips_loc)])
 
         # Quick mood check using radio buttons
-        st.subheader("😊 Quick Mood Check")
-        mood_options = ["😢 Struggling", "😐 Okay", "🙂 Good", "😊 Great"]
+        st.subheader(t("quick_mood_h"))
+        mood_options = [t("mood_struggling"), t("mood_okay"), t("mood_good"), t("mood_great")]
         selected_mood = st.radio(
-            "How are you feeling right now?",
+            t("mood_q"),
             options=mood_options,
             horizontal=True,
             key="quick_mood_radio",
             label_visibility="collapsed"
         )
 
-        if st.button("Log Mood", key="log_mood_btn"):
-            # Parse the selection
-            emoji = selected_mood.split()[0]
-            label = selected_mood.split()[1]
+        if st.button(t("log_mood_btn"), key="log_mood_btn"):
+            # Split off the leading emoji; the rest is the (possibly multi-word) label.
+            _parts = selected_mood.split(" ", 1)
+            emoji = _parts[0]
+            label = _parts[1] if len(_parts) > 1 else selected_mood
             mood_entry = {
                 'date': datetime.now().strftime('%Y-%m-%d'),
                 'time': datetime.now().strftime('%H:%M'),
@@ -5479,20 +5701,20 @@ def show_welcome():
             st.session_state.mood_history.append(mood_entry)
             st.session_state.progress_data['mood_history'] = st.session_state.mood_history
             save_progress(st.session_state.progress_data)
-            st.success(f"✅ Mood logged: {emoji} {label}")
+            st.success(t("mood_logged", mood=selected_mood))
 
         # Today's basics: water + rest (persisted per day)
-        st.subheader("🌿 Today's Basics")
+        st.subheader(t("todays_basics_h"))
         _dl = st.session_state.progress_data.get('daily_log', {})
         _today_dl = dict(_dl.get(_today_str, {"water": 0, "rested": False}))
-        st.markdown(f"💧 Water today: **{_today_dl.get('water', 0)}** glasses")
-        if st.button("➕ Add a glass of water", key="add_water"):
+        st.markdown(t("water_today", n=_today_dl.get('water', 0)))
+        if st.button(t("add_water_btn"), key="add_water"):
             _today_dl['water'] = _today_dl.get('water', 0) + 1
             _dl[_today_str] = _today_dl
             st.session_state.progress_data['daily_log'] = _dl
             save_progress(st.session_state.progress_data)
             st.rerun()
-        _rested = st.checkbox("😴 Rested well today", value=_today_dl.get('rested', False), key="rested_today")
+        _rested = st.checkbox(t("rested_today"), value=_today_dl.get('rested', False), key="rested_today")
         if _rested != _today_dl.get('rested', False):
             _today_dl['rested'] = _rested
             _dl[_today_str] = _today_dl
@@ -5503,9 +5725,9 @@ def show_welcome():
     st.divider()
 
     # Privacy and disclaimer
-    st.info("🔒 **Your data stays on your device** — We don't collect or store your personal information on external servers.")
-    st.caption(f"📚 Medical information last reviewed: {LAST_MEDICAL_REVIEW}")
-    st.caption("💚 Remember: I'm here to support you, not replace medical advice. Always follow your surgeon's instructions.")
+    st.info(t("home_privacy"))
+    st.caption(t("home_review_caption", date=LAST_MEDICAL_REVIEW))
+    st.caption(t("home_disclaimer_caption"))
 
 
 def show_history():
@@ -6445,7 +6667,7 @@ def show_complete():
     """, unsafe_allow_html=True)
 
     # Affirmation
-    affirmation = random.choice(AFFIRMATIONS)
+    affirmation = random.choice(loc_list(AFFIRMATIONS))
     st.markdown(f"""
     <div class="affirmation">{affirmation}</div>
     """, unsafe_allow_html=True)
