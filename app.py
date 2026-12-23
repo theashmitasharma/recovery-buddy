@@ -38,6 +38,15 @@ st.markdown("""
     a[href*="share.streamlit.io"] {display: none !important;}
     /* Catch-all: any fixed element pinned to the very bottom-right corner */
     .stApp > a[href^="https://streamlit.io"] {display: none !important;}
+    /* "Manage app" button — only the owner sees this, but hide it too */
+    [data-testid="manage-app-button"] {display: none !important;}
+    [data-testid="stAppToolbar"] {display: none !important;}
+    .stAppToolbar {display: none !important;}
+    [class*="manageAppButton"] {display: none !important;}
+    [class*="_profileContainer"] {display: none !important;}
+    [class*="_terminalButton"] {display: none !important;}
+    /* Any leftover avatar/profile pill the badge may leave behind */
+    [class*="profileContainer"], [class*="profilePreview"] {display: none !important;}
 </style>
 """, unsafe_allow_html=True)
 
