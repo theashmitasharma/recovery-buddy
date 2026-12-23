@@ -245,6 +245,142 @@ TRANSLATIONS = {
     "home_privacy": {"en": "🔒 **Your data stays on your device** — We don't collect or store your personal information on external servers.", "es": "🔒 **Tus datos permanecen en tu dispositivo** — No recopilamos ni almacenamos tu información personal en servidores externos.", "zh": "🔒 **你的数据只保存在你的设备上** — 我们不会在外部服务器收集或存储你的个人信息。", "fr": "🔒 **Vos données restent sur votre appareil** — Nous ne collectons ni ne stockons vos informations personnelles sur des serveurs externes.", "ar": "🔒 **بياناتك تبقى على جهازك** — نحن لا نجمع أو نخزّن معلوماتك الشخصية على خوادم خارجية.", "hi": "🔒 **आपका डेटा आपके डिवाइस पर ही रहता है** — हम आपकी व्यक्तिगत जानकारी बाहरी सर्वरों पर एकत्र या संग्रहीत नहीं करते।"},
     "home_review_caption": {"en": "📚 Medical information last reviewed: {date}", "es": "📚 Información médica revisada por última vez: {date}", "zh": "📚 医疗信息最后审核时间：{date}", "fr": "📚 Informations médicales revues pour la dernière fois : {date}", "ar": "📚 آخر مراجعة للمعلومات الطبية: {date}", "hi": "📚 चिकित्सा जानकारी की अंतिम समीक्षा: {date}"},
     "home_disclaimer_caption": {"en": "💚 Remember: I'm here to support you, not replace medical advice. Always follow your surgeon's instructions.", "es": "💚 Recuerda: estoy aquí para apoyarte, no para reemplazar el consejo médico. Sigue siempre las instrucciones de tu cirujano.", "zh": "💚 请记住：我在这里支持你，而不是替代医疗建议。请始终遵循外科医生的指示。", "fr": "💚 N'oubliez pas : je suis là pour vous soutenir, pas pour remplacer un avis médical. Suivez toujours les instructions de votre chirurgien.", "ar": "💚 تذكّر: أنا هنا لدعمك، لا لأحلّ محل النصيحة الطبية. اتبع دائمًا تعليمات جرّاحك.", "hi": "💚 याद रखें: मैं आपका साथ देने के लिए हूँ, चिकित्सीय सलाह की जगह लेने के लिए नहीं। हमेशा अपने सर्जन के निर्देशों का पालन करें।"},
+
+    # --- Mood tracker ---
+    "mt_title": {"en": "😊 How Are You Feeling?", "es": "😊 ¿Cómo te sientes?", "zh": "😊 你感觉如何？", "fr": "😊 Comment vous sentez-vous ?", "ar": "😊 كيف تشعر؟", "hi": "😊 आप कैसा महसूस कर रहे हैं?"},
+    "mt_subtitle": {"en": "Track your emotional wellbeing during recovery.", "es": "Haz seguimiento de tu bienestar emocional durante la recuperación.", "zh": "在康复期间记录你的情绪健康。", "fr": "Suivez votre bien-être émotionnel pendant la convalescence.", "ar": "تابع صحتك العاطفية أثناء التعافي.", "hi": "रिकवरी के दौरान अपनी भावनात्मक भलाई को ट्रैक करें।"},
+    "mt_selfcare_btn": {"en": "💚 Self-Care Ideas", "es": "💚 Ideas de autocuidado", "zh": "💚 自我关怀建议", "fr": "💚 Idées de soins personnels", "ar": "💚 أفكار للعناية بالذات", "hi": "💚 आत्म-देखभाल के सुझाव"},
+    "mt_select": {"en": "Select your mood today:", "es": "Selecciona tu estado de ánimo de hoy:", "zh": "选择你今天的心情：", "fr": "Sélectionnez votre humeur du jour :", "ar": "اختر مزاجك اليوم:", "hi": "आज का अपना मूड चुनें:"},
+    "mt_recent": {"en": "Recent Mood History", "es": "Historial reciente de ánimo", "zh": "近期心情记录", "fr": "Historique récent de l'humeur", "ar": "سجل المزاج الأخير", "hi": "हाल का मूड इतिहास"},
+
+    # --- Physical check-in ---
+    "pc_title": {"en": "🩺 Physical Check-In", "es": "🩺 Revisión física", "zh": "🩺 身体检查", "fr": "🩺 Bilan physique", "ar": "🩺 الفحص الجسدي", "hi": "🩺 शारीरिक जांच"},
+    "pc_subtitle": {"en": "Day {day} — Let's see how your body is healing, {name}.", "es": "Día {day} — Veamos cómo está sanando tu cuerpo, {name}.", "zh": "第 {day} 天——来看看你的身体恢复得怎么样，{name}。", "fr": "Jour {day} — Voyons comment votre corps guérit, {name}.", "ar": "اليوم {day} — لنرَ كيف يتعافى جسدك يا {name}.", "hi": "दिन {day} — देखते हैं आपका शरीर कैसे ठीक हो रहा है, {name}।"},
+    "pc_not_diagnosis": {"en": "<strong>Not a Diagnosis Tool:</strong> This check-in helps you track symptoms for your records. It does not diagnose conditions. Always consult your surgeon about any concerns.", "es": "<strong>No es una herramienta de diagnóstico:</strong> Esta revisión te ayuda a registrar síntomas para tu historial. No diagnostica enfermedades. Consulta siempre a tu cirujano ante cualquier inquietud.", "zh": "<strong>这不是诊断工具：</strong>此检查帮助你记录症状以作参考。它不会诊断病情。如有任何疑虑，请务必咨询你的外科医生。", "fr": "<strong>Pas un outil de diagnostic :</strong> Ce bilan vous aide à suivre vos symptômes pour vos dossiers. Il ne diagnostique pas de pathologies. Consultez toujours votre chirurgien en cas de préoccupation.", "ar": "<strong>ليست أداة تشخيص:</strong> يساعدك هذا الفحص على تتبّع الأعراض لسجلّاتك. وهو لا يشخّص الحالات. استشر جرّاحك دائمًا بشأن أي مخاوف.", "hi": "<strong>यह निदान उपकरण नहीं है:</strong> यह जांच आपके रिकॉर्ड के लिए लक्षणों को ट्रैक करने में मदद करती है। यह स्थितियों का निदान नहीं करती। किसी भी चिंता के लिए हमेशा अपने सर्जन से परामर्श करें।"},
+    "pc_pain_q": {"en": "How's your pain level?", "es": "¿Cuál es tu nivel de dolor?", "zh": "你的疼痛程度如何？", "fr": "Quel est votre niveau de douleur ?", "ar": "ما مستوى ألمك؟", "hi": "आपके दर्द का स्तर कैसा है?"},
+    "pc_pain_label": {"en": "Pain level", "es": "Nivel de dolor", "zh": "疼痛程度", "fr": "Niveau de douleur", "ar": "مستوى الألم", "hi": "दर्द का स्तर"},
+    "pc_pain_help": {"en": "1 = No pain, 10 = Worst imaginable", "es": "1 = Sin dolor, 10 = El peor imaginable", "zh": "1 = 无痛，10 = 难以想象的剧痛", "fr": "1 = Aucune douleur, 10 = La pire imaginable", "ar": "1 = لا ألم، 10 = أسوأ ألم يمكن تخيّله", "hi": "1 = कोई दर्द नहीं, 10 = सबसे भयानक"},
+    "pc_pain_low": {"en": "Excellent! Keep it up! 💚", "es": "¡Excelente! ¡Sigue así! 💚", "zh": "很好！继续保持！💚", "fr": "Excellent ! Continuez comme ça ! 💚", "ar": "ممتاز! واصل هكذا! 💚", "hi": "बहुत बढ़िया! ऐसे ही बनाए रखें! 💚"},
+    "pc_pain_mid": {"en": "Manageable - stay on top of meds 💛", "es": "Manejable: no olvides tus medicamentos 💛", "zh": "可以应对——按时服药 💛", "fr": "Gérable - ne négligez pas vos médicaments 💛", "ar": "يمكن التحكم به - التزم بأدويتك 💛", "hi": "संभाला जा सकता है — दवाएं समय पर लेते रहें 💛"},
+    "pc_pain_high": {"en": "Consider calling your surgeon if this persists ❤️", "es": "Considera llamar a tu cirujano si esto continúa ❤️", "zh": "如果持续，请考虑联系你的外科医生 ❤️", "fr": "Envisagez d'appeler votre chirurgien si cela persiste ❤️", "ar": "فكّر في الاتصال بجرّاحك إذا استمر هذا ❤️", "hi": "यदि यह बना रहे तो अपने सर्जन को कॉल करने पर विचार करें ❤️"},
+    "pd_1": {"en": "😊 No pain", "es": "😊 Sin dolor", "zh": "😊 无痛", "fr": "😊 Aucune douleur", "ar": "😊 لا ألم", "hi": "😊 कोई दर्द नहीं"},
+    "pd_2": {"en": "😌 Minimal", "es": "😌 Mínimo", "zh": "😌 极轻微", "fr": "😌 Minimale", "ar": "😌 ضئيل", "hi": "😌 न्यूनतम"},
+    "pd_3": {"en": "🙂 Mild", "es": "🙂 Leve", "zh": "🙂 轻微", "fr": "🙂 Légère", "ar": "🙂 خفيف", "hi": "🙂 हल्का"},
+    "pd_4": {"en": "😐 Moderate-low", "es": "😐 Moderado-bajo", "zh": "😐 中低", "fr": "😐 Modérée-faible", "ar": "😐 متوسط-منخفض", "hi": "😐 मध्यम-कम"},
+    "pd_5": {"en": "😕 Moderate", "es": "😕 Moderado", "zh": "😕 中度", "fr": "😕 Modérée", "ar": "😕 متوسط", "hi": "😕 मध्यम"},
+    "pd_6": {"en": "😟 Moderate-high", "es": "😟 Moderado-alto", "zh": "😟 中高", "fr": "😟 Modérée-élevée", "ar": "😟 متوسط-مرتفع", "hi": "😟 मध्यम-अधिक"},
+    "pd_7": {"en": "😣 Significant", "es": "😣 Considerable", "zh": "😣 明显", "fr": "😣 Importante", "ar": "😣 كبير", "hi": "😣 काफ़ी"},
+    "pd_8": {"en": "😖 Severe", "es": "😖 Intenso", "zh": "😖 严重", "fr": "😖 Sévère", "ar": "😖 شديد", "hi": "😖 गंभीर"},
+    "pd_9": {"en": "😫 Very severe", "es": "😫 Muy intenso", "zh": "😫 非常严重", "fr": "😫 Très sévère", "ar": "😫 شديد جدًا", "hi": "😫 बहुत गंभीर"},
+    "pd_10": {"en": "😰 Worst possible", "es": "😰 El peor posible", "zh": "😰 最严重", "fr": "😰 La pire possible", "ar": "😰 الأسوأ على الإطلاق", "hi": "😰 सबसे भयानक"},
+    "pc_symptoms_h": {"en": "Current Symptoms", "es": "Síntomas actuales", "zh": "当前症状", "fr": "Symptômes actuels", "ar": "الأعراض الحالية", "hi": "वर्तमान लक्षण"},
+    "pc_swelling": {"en": "💧 Swelling", "es": "💧 Hinchazón", "zh": "💧 肿胀", "fr": "💧 Gonflement", "ar": "💧 تورّم", "hi": "💧 सूजन"},
+    "pc_bleeding": {"en": "🩸 Bleeding", "es": "🩸 Sangrado", "zh": "🩸 出血", "fr": "🩸 Saignement", "ar": "🩸 نزيف", "hi": "🩸 रक्तस्राव"},
+    "pc_bruising": {"en": "💜 Bruising", "es": "💜 Moretones", "zh": "💜 淤青", "fr": "💜 Ecchymoses", "ar": "💜 كدمات", "hi": "💜 नील"},
+    "sev_none": {"en": "None", "es": "Ninguno", "zh": "无", "fr": "Aucun", "ar": "لا شيء", "hi": "कोई नहीं"},
+    "sev_mild": {"en": "Mild", "es": "Leve", "zh": "轻微", "fr": "Léger", "ar": "خفيف", "hi": "हल्का"},
+    "sev_moderate": {"en": "Moderate", "es": "Moderado", "zh": "中度", "fr": "Modéré", "ar": "متوسط", "hi": "मध्यम"},
+    "sev_severe": {"en": "Severe", "es": "Intenso", "zh": "严重", "fr": "Sévère", "ar": "شديد", "hi": "गंभीर"},
+    "bleed_none": {"en": "None", "es": "Ninguno", "zh": "无", "fr": "Aucun", "ar": "لا شيء", "hi": "कोई नहीं"},
+    "bleed_spotting": {"en": "Spotting", "es": "Manchado", "zh": "点滴出血", "fr": "Gouttes", "ar": "تنقيط", "hi": "हल्की बूंदें"},
+    "bleed_light": {"en": "Light", "es": "Leve", "zh": "少量", "fr": "Faible", "ar": "خفيف", "hi": "थोड़ा"},
+    "bleed_heavy": {"en": "Heavy", "es": "Abundante", "zh": "大量", "fr": "Abondant", "ar": "غزير", "hi": "अधिक"},
+    "pc_fever": {"en": "🌡️ Fever or feeling feverish", "es": "🌡️ Fiebre o sensación febril", "zh": "🌡️ 发烧或感觉发热", "fr": "🌡️ Fièvre ou sensation fébrile", "ar": "🌡️ حمّى أو شعور بالحمّى", "hi": "🌡️ बुखार या बुखार जैसा महसूस होना"},
+    "pc_numbness": {"en": "✋ Numbness in surgical area", "es": "✋ Entumecimiento en la zona quirúrgica", "zh": "✋ 手术部位麻木", "fr": "✋ Engourdissement dans la zone opérée", "ar": "✋ خدر في منطقة الجراحة", "hi": "✋ सर्जरी वाले क्षेत्र में सुन्नता"},
+    "pc_temp": {"en": "Temperature if known", "es": "Temperatura si la conoces", "zh": "体温（如已知）", "fr": "Température si connue", "ar": "درجة الحرارة إن عُرفت", "hi": "तापमान यदि ज्ञात हो"},
+    "pc_other": {"en": "Anything else you want to share?", "es": "¿Algo más que quieras compartir?", "zh": "还有什么想分享的吗？", "fr": "Souhaitez-vous partager autre chose ?", "ar": "هل من شيء آخر تودّ مشاركته؟", "hi": "क्या कुछ और साझा करना चाहते हैं?"},
+    "pc_other_ph": {"en": "Optional: describe any other symptoms or concerns...", "es": "Opcional: describe cualquier otro síntoma o inquietud...", "zh": "可选：描述任何其他症状或疑虑……", "fr": "Facultatif : décrivez tout autre symptôme ou préoccupation...", "ar": "اختياري: صف أي أعراض أو مخاوف أخرى...", "hi": "वैकल्पिक: किसी अन्य लक्षण या चिंता का वर्णन करें..."},
+    "pc_see_assessment": {"en": "See My Assessment", "es": "Ver mi evaluación", "zh": "查看我的评估", "fr": "Voir mon évaluation", "ar": "عرض تقييمي", "hi": "मेरा आकलन देखें"},
+
+    # --- Emotional check-in ---
+    "em_title": {"en": "💭 Emotional Check-In", "es": "💭 Revisión emocional", "zh": "💭 情绪检查", "fr": "💭 Bilan émotionnel", "ar": "💭 الفحص العاطفي", "hi": "💭 भावनात्मक जांच"},
+    "em_subtitle": {"en": "How are you feeling emotionally today, {name}?", "es": "¿Cómo te sientes emocionalmente hoy, {name}?", "zh": "{name}，你今天情绪上感觉如何？", "fr": "Comment vous sentez-vous émotionnellement aujourd'hui, {name} ?", "ar": "كيف تشعر عاطفيًا اليوم يا {name}؟", "hi": "आज आप भावनात्मक रूप से कैसा महसूस कर रहे हैं, {name}?"},
+    "em_great": {"en": "Great", "es": "Genial", "zh": "很好", "fr": "Très bien", "ar": "رائع", "hi": "बहुत बढ़िया"},
+    "em_good": {"en": "Good", "es": "Bien", "zh": "不错", "fr": "Bien", "ar": "جيد", "hi": "अच्छा"},
+    "em_okay": {"en": "Okay", "es": "Regular", "zh": "还行", "fr": "Correct", "ar": "لا بأس", "hi": "ठीक-ठाक"},
+    "em_down": {"en": "Down", "es": "Decaído", "zh": "低落", "fr": "Abattu", "ar": "محبَط", "hi": "उदास"},
+    "em_struggling": {"en": "Struggling", "es": "Con dificultad", "zh": "很难受", "fr": "En difficulté", "ar": "أعاني", "hi": "संघर्ष"},
+    "em_hear_you": {"en": "I hear you", "es": "Te escucho", "zh": "我懂你", "fr": "Je vous comprends", "ar": "أنا أسمعك", "hi": "मैं आपकी बात समझता हूँ"},
+    "em_hear_you_body": {"en": "What you're feeling is completely normal and valid. Post-surgical blues are incredibly common.", "es": "Lo que sientes es completamente normal y válido. La tristeza posquirúrgica es muy común.", "zh": "你的感受完全正常且合理。术后情绪低落非常普遍。", "fr": "Ce que vous ressentez est tout à fait normal et légitime. Le blues post-opératoire est très courant.", "ar": "ما تشعر به طبيعي تمامًا ومبرَّر. الاكتئاب بعد الجراحة شائع جدًا.", "hi": "आप जो महसूस कर रहे हैं वह पूरी तरह सामान्य और वैध है। सर्जरी के बाद उदासी बेहद आम है।"},
+    "em_why_h": {"en": "Here's why you might be feeling this way:", "es": "Esto es lo que podría explicar cómo te sientes:", "zh": "你可能这样感觉的原因：", "fr": "Voici pourquoi vous pourriez ressentir cela :", "ar": "إليك لماذا قد تشعر بهذا:", "hi": "आप ऐसा क्यों महसूस कर सकते हैं:"},
+    "em_why_1": {"en": "🧠 Anesthesia affects your brain chemistry for days", "es": "🧠 La anestesia afecta la química de tu cerebro durante días", "zh": "🧠 麻醉会影响你的大脑化学数天", "fr": "🧠 L'anesthésie affecte la chimie de votre cerveau pendant des jours", "ar": "🧠 يؤثّر التخدير على كيمياء دماغك لأيام", "hi": "🧠 एनेस्थीसिया कई दिनों तक आपके मस्तिष्क की रसायन-क्रिया को प्रभावित करता है"},
+    "em_why_2": {"en": "💊 Pain medications can cause mood changes", "es": "💊 Los analgésicos pueden causar cambios de humor", "zh": "💊 止痛药可能引起情绪变化", "fr": "💊 Les antidouleurs peuvent provoquer des changements d'humeur", "ar": "💊 قد تسبّب مسكّنات الألم تغيّرات في المزاج", "hi": "💊 दर्द की दवाएं मूड में बदलाव ला सकती हैं"},
+    "em_why_3": {"en": "⚡ Your body is using all its energy to heal", "es": "⚡ Tu cuerpo está usando toda su energía para sanar", "zh": "⚡ 你的身体正把全部能量用于愈合", "fr": "⚡ Votre corps utilise toute son énergie pour guérir", "ar": "⚡ يستخدم جسدك كل طاقته للشفاء", "hi": "⚡ आपका शरीर ठीक होने के लिए अपनी सारी ऊर्जा लगा रहा है"},
+    "em_why_4": {"en": "🏠 Limited mobility and isolation are hard", "es": "🏠 La movilidad limitada y el aislamiento son difíciles", "zh": "🏠 行动受限和与外界隔离很难熬", "fr": "🏠 La mobilité réduite et l'isolement sont difficiles", "ar": "🏠 محدودية الحركة والعزلة أمران صعبان", "hi": "🏠 सीमित गतिशीलता और अलगाव कठिन होते हैं"},
+    "em_why_5": {"en": "🪞 Swelling can make you look/feel unlike yourself", "es": "🪞 La hinchazón puede hacer que no te veas/sientas como tú mismo", "zh": "🪞 肿胀会让你看起来/感觉不像自己", "fr": "🪞 Le gonflement peut vous donner une apparence/sensation qui ne vous ressemble pas", "ar": "🪞 قد يجعلك التورّم تبدو/تشعر وكأنك لست نفسك", "hi": "🪞 सूजन के कारण आप खुद जैसे नहीं लग/महसूस कर सकते हैं"},
+    "em_remember_h": {"en": "Remember", "es": "Recuerda", "zh": "请记住", "fr": "Rappelez-vous", "ar": "تذكّر", "hi": "याद रखें"},
+    "em_remember_body": {"en": "Final {name} results take {results}. What you see right now is NOT what you'll look like when you're healed. 🌸", "es": "Los resultados finales de {name} tardan {results}. Lo que ves ahora NO es como te verás cuando estés recuperado. 🌸", "zh": "{name} 的最终效果需要 {results}。你现在看到的并不是康复后的样子。🌸", "fr": "Les résultats définitifs de {name} prennent {results}. Ce que vous voyez maintenant n'est PAS à quoi vous ressemblerez une fois guéri. 🌸", "ar": "تستغرق النتائج النهائية لـ {name} مدة {results}. ما تراه الآن ليس شكلك بعد التعافي. 🌸", "hi": "{name} के अंतिम परिणाम में {results} लगते हैं। अभी जो आप देख रहे हैं वह ठीक होने के बाद आपका रूप नहीं है। 🌸"},
+    "em_okay_h": {"en": "That's perfectly valid!", "es": "¡Eso es totalmente válido!", "zh": "这完全没问题！", "fr": "C'est tout à fait légitime !", "ar": "هذا أمر مبرَّر تمامًا!", "hi": "यह बिल्कुल उचित है!"},
+    "em_okay_body": {"en": "Recovery is a marathon, not a sprint. \"Okay\" is absolutely acceptable when you're healing from surgery.", "es": "La recuperación es una maratón, no una carrera corta. Sentirse \"regular\" es totalmente aceptable mientras sanas de una cirugía.", "zh": "康复是一场马拉松，而非短跑。在术后恢复期间，感觉“还行”完全可以接受。", "fr": "Le rétablissement est un marathon, pas un sprint. Se sentir « correct » est tout à fait acceptable lorsqu'on guérit d'une opération.", "ar": "التعافي سباق ماراثون لا سباق سرعة. الشعور بأنك \"لا بأس\" مقبول تمامًا أثناء التعافي من الجراحة.", "hi": "रिकवरी एक मैराथन है, स्प्रिंट नहीं। सर्जरी से उबरते समय \"ठीक-ठाक\" महसूस करना पूरी तरह स्वीकार्य है।"},
+    "em_firstweek": {"en": "🌱 The first week is the hardest emotionally for most people. You're almost through it!", "es": "🌱 La primera semana es la más difícil emocionalmente para la mayoría. ¡Ya casi la superas!", "zh": "🌱 对大多数人来说，第一周在情绪上最难熬。你快挺过去了！", "fr": "🌱 La première semaine est la plus difficile émotionnellement pour la plupart des gens. Vous y êtes presque !", "ar": "🌱 الأسبوع الأول هو الأصعب عاطفيًا لمعظم الناس. أوشكت على تجاوزه!", "hi": "🌱 ज़्यादातर लोगों के लिए पहला सप्ताह भावनात्मक रूप से सबसे कठिन होता है। आप लगभग इससे पार पा चुके हैं!"},
+    "em_positive_h": {"en": "That's wonderful to hear!", "es": "¡Qué maravilla escuchar eso!", "zh": "听到这个真好！", "fr": "C'est merveilleux à entendre !", "ar": "يسعدني سماع ذلك!", "hi": "यह सुनकर बहुत अच्छा लगा!"},
+    "em_positive_body": {"en": "A positive mindset can really help with healing. Just remember it's also okay to have down moments - recovery isn't linear.", "es": "Una actitud positiva puede ayudar mucho a sanar. Solo recuerda que también está bien tener momentos bajos: la recuperación no es lineal.", "zh": "积极的心态真的有助于愈合。只是别忘了，有低落的时刻也没关系——康复不是一条直线。", "fr": "Un état d'esprit positif peut vraiment aider à guérir. N'oubliez pas qu'il est aussi normal d'avoir des moments de découragement : le rétablissement n'est pas linéaire.", "ar": "العقلية الإيجابية تساعد حقًا في الشفاء. لكن تذكّر أنه لا بأس أيضًا أن تمر بلحظات صعبة - فالتعافي ليس خطًّا مستقيمًا.", "hi": "सकारात्मक सोच वास्तव में ठीक होने में मदद करती है। बस याद रखें कि उदास पल आना भी ठीक है — रिकवरी सीधी रेखा में नहीं होती।"},
+    "em_gentle_h": {"en": "Gentle Reminders", "es": "Recordatorios amables", "zh": "温柔的提醒", "fr": "Doux rappels", "ar": "تذكيرات لطيفة", "hi": "कोमल अनुस्मारक"},
+    "em_continue_tips": {"en": "Continue to Daily Tips", "es": "Continuar a los consejos diarios", "zh": "继续查看每日建议", "fr": "Continuer vers les astuces du jour", "ar": "المتابعة إلى النصائح اليومية", "hi": "दैनिक सुझावों पर जारी रखें"},
+
+    # --- Self-care checklist ---
+    "sc_title": {"en": "💚 Daily Self-Care Checklist", "es": "💚 Lista diaria de autocuidado", "zh": "💚 每日自我关怀清单", "fr": "💚 Liste de soins personnels du jour", "ar": "💚 قائمة العناية الذاتية اليومية", "hi": "💚 दैनिक आत्म-देखभाल सूची"},
+    "sc_subtitle": {"en": "Take care of yourself today! Check off what you've done.", "es": "¡Cuídate hoy! Marca lo que ya hiciste.", "zh": "今天好好照顾自己！勾选你已完成的事项。", "fr": "Prenez soin de vous aujourd'hui ! Cochez ce que vous avez fait.", "ar": "اعتنِ بنفسك اليوم! حدّد ما أنجزته.", "hi": "आज अपना ख्याल रखें! जो किया है उसे चिह्नित करें।"},
+    "sc_completed": {"en": "{done}/{total} completed today ({pct}%)", "es": "{done}/{total} completados hoy ({pct}%)", "zh": "今日已完成 {done}/{total}（{pct}%）", "fr": "{done}/{total} terminés aujourd'hui ({pct} %)", "ar": "{done}/{total} أُنجزت اليوم ({pct}%)", "hi": "आज {done}/{total} पूरा ({pct}%)"},
+    "sc_all_done": {"en": "🎉 Amazing! You completed all your self-care tasks! 🎉", "es": "🎉 ¡Increíble! ¡Completaste todas tus tareas de autocuidado! 🎉", "zh": "🎉 太棒了！你完成了所有自我关怀任务！🎉", "fr": "🎉 Incroyable ! Vous avez accompli toutes vos tâches de soins personnels ! 🎉", "ar": "🎉 رائع! لقد أكملت جميع مهام العناية بنفسك! 🎉", "hi": "🎉 शानदार! आपने अपनी सभी आत्म-देखभाल गतिविधियां पूरी कीं! 🎉"},
+
+    # --- History ---
+    "hist_title": {"en": "📜 Your History", "es": "📜 Tu historial", "zh": "📜 你的历史", "fr": "📜 Votre historique", "ar": "📜 سجلّك", "hi": "📜 आपका इतिहास"},
+    "hist_subtitle": {"en": "Look back on your check-ins and moods over time.", "es": "Revisa tus registros y estados de ánimo a lo largo del tiempo.", "zh": "回顾你一段时间以来的签到和心情。", "fr": "Revenez sur vos bilans et vos humeurs au fil du temps.", "ar": "استعرض تسجيلاتك وحالاتك المزاجية عبر الوقت.", "hi": "समय के साथ अपनी जांच और मूड पर नज़र डालें।"},
+    "hist_log_mood": {"en": "😊 Log Today's Mood", "es": "😊 Registrar el ánimo de hoy", "zh": "😊 记录今天的心情", "fr": "😊 Enregistrer l'humeur du jour", "ar": "😊 سجّل مزاج اليوم", "hi": "😊 आज का मूड दर्ज करें"},
+    "hist_checkins_h": {"en": "📋 Check-in History", "es": "📋 Historial de registros", "zh": "📋 签到记录", "fr": "📋 Historique des bilans", "ar": "📋 سجل التسجيلات", "hi": "📋 जांच इतिहास"},
+    "hist_day": {"en": "Day {day}", "es": "Día {day}", "zh": "第 {day} 天", "fr": "Jour {day}", "ar": "اليوم {day}", "hi": "दिन {day}"},
+    "hist_pain": {"en": "Pain {pain}/10", "es": "Dolor {pain}/10", "zh": "疼痛 {pain}/10", "fr": "Douleur {pain}/10", "ar": "الألم {pain}/10", "hi": "दर्द {pain}/10"},
+    "hist_no_checkins": {"en": "No check-ins yet. Tap **Begin Check-In** on the Home screen to start tracking.", "es": "Aún no hay registros. Toca **Comenzar registro** en la pantalla de inicio para empezar.", "zh": "还没有签到。点击主页上的**开始签到**开始记录。", "fr": "Aucun bilan pour l'instant. Appuyez sur **Commencer le bilan** sur l'accueil pour commencer.", "ar": "لا توجد تسجيلات بعد. اضغط **ابدأ التسجيل** في الشاشة الرئيسية للبدء.", "hi": "अभी तक कोई जांच नहीं। ट्रैक करना शुरू करने के लिए होम स्क्रीन पर **जांच शुरू करें** दबाएं।"},
+    "hist_moods_h": {"en": "😊 Mood History", "es": "😊 Historial de ánimo", "zh": "😊 心情记录", "fr": "😊 Historique de l'humeur", "ar": "😊 سجل المزاج", "hi": "😊 मूड इतिहास"},
+    "hist_no_moods": {"en": "No moods logged yet. Use **Log Today's Mood** above.", "es": "Aún no hay ánimos registrados. Usa **Registrar el ánimo de hoy** arriba.", "zh": "还没有记录心情。使用上面的**记录今天的心情**。", "fr": "Aucune humeur enregistrée. Utilisez **Enregistrer l'humeur du jour** ci-dessus.", "ar": "لا توجد حالات مزاجية مسجّلة بعد. استخدم **سجّل مزاج اليوم** بالأعلى.", "hi": "अभी तक कोई मूड दर्ज नहीं। ऊपर **आज का मूड दर्ज करें** का उपयोग करें।"},
+
+    # --- Dashboard / My Data ---
+    "db_title": {"en": "📊 My Data", "es": "📊 Mis datos", "zh": "📊 我的数据", "fr": "📊 Mes données", "ar": "📊 بياناتي", "hi": "📊 मेरा डेटा"},
+    "db_subtitle": {"en": "View and manage all your recovery information in one place.", "es": "Consulta y gestiona toda tu información de recuperación en un solo lugar.", "zh": "在一处查看和管理你的所有康复信息。", "fr": "Consultez et gérez toutes vos informations de rétablissement au même endroit.", "ar": "اعرض وأدر جميع معلومات تعافيك في مكان واحد.", "hi": "अपनी सारी रिकवरी जानकारी एक ही जगह देखें और प्रबंधित करें।"},
+    "db_privacy": {"en": "🔒 All data is stored locally on your device only - never sent to any server", "es": "🔒 Todos los datos se guardan solo en tu dispositivo, nunca se envían a ningún servidor", "zh": "🔒 所有数据仅保存在你的设备上——绝不发送到任何服务器", "fr": "🔒 Toutes les données sont stockées uniquement sur votre appareil, jamais envoyées à un serveur", "ar": "🔒 تُخزَّن جميع البيانات على جهازك فقط - ولا تُرسل إلى أي خادم", "hi": "🔒 सारा डेटा केवल आपके डिवाइस पर संग्रहीत होता है — किसी सर्वर पर नहीं भेजा जाता"},
+    "db_quick_stats": {"en": "📈 Quick Stats", "es": "📈 Estadísticas rápidas", "zh": "📈 快速统计", "fr": "📈 Statistiques rapides", "ar": "📈 إحصاءات سريعة", "hi": "📈 त्वरित आँकड़े"},
+    "db_stat_day": {"en": "Recovery Day", "es": "Día de recuperación", "zh": "康复天数", "fr": "Jour de rétablissement", "ar": "يوم التعافي", "hi": "रिकवरी दिन"},
+    "db_stat_streak": {"en": "Day Streak", "es": "Racha de días", "zh": "连续天数", "fr": "Série de jours", "ar": "سلسلة الأيام", "hi": "दिनों की श्रृंखला"},
+    "db_stat_checkins": {"en": "Check-ins", "es": "Registros", "zh": "签到", "fr": "Bilans", "ar": "التسجيلات", "hi": "जांच"},
+    "db_stat_journals": {"en": "Journal Entries", "es": "Entradas del diario", "zh": "日记条目", "fr": "Entrées de journal", "ar": "مدخلات اليوميات", "hi": "जर्नल प्रविष्टियां"},
+    "db_my_info": {"en": "👤 My Information", "es": "👤 Mi información", "zh": "👤 我的信息", "fr": "👤 Mes informations", "ar": "👤 معلوماتي", "hi": "👤 मेरी जानकारी"},
+    "db_name": {"en": "Name", "es": "Nombre", "zh": "姓名", "fr": "Nom", "ar": "الاسم", "hi": "नाम"},
+    "db_age": {"en": "Age", "es": "Edad", "zh": "年龄", "fr": "Âge", "ar": "العمر", "hi": "उम्र"},
+    "db_surgeon": {"en": "Surgeon", "es": "Cirujano", "zh": "外科医生", "fr": "Chirurgien", "ar": "الجرّاح", "hi": "सर्जन"},
+    "db_procedure": {"en": "Procedure", "es": "Procedimiento", "zh": "手术", "fr": "Intervention", "ar": "الإجراء", "hi": "प्रक्रिया"},
+    "db_surgery_date": {"en": "Surgery Date", "es": "Fecha de la cirugía", "zh": "手术日期", "fr": "Date de l'opération", "ar": "تاريخ الجراحة", "hi": "सर्जरी की तारीख"},
+    "db_recovery_day": {"en": "Recovery Day", "es": "Día de recuperación", "zh": "康复天数", "fr": "Jour de rétablissement", "ar": "يوم التعافي", "hi": "रिकवरी दिन"},
+    "db_progress_h": {"en": "🎯 Recovery Progress", "es": "🎯 Progreso de recuperación", "zh": "🎯 康复进展", "fr": "🎯 Progrès du rétablissement", "ar": "🎯 تقدّم التعافي", "hi": "🎯 रिकवरी प्रगति"},
+    "db_progress_checkins": {"en": "Check-ins completed: {n}", "es": "Registros completados: {n}", "zh": "已完成签到：{n}", "fr": "Bilans effectués : {n}", "ar": "التسجيلات المكتملة: {n}", "hi": "पूरी की गई जांच: {n}"},
+    "db_progress_journals": {"en": "Journal entries written: {n}", "es": "Entradas del diario escritas: {n}", "zh": "已写日记：{n}", "fr": "Entrées de journal écrites : {n}", "ar": "مدخلات اليوميات المكتوبة: {n}", "hi": "लिखी गई जर्नल प्रविष्टियां: {n}"},
+    "db_progress_streak": {"en": "Current streak: {n} days", "es": "Racha actual: {n} días", "zh": "当前连续：{n} 天", "fr": "Série actuelle : {n} jours", "ar": "التتابع الحالي: {n} يوم", "hi": "वर्तमान श्रृंखला: {n} दिन"},
+    "db_pain_trend": {"en": "📈 Pain Trend", "es": "📈 Tendencia del dolor", "zh": "📈 疼痛趋势", "fr": "📈 Tendance de la douleur", "ar": "📈 اتجاه الألم", "hi": "📈 दर्द की प्रवृत्ति"},
+    "db_avg_pain": {"en": "**Average pain level:** {avg}/10", "es": "**Nivel de dolor promedio:** {avg}/10", "zh": "**平均疼痛程度：** {avg}/10", "fr": "**Niveau de douleur moyen :** {avg}/10", "ar": "**متوسط مستوى الألم:** {avg}/10", "hi": "**औसत दर्द स्तर:** {avg}/10"},
+    "db_no_pain": {"en": "📊 No pain data recorded yet. Complete a daily check-in to start tracking your pain levels.", "es": "📊 Aún no hay datos de dolor. Completa un registro diario para empezar a seguir tu nivel de dolor.", "zh": "📊 还没有疼痛数据。完成每日签到以开始记录你的疼痛程度。", "fr": "📊 Aucune donnée de douleur pour l'instant. Effectuez un bilan quotidien pour suivre vos niveaux de douleur.", "ar": "📊 لا توجد بيانات ألم بعد. أكمل تسجيلاً يوميًا لبدء تتبّع مستويات ألمك.", "hi": "📊 अभी तक कोई दर्द डेटा नहीं। अपने दर्द स्तर को ट्रैक करना शुरू करने के लिए दैनिक जांच पूरी करें।"},
+    "db_checkin_history": {"en": "📋 Check-in History", "es": "📋 Historial de registros", "zh": "📋 签到记录", "fr": "📋 Historique des bilans", "ar": "📋 سجل التسجيلات", "hi": "📋 जांच इतिहास"},
+
+    # --- Daily wisdom / daily tip ---
+    "dw_generic_tip": {"en": "Keep up with your recovery routine! Consistency is key at this stage.", "es": "¡Mantén tu rutina de recuperación! La constancia es clave en esta etapa.", "zh": "坚持你的康复日常！在这个阶段，持之以恒是关键。", "fr": "Poursuivez votre routine de rétablissement ! La régularité est essentielle à ce stade.", "ar": "واظب على روتين تعافيك! الانتظام هو المفتاح في هذه المرحلة.", "hi": "अपनी रिकवरी दिनचर्या बनाए रखें! इस चरण में निरंतरता ही कुंजी है।"},
+    "dw_title": {"en": "💡 Your Daily Wisdom", "es": "💡 Tu sabiduría diaria", "zh": "💡 你的每日智慧", "fr": "💡 Votre sagesse du jour", "ar": "💡 حكمتك اليومية", "hi": "💡 आपकी दैनिक सीख"},
+    "dw_subtitle": {"en": "Personalized guidance for Day {day}", "es": "Orientación personalizada para el día {day}", "zh": "第 {day} 天的个性化指导", "fr": "Conseils personnalisés pour le jour {day}", "ar": "إرشادات مخصصة لليوم {day}", "hi": "दिन {day} के लिए व्यक्तिगत मार्गदर्शन"},
+    "dw_todays_tip": {"en": "Today's Tip", "es": "Consejo de hoy", "zh": "今日提示", "fr": "Astuce du jour", "ar": "نصيحة اليوم", "hi": "आज का सुझाव"},
+    "dw_essentials": {"en": "Recovery Essentials", "es": "Esenciales de recuperación", "zh": "康复要点", "fr": "L'essentiel du rétablissement", "ar": "أساسيات التعافي", "hi": "रिकवरी की ज़रूरी बातें"},
+
+    # --- Completion screen ---
+    "cp_title": {"en": "You're All Set, {name}!", "es": "¡Todo listo, {name}!", "zh": "一切就绪，{name}！", "fr": "Tout est prêt, {name} !", "ar": "كل شيء جاهز يا {name}!", "hi": "सब तैयार है, {name}!"},
+    "cp_subtitle": {"en": "Day {day} check-in complete", "es": "Registro del día {day} completado", "zh": "第 {day} 天签到完成", "fr": "Bilan du jour {day} terminé", "ar": "اكتمل تسجيل اليوم {day}", "hi": "दिन {day} की जांच पूरी"},
+    "cp_remember_h": {"en": "Remember", "es": "Recuerda", "zh": "请记住", "fr": "Rappelez-vous", "ar": "تذكّر", "hi": "याद रखें"},
+    "cp_remember_1": {"en": "🌿 Rest is productive", "es": "🌿 Descansar es productivo", "zh": "🌿 休息是有意义的", "fr": "🌿 Le repos est productif", "ar": "🌿 الراحة مثمرة", "hi": "🌿 आराम करना उपयोगी है"},
+    "cp_remember_2": {"en": "🕐 Healing takes time", "es": "🕐 Sanar lleva tiempo", "zh": "🕐 愈合需要时间", "fr": "🕐 La guérison prend du temps", "ar": "🕐 التعافي يستغرق وقتًا", "hi": "🕐 ठीक होने में समय लगता है"},
+    "cp_remember_3": {"en": "🌊 Trust the process", "es": "🌊 Confía en el proceso", "zh": "🌊 相信过程", "fr": "🌊 Faites confiance au processus", "ar": "🌊 ثق بالعملية", "hi": "🌊 प्रक्रिया पर भरोसा रखें"},
+    "cp_remember_4": {"en": "📞 Call your surgeon with concerns", "es": "📞 Llama a tu cirujano si tienes dudas", "zh": "📞 有疑虑请联系外科医生", "fr": "📞 Appelez votre chirurgien en cas de doute", "ar": "📞 اتصل بجرّاحك عند وجود مخاوف", "hi": "📞 चिंता होने पर अपने सर्जन को कॉल करें"},
+    "cp_next_h": {"en": "What's Next", "es": "Qué sigue", "zh": "接下来", "fr": "Et ensuite", "ar": "ما التالي", "hi": "आगे क्या"},
+    "cp_next_body": {"en": "Come back tomorrow<br>for your next check-in!<br><br>💚 Wishing you a<br>smooth recovery", "es": "¡Vuelve mañana<br>para tu próximo registro!<br><br>💚 Te deseamos una<br>recuperación tranquila", "zh": "明天再回来<br>进行下一次签到！<br><br>💚 祝你<br>顺利康复", "fr": "Revenez demain<br>pour votre prochain bilan !<br><br>💚 Nous vous souhaitons<br>un bon rétablissement", "ar": "عُد غدًا<br>لتسجيلك التالي!<br><br>💚 نتمنى لك<br>تعافيًا سلسًا", "hi": "कल फिर आएं<br>अपनी अगली जांच के लिए!<br><br>💚 आपकी सहज<br>रिकवरी की कामना"},
+    "cp_journal_h": {"en": "📝 Reflection Journal", "es": "📝 Diario de reflexión", "zh": "📝 反思日记", "fr": "📝 Journal de réflexion", "ar": "📝 يوميات التأمل", "hi": "📝 चिंतन जर्नल"},
+    "cp_journal_toggle": {"en": "📓 Click to write in your recovery journal", "es": "📓 Haz clic para escribir en tu diario de recuperación", "zh": "📓 点击以在你的康复日记中写下", "fr": "📓 Cliquez pour écrire dans votre journal de rétablissement", "ar": "📓 انقر للكتابة في يوميات تعافيك", "hi": "📓 अपनी रिकवरी जर्नल में लिखने के लिए क्लिक करें"},
+    "cp_photos_h": {"en": "📸 Photo Progress Tracker", "es": "📸 Seguimiento visual del progreso", "zh": "📸 照片进展记录", "fr": "📸 Suivi photo des progrès", "ar": "📸 متتبّع التقدّم بالصور", "hi": "📸 फ़ोटो प्रगति ट्रैकर"},
+    "cp_photos_toggle": {"en": "📸 Click to track your visual progress", "es": "📸 Haz clic para seguir tu progreso visual", "zh": "📸 点击以记录你的视觉进展", "fr": "📸 Cliquez pour suivre vos progrès en images", "ar": "📸 انقر لتتبّع تقدّمك بالصور", "hi": "📸 अपनी दृश्य प्रगति ट्रैक करने के लिए क्लिक करें"},
 }
 
 
@@ -479,22 +615,108 @@ def get_mascot_message(day):
 
 # Self-care checklist items
 SELF_CARE_CHECKLIST = [
-    {"id": "meds", "label": "Took medications", "icon": "💊"},
-    {"id": "water", "label": "Drank 8 glasses of water", "icon": "💧"},
-    {"id": "food", "label": "Ate nutritious food", "icon": "🥗"},
-    {"id": "rest", "label": "Rested enough", "icon": "😴"},
-    {"id": "movement", "label": "Did gentle movement (if approved)", "icon": "🚶"},
-    {"id": "breathing", "label": "Practiced deep breathing", "icon": "🌬️"},
-    {"id": "support", "label": "Reached out to someone supportive", "icon": "💚"}
+    {"id": "meds", "icon": "💊", "label": {"en": "Took medications", "es": "Tomé los medicamentos", "zh": "已服药", "fr": "Pris mes médicaments", "ar": "تناولت الأدوية", "hi": "दवाएं लीं"}},
+    {"id": "water", "icon": "💧", "label": {"en": "Drank 8 glasses of water", "es": "Bebí 8 vasos de agua", "zh": "喝了 8 杯水", "fr": "Bu 8 verres d'eau", "ar": "شربت 8 أكواب ماء", "hi": "8 गिलास पानी पिया"}},
+    {"id": "food", "icon": "🥗", "label": {"en": "Ate nutritious food", "es": "Comí alimentos nutritivos", "zh": "吃了有营养的食物", "fr": "Mangé des aliments nutritifs", "ar": "تناولت طعامًا مغذّيًا", "hi": "पौष्टिक भोजन किया"}},
+    {"id": "rest", "icon": "😴", "label": {"en": "Rested enough", "es": "Descansé lo suficiente", "zh": "休息充足", "fr": "Me suis suffisamment reposé", "ar": "ارتحت بما يكفي", "hi": "पर्याप्त आराम किया"}},
+    {"id": "movement", "icon": "🚶", "label": {"en": "Did gentle movement (if approved)", "es": "Hice movimiento suave (si está aprobado)", "zh": "进行了温和的活动（如获准）", "fr": "Fait des mouvements doux (si autorisé)", "ar": "قمت بحركة خفيفة (إن سُمح)", "hi": "हल्की गतिविधि की (यदि अनुमति हो)"}},
+    {"id": "breathing", "icon": "🌬️", "label": {"en": "Practiced deep breathing", "es": "Practiqué respiración profunda", "zh": "练习了深呼吸", "fr": "Pratiqué la respiration profonde", "ar": "تدرّبت على التنفّس العميق", "hi": "गहरी सांस लेने का अभ्यास किया"}},
+    {"id": "support", "icon": "💚", "label": {"en": "Reached out to someone supportive", "es": "Contacté a alguien que me apoya", "zh": "联系了支持我的人", "fr": "Contacté une personne de soutien", "ar": "تواصلت مع شخص داعم", "hi": "किसी सहयोगी व्यक्ति से संपर्क किया"}}
 ]
 
 # Mood options with emojis
+# label/response are {lang: str} — resolve with loc(). 'id' is a stable key
+# used for button keys and stored history (language-independent).
 MOOD_OPTIONS = [
-    {"emoji": "😢", "label": "Struggling", "color": "#FFB4B4", "response": "I'm sorry you're having a hard time. Remember, it's okay to not be okay. Healing is tough. 💚"},
-    {"emoji": "😐", "label": "Okay", "color": "#FFE4B4", "response": "Okay days are perfectly normal during recovery. You're doing great just by getting through it!"},
-    {"emoji": "🙂", "label": "Good", "color": "#C4E8C4", "response": "That's wonderful to hear! Keep up the positive energy! 🌸"},
-    {"emoji": "😊", "label": "Great", "color": "#A8D8A8", "response": "So happy for you! What a great recovery day! 🎉"}
+    {"emoji": "😢", "id": "struggling", "color": "#FFB4B4",
+     "label": {"en": "Struggling", "es": "Con dificultad", "zh": "很难受", "fr": "En difficulté", "ar": "أعاني", "hi": "संघर्ष"},
+     "response": {"en": "I'm sorry you're having a hard time. Remember, it's okay to not be okay. Healing is tough. 💚", "es": "Lamento que estés pasando un momento difícil. Recuerda que está bien no estar bien. Sanar es duro. 💚", "zh": "很抱歉你正在经历艰难的时刻。记住，感觉不好也没关系。康复很不容易。💚", "fr": "Je suis désolé que vous traversiez un moment difficile. Rappelez-vous qu'il est normal de ne pas aller bien. Guérir est difficile. 💚", "ar": "يؤسفني أنك تمر بوقت عصيب. تذكّر أنه لا بأس ألّا تكون بخير. التعافي صعب. 💚", "hi": "मुझे दुख है कि आप कठिन समय से गुजर रहे हैं। याद रखें, ठीक महसूस न करना भी ठीक है। ठीक होना कठिन है। 💚"}},
+    {"emoji": "😐", "id": "okay", "color": "#FFE4B4",
+     "label": {"en": "Okay", "es": "Regular", "zh": "还行", "fr": "Correct", "ar": "لا بأس", "hi": "ठीक-ठाक"},
+     "response": {"en": "Okay days are perfectly normal during recovery. You're doing great just by getting through it!", "es": "Los días regulares son totalmente normales durante la recuperación. ¡Lo haces genial solo con seguir adelante!", "zh": "康复期间感觉一般的日子完全正常。能坚持下来你就已经很棒了！", "fr": "Les journées « correctes » sont tout à fait normales pendant la convalescence. Rien que de tenir bon, vous faites du très bon travail !", "ar": "الأيام العادية طبيعية تمامًا أثناء التعافي. مجرد تجاوزك لها يعني أنك تبلي بلاءً حسنًا!", "hi": "रिकवरी के दौरान ठीक-ठाक दिन बिल्कुल सामान्य हैं। बस इससे गुजरना ही आपकी बड़ी बात है!"}},
+    {"emoji": "🙂", "id": "good", "color": "#C4E8C4",
+     "label": {"en": "Good", "es": "Bien", "zh": "不错", "fr": "Bien", "ar": "جيد", "hi": "अच्छा"},
+     "response": {"en": "That's wonderful to hear! Keep up the positive energy! 🌸", "es": "¡Qué bueno saberlo! ¡Sigue con esa energía positiva! 🌸", "zh": "听到这个真好！继续保持积极的能量！🌸", "fr": "C'est merveilleux à entendre ! Gardez cette énergie positive ! 🌸", "ar": "يسعدني سماع ذلك! حافظ على طاقتك الإيجابية! 🌸", "hi": "यह सुनकर बहुत अच्छा लगा! इसी सकारात्मक ऊर्जा को बनाए रखें! 🌸"}},
+    {"emoji": "😊", "id": "great", "color": "#A8D8A8",
+     "label": {"en": "Great", "es": "Genial", "zh": "很好", "fr": "Très bien", "ar": "رائع", "hi": "बहुत बढ़िया"},
+     "response": {"en": "So happy for you! What a great recovery day! 🎉", "es": "¡Qué alegría por ti! ¡Qué gran día de recuperación! 🎉", "zh": "真为你高兴！多么棒的康复日！🎉", "fr": "Je suis si heureux pour vous ! Quelle belle journée de rétablissement ! 🎉", "ar": "أنا سعيد جدًا من أجلك! يا له من يوم تعافٍ رائع! 🎉", "hi": "आपके लिए बहुत खुशी है! कितना शानदार रिकवरी दिन! 🎉"}}
 ]
+
+# Gentle emotional reminders on the emotional check-in — {lang: [...]} (loc_list).
+EM_REMINDERS = {
+    "en": [
+        "🌸 Swelling distorts your results - don't judge what you see right now",
+        "🦋 Comparison is the thief of joy - everyone heals differently",
+        "📱 It's okay to limit social media and 'transformation' photos",
+        "💕 Reach out to friends, family, or your surgeon if you're struggling",
+        "🌱 Healing takes time - be patient with yourself",
+        "💚 Your body is working hard to heal",
+        "🌙 Rest is productive - don't feel guilty",
+        "☀️ Small progress is still progress",
+        "🌷 Trust the process - your body knows how to heal",
+        "💜 It's okay to have emotional ups and downs during recovery",
+    ],
+    "es": [
+        "🌸 La hinchazón distorsiona tus resultados: no juzgues lo que ves ahora mismo",
+        "🦋 La comparación roba la alegría: cada persona sana de manera diferente",
+        "📱 Está bien limitar las redes sociales y las fotos de 'transformación'",
+        "💕 Busca apoyo en amigos, familia o tu cirujano si lo estás pasando mal",
+        "🌱 Sanar lleva tiempo: ten paciencia contigo mismo",
+        "💚 Tu cuerpo está trabajando duro para sanar",
+        "🌙 Descansar es productivo: no te sientas culpable",
+        "☀️ Un pequeño progreso sigue siendo progreso",
+        "🌷 Confía en el proceso: tu cuerpo sabe cómo sanar",
+        "💜 Está bien tener altibajos emocionales durante la recuperación",
+    ],
+    "zh": [
+        "🌸 肿胀会扭曲你的效果——不要用现在看到的样子来评判",
+        "🦋 比较会偷走快乐——每个人的康复都不一样",
+        "📱 适当减少社交媒体和‘蜕变’照片是可以的",
+        "💕 如果你感到难受，向朋友、家人或外科医生求助",
+        "🌱 康复需要时间——对自己耐心一点",
+        "💚 你的身体正在努力愈合",
+        "🌙 休息是有意义的——不要有负罪感",
+        "☀️ 再小的进步也是进步",
+        "🌷 相信过程——你的身体知道如何愈合",
+        "💜 康复期间有情绪起伏是正常的",
+    ],
+    "fr": [
+        "🌸 Le gonflement fausse vos résultats : ne jugez pas ce que vous voyez en ce moment",
+        "🦋 La comparaison vole la joie : chacun guérit différemment",
+        "📱 Il est normal de limiter les réseaux sociaux et les photos de « transformation »",
+        "💕 Tournez-vous vers vos amis, votre famille ou votre chirurgien si vous avez du mal",
+        "🌱 La guérison prend du temps : soyez patient avec vous-même",
+        "💚 Votre corps travaille dur pour guérir",
+        "🌙 Le repos est productif : ne culpabilisez pas",
+        "☀️ Un petit progrès reste un progrès",
+        "🌷 Faites confiance au processus : votre corps sait comment guérir",
+        "💜 Il est normal d'avoir des hauts et des bas émotionnels pendant la convalescence",
+    ],
+    "ar": [
+        "🌸 التورّم يشوّه نتائجك - لا تحكم على ما تراه الآن",
+        "🦋 المقارنة تسرق الفرح - كل شخص يتعافى بطريقة مختلفة",
+        "📱 لا بأس أن تقلّل من وسائل التواصل وصور ‘التحوّل’",
+        "💕 تواصل مع الأصدقاء أو العائلة أو جرّاحك إذا كنت تعاني",
+        "🌱 التعافي يستغرق وقتًا - كن صبورًا مع نفسك",
+        "💚 جسدك يعمل بجد على الشفاء",
+        "🌙 الراحة مثمرة - لا تشعر بالذنب",
+        "☀️ التقدّم البسيط يبقى تقدّمًا",
+        "🌷 ثق بالعملية - جسدك يعرف كيف يشفى",
+        "💜 لا بأس أن تمر بتقلّبات عاطفية أثناء التعافي",
+    ],
+    "hi": [
+        "🌸 सूजन आपके परिणामों को विकृत करती है — अभी जो दिख रहा है उससे आकलन न करें",
+        "🦋 तुलना खुशी छीन लेती है — हर कोई अलग तरह से ठीक होता है",
+        "📱 सोशल मीडिया और ‘ट्रांसफ़ॉर्मेशन’ फ़ोटो सीमित करना ठीक है",
+        "💕 यदि आप संघर्ष कर रहे हैं तो दोस्तों, परिवार या अपने सर्जन से संपर्क करें",
+        "🌱 ठीक होने में समय लगता है — खुद के साथ धैर्य रखें",
+        "💚 आपका शरीर ठीक होने के लिए कड़ी मेहनत कर रहा है",
+        "🌙 आराम करना उपयोगी है — अपराधबोध महसूस न करें",
+        "☀️ छोटी प्रगति भी प्रगति है",
+        "🌷 प्रक्रिया पर भरोसा रखें — आपका शरीर जानता है कि कैसे ठीक होना है",
+        "💜 रिकवरी के दौरान भावनात्मक उतार-चढ़ाव होना ठीक है",
+    ],
+}
 
 # Symptom checker data
 SYMPTOM_CHECKER = {
@@ -4286,17 +4508,17 @@ th{{background:#F5F0E8;}} .muted{{color:#6B7B6B;font-size:0.9em;}}
 def show_dashboard():
     """My Data - Comprehensive view of all saved recovery data"""
 
-    st.markdown("""
+    st.markdown(f"""
     <div class="wellness-card">
-        <h3>📊 My Data</h3>
-        <p style="color: #3D4D3D;">View and manage all your recovery information in one place.</p>
+        <h3>{t("db_title")}</h3>
+        <p style="color: #3D4D3D;">{t("db_subtitle")}</p>
     </div>
     """, unsafe_allow_html=True)
 
     # Privacy notice
-    st.markdown("""
+    st.markdown(f"""
     <div class="privacy-badge">
-        🔒 All data is stored locally on your device only - never sent to any server
+        {t("db_privacy")}
     </div>
     """, unsafe_allow_html=True)
 
@@ -4318,14 +4540,14 @@ def show_dashboard():
     st.markdown("<hr class='section-divider'>", unsafe_allow_html=True)
 
     # ===== STATS ROW =====
-    st.markdown("### 📈 Quick Stats")
+    st.markdown(f"### {t('db_quick_stats')}")
     col1, col2, col3, col4 = st.columns(4)
 
     with col1:
         st.markdown(f"""
         <div class="stat-card">
             <div class="stat-value">📅 {day}</div>
-            <div class="stat-label">Recovery Day</div>
+            <div class="stat-label">{t("db_stat_day")}</div>
         </div>
         """, unsafe_allow_html=True)
 
@@ -4333,7 +4555,7 @@ def show_dashboard():
         st.markdown(f"""
         <div class="stat-card">
             <div class="stat-value">🔥 {streak}</div>
-            <div class="stat-label">Day Streak</div>
+            <div class="stat-label">{t("db_stat_streak")}</div>
         </div>
         """, unsafe_allow_html=True)
 
@@ -4341,7 +4563,7 @@ def show_dashboard():
         st.markdown(f"""
         <div class="stat-card">
             <div class="stat-value">📋 {total_checkins}</div>
-            <div class="stat-label">Check-ins</div>
+            <div class="stat-label">{t("db_stat_checkins")}</div>
         </div>
         """, unsafe_allow_html=True)
 
@@ -4349,42 +4571,42 @@ def show_dashboard():
         st.markdown(f"""
         <div class="stat-card">
             <div class="stat-value">📝 {total_journals}</div>
-            <div class="stat-label">Journal Entries</div>
+            <div class="stat-label">{t("db_stat_journals")}</div>
         </div>
         """, unsafe_allow_html=True)
 
     st.markdown("<hr class='section-divider'>", unsafe_allow_html=True)
 
     # ===== MY INFORMATION =====
-    st.markdown("### 👤 My Information")
+    st.markdown(f"### {t('db_my_info')}")
     info_col1, info_col2 = st.columns(2)
 
     with info_col1:
         st.markdown(f"""
         <div style="background: #FFFFFF; border: 1px solid #E8F0E8; border-radius: 12px; padding: 1.25rem;">
-            <p style="margin: 0.5rem 0;"><strong>Name:</strong> {name}</p>
-            <p style="margin: 0.5rem 0;"><strong>Age:</strong> {age}</p>
-            <p style="margin: 0.5rem 0;"><strong>Surgeon:</strong> {surgeon_name}</p>
-            <p style="margin: 0.5rem 0;"><strong>Procedure:</strong> {procedure_name}</p>
-            <p style="margin: 0.5rem 0;"><strong>Surgery Date:</strong> {surgery_date}</p>
-            <p style="margin: 0.5rem 0;"><strong>Recovery Day:</strong> Day {day}</p>
+            <p style="margin: 0.5rem 0;"><strong>{t("db_name")}:</strong> {name}</p>
+            <p style="margin: 0.5rem 0;"><strong>{t("db_age")}:</strong> {age}</p>
+            <p style="margin: 0.5rem 0;"><strong>{t("db_surgeon")}:</strong> {surgeon_name}</p>
+            <p style="margin: 0.5rem 0;"><strong>{t("db_procedure")}:</strong> {procedure_name}</p>
+            <p style="margin: 0.5rem 0;"><strong>{t("db_surgery_date")}:</strong> {surgery_date}</p>
+            <p style="margin: 0.5rem 0;"><strong>{t("db_recovery_day")}:</strong> {t("home_day_of_recovery", day=day)}</p>
         </div>
         """, unsafe_allow_html=True)
 
     with info_col2:
         st.markdown(f"""
         <div style="background: #F5F0E8; border: 1px solid #E8D5C4; border-radius: 12px; padding: 1.25rem;">
-            <p style="margin: 0; font-weight: 600; color: #5A7A5A;">🎯 Recovery Progress</p>
-            <p style="margin: 0.5rem 0; color: #3D4D3D;">You've completed {total_checkins} check-in{'s' if total_checkins != 1 else ''}</p>
-            <p style="margin: 0.5rem 0; color: #3D4D3D;">You've written {total_journals} journal entr{'ies' if total_journals != 1 else 'y'}</p>
-            <p style="margin: 0.5rem 0; color: #3D4D3D;">Current streak: {streak} day{'s' if streak != 1 else ''}</p>
+            <p style="margin: 0; font-weight: 600; color: #5A7A5A;">{t("db_progress_h")}</p>
+            <p style="margin: 0.5rem 0; color: #3D4D3D;">{t("db_progress_checkins", n=total_checkins)}</p>
+            <p style="margin: 0.5rem 0; color: #3D4D3D;">{t("db_progress_journals", n=total_journals)}</p>
+            <p style="margin: 0.5rem 0; color: #3D4D3D;">{t("db_progress_streak", n=streak)}</p>
         </div>
         """, unsafe_allow_html=True)
 
     st.markdown("<hr class='section-divider'>", unsafe_allow_html=True)
 
     # ===== PAIN TREND CHART =====
-    st.markdown("### 📈 Pain Trend")
+    st.markdown(f"### {t('db_pain_trend')}")
     if checkin_entries:
         import pandas as pd
         import altair as alt
@@ -4421,18 +4643,18 @@ def show_dashboard():
 
         # Show average
         avg_pain = sum(e.get('pain_level', 0) for e in checkin_entries) / len(checkin_entries)
-        st.markdown(f"**Average pain level:** {avg_pain:.1f}/10")
+        st.markdown(t("db_avg_pain", avg=f"{avg_pain:.1f}"))
     else:
-        st.markdown("""
+        st.markdown(f"""
         <div style="background: #F5F5F5; padding: 1.5rem; border-radius: 12px; text-align: center;">
-            <p style="color: #666; margin: 0;">📊 No pain data recorded yet. Complete a daily check-in to start tracking your pain levels.</p>
+            <p style="color: #666; margin: 0;">{t("db_no_pain")}</p>
         </div>
         """, unsafe_allow_html=True)
 
     st.markdown("<hr class='section-divider'>", unsafe_allow_html=True)
 
     # ===== CHECK-IN HISTORY =====
-    st.markdown("### 📋 Check-in History")
+    st.markdown(f"### {t('db_checkin_history')}")
     if checkin_entries:
         # Show all check-ins in an expandable section
         with st.expander(f"View all {len(checkin_entries)} check-ins", expanded=False):
@@ -5220,10 +5442,10 @@ def show_emergency_contacts():
 def show_self_care():
     """Daily self-care checklist"""
 
-    st.markdown("""
+    st.markdown(f"""
     <div class="wellness-card">
-        <h3>💚 Daily Self-Care Checklist</h3>
-        <p style="color: #333;">Take care of yourself today! Check off what you've done.</p>
+        <h3>{t("sc_title")}</h3>
+        <p style="color: #333;">{t("sc_subtitle")}</p>
     </div>
     """, unsafe_allow_html=True)
 
@@ -5245,7 +5467,7 @@ def show_self_care():
     completed_count = 0
     for item in SELF_CARE_CHECKLIST:
         checked = st.checkbox(
-            f"{item['icon']} {item['label']}",
+            f"{item['icon']} {loc(item['label'])}",
             value=st.session_state.self_care_today.get(item['id'], False),
             key=f"selfcare_{item['id']}"
         )
@@ -5265,7 +5487,7 @@ def show_self_care():
     st.markdown(f"""
     <div style="background: #E8F5E8; padding: 1rem; border-radius: 12px; margin-top: 1rem; text-align: center;">
         <p style="margin: 0; color: #2C5530; font-weight: 600;">
-            {completed_count}/{total_items} completed today ({progress_pct:.0f}%)
+            {t("sc_completed", done=completed_count, total=total_items, pct=f"{progress_pct:.0f}")}
         </p>
     </div>
     """, unsafe_allow_html=True)
@@ -5273,9 +5495,9 @@ def show_self_care():
     # Celebration if all complete
     if completed_count == total_items:
         st.balloons()
-        st.markdown("""
+        st.markdown(f"""
         <div style="background: linear-gradient(135deg, #A8C5A8 0%, #C8D8C8 100%); padding: 1.5rem; border-radius: 12px; text-align: center; margin-top: 1rem;">
-            <p style="font-size: 1.5rem; margin: 0;">🎉 Amazing! You completed all your self-care tasks! 🎉</p>
+            <p style="font-size: 1.5rem; margin: 0;">{t("sc_all_done")}</p>
         </div>
         """, unsafe_allow_html=True)
 
@@ -5284,18 +5506,18 @@ def show_self_care():
 def show_mood_tracker():
     """Mood tracker page"""
 
-    st.markdown("""
+    st.markdown(f"""
     <div class="wellness-card">
-        <h3>😊 How Are You Feeling?</h3>
-        <p style="color: #333;">Track your emotional wellbeing during recovery.</p>
+        <h3>{t("mt_title")}</h3>
+        <p style="color: #333;">{t("mt_subtitle")}</p>
     </div>
     """, unsafe_allow_html=True)
 
-    if st.button("💚 Self-Care Ideas", key="mood_selfcare", use_container_width=True):
+    if st.button(t("mt_selfcare_btn"), key="mood_selfcare", use_container_width=True):
         st.session_state.step = 'self_care'
         st.rerun()
 
-    st.markdown("### Select your mood today:")
+    st.markdown(f"### {t('mt_select')}")
 
     cols = st.columns(4)
     selected_mood = None
@@ -5303,18 +5525,18 @@ def show_mood_tracker():
     for i, mood in enumerate(MOOD_OPTIONS):
         with cols[i]:
             if st.button(
-                f"{mood['emoji']}\n{mood['label']}",
-                key=f"mood_{mood['label']}",
+                f"{mood['emoji']}\n{loc(mood['label'])}",
+                key=f"mood_{mood['id']}",
                 use_container_width=True
             ):
                 selected_mood = mood
 
     if selected_mood:
-        # Save mood
+        # Save mood (store localized label for readable history)
         mood_entry = {
             'date': datetime.now().strftime('%Y-%m-%d'),
             'time': datetime.now().strftime('%H:%M'),
-            'mood': selected_mood['label'],
+            'mood': loc(selected_mood['label']),
             'emoji': selected_mood['emoji']
         }
         st.session_state.mood_history.append(mood_entry)
@@ -5325,14 +5547,14 @@ def show_mood_tracker():
         st.markdown(f"""
         <div style="background: {selected_mood['color']}; padding: 1.5rem; border-radius: 12px; margin-top: 1rem; text-align: center;">
             <p style="font-size: 2rem; margin: 0 0 0.5rem 0;">{selected_mood['emoji']}</p>
-            <p style="color: #333; margin: 0;">{selected_mood['response']}</p>
+            <p style="color: #333; margin: 0;">{loc(selected_mood['response'])}</p>
         </div>
         """, unsafe_allow_html=True)
 
     # Show mood history
     if st.session_state.mood_history:
         st.markdown("<hr class='section-divider'>", unsafe_allow_html=True)
-        st.markdown("### Recent Mood History")
+        st.markdown(f"### {t('mt_recent')}")
 
         for entry in reversed(st.session_state.mood_history[-7:]):
             st.markdown(f"{entry['emoji']} **{entry['date']}** - {entry['mood']}")
@@ -5732,10 +5954,10 @@ def show_welcome():
 
 def show_history():
     """Read-only history of past check-ins and moods over time."""
-    st.markdown("""
+    st.markdown(f"""
     <div class="wellness-card">
-        <h3>📜 Your History</h3>
-        <p style="color: #3D4D3D;">Look back on your check-ins and moods over time.</p>
+        <h3>{t("hist_title")}</h3>
+        <p style="color: #3D4D3D;">{t("hist_subtitle")}</p>
     </div>
     """, unsafe_allow_html=True)
 
@@ -5743,14 +5965,14 @@ def show_history():
     entries = st.session_state.progress_data.get(name, {}).get('entries', []) if name else []
     moods = st.session_state.get('mood_history', [])
 
-    if st.button("😊 Log Today's Mood", key="history_log_mood", use_container_width=True):
+    if st.button(t("hist_log_mood"), key="history_log_mood", use_container_width=True):
         st.session_state.step = 'mood_tracker'
         st.rerun()
 
     st.markdown("<hr class='section-divider'>", unsafe_allow_html=True)
 
     # ===== Check-in history (days) =====
-    st.markdown("### 📋 Check-in History")
+    st.markdown(f"### {t('hist_checkins_h')}")
     if entries:
         for e in reversed(entries):
             day = e.get('day', '?')
@@ -5759,17 +5981,17 @@ def show_history():
             mood = e.get('emotional_state', '—')
             st.markdown(f"""
             <div style="background:#FFFFFF;border:1px solid #E8F0E8;border-radius:12px;padding:0.9rem;margin-bottom:0.6rem;">
-                <strong>Day {day}</strong> <span style="color:#6B7B6B;">· {date}</span><br>
-                <span style="color:#3D4D3D;">Pain {pain}/10 · {mood}</span>
+                <strong>{t('hist_day', day=day)}</strong> <span style="color:#6B7B6B;">· {date}</span><br>
+                <span style="color:#3D4D3D;">{t('hist_pain', pain=pain)} · {mood}</span>
             </div>
             """, unsafe_allow_html=True)
     else:
-        st.info("No check-ins yet. Tap **Begin Check-In** on the Home screen to start tracking.")
+        st.info(t("hist_no_checkins"))
 
     st.markdown("<hr class='section-divider'>", unsafe_allow_html=True)
 
     # ===== Mood history =====
-    st.markdown("### 😊 Mood History")
+    st.markdown(f"### {t('hist_moods_h')}")
     if moods:
         for m in reversed(moods[-30:]):
             st.markdown(
@@ -5778,7 +6000,7 @@ def show_history():
                 unsafe_allow_html=True,
             )
     else:
-        st.info("No moods logged yet. Use **Log Today's Mood** above.")
+        st.info(t("hist_no_moods"))
 
 
 def show_onboarding():
@@ -5860,25 +6082,24 @@ def show_physical_checkin():
 
     st.markdown(f"""
     <div class="wellness-card">
-        <h3>🩺 Physical Check-In</h3>
-        <p style="color: #3D4D3D;">Day {day} — Let's see how your body is healing, {name}.</p>
+        <h3>{t("pc_title")}</h3>
+        <p style="color: #3D4D3D;">{t("pc_subtitle", day=day, name=name)}</p>
     </div>
     """, unsafe_allow_html=True)
 
     # Symptom checker disclaimer
-    st.markdown("""
+    st.markdown(f"""
     <div style="background: #FFF8F0; border: 1px solid #E8B4BC; border-radius: 10px; padding: 0.75rem 1rem; margin: 0.5rem 0 1rem 0;">
         <p style="color: #5A2D3A; font-size: 0.85rem; margin: 0;">
-            ⚠️ <strong>Not a Diagnosis Tool:</strong> This check-in helps you track symptoms for your records.
-            It does not diagnose conditions. Always consult your surgeon about any concerns.
+            ⚠️ {t("pc_not_diagnosis")}
         </p>
     </div>
     """, unsafe_allow_html=True)
 
     # Pain level with visual scale and dynamic colors
-    st.markdown("#### How's your pain level?")
-    pain_level = st.slider("Pain level", 1, 10, 5,
-                           help="1 = No pain, 10 = Worst imaginable",
+    st.markdown(f"#### {t('pc_pain_q')}")
+    pain_level = st.slider(t("pc_pain_label"), 1, 10, 5,
+                           help=t("pc_pain_help"),
                            label_visibility="collapsed",
                            key="slider_pain_level")
 
@@ -5897,9 +6118,9 @@ def show_physical_checkin():
         pain_border = "#EF5350"
 
     pain_descriptions = {
-        1: "😊 No pain", 2: "😌 Minimal", 3: "🙂 Mild", 4: "😐 Moderate-low",
-        5: "😕 Moderate", 6: "😟 Moderate-high", 7: "😣 Significant",
-        8: "😖 Severe", 9: "😫 Very severe", 10: "😰 Worst possible"
+        1: t("pd_1"), 2: t("pd_2"), 3: t("pd_3"), 4: t("pd_4"),
+        5: t("pd_5"), 6: t("pd_6"), 7: t("pd_7"),
+        8: t("pd_8"), 9: t("pd_9"), 10: t("pd_10")
     }
 
     # Pain level display with dynamic color
@@ -5910,40 +6131,44 @@ def show_physical_checkin():
             {pain_descriptions.get(pain_level, '')}
         </p>
         <p style="margin: 0.5rem 0 0 0; color: {pain_color}; font-size: 0.85rem;">
-            {'Excellent! Keep it up! 💚' if pain_level <= 3 else 'Manageable - stay on top of meds 💛' if pain_level <= 6 else 'Consider calling your surgeon if this persists ❤️'}
+            {t('pc_pain_low') if pain_level <= 3 else t('pc_pain_mid') if pain_level <= 6 else t('pc_pain_high')}
         </p>
     </div>
     """, unsafe_allow_html=True)
 
     st.markdown("---")
 
-    # Symptoms in a clean layout
-    st.markdown("#### Current Symptoms")
+    # Symptoms in a clean layout. Option VALUES stay English (downstream logic
+    # compares lowercased English); only the shown labels are localized.
+    st.markdown(f"#### {t('pc_symptoms_h')}")
+
+    _sev = lambda v: t(f"sev_{v.lower()}")
+    _bleed = lambda v: t(f"bleed_{v.lower()}")
 
     col1, col2 = st.columns(2)
 
     with col1:
-        swelling = st.selectbox("💧 Swelling", ["None", "Mild", "Moderate", "Severe"], index=2, key="select_swelling")
-        bleeding = st.selectbox("🩸 Bleeding", ["None", "Spotting", "Light", "Heavy"], key="select_bleeding")
+        swelling = st.selectbox(t("pc_swelling"), ["None", "Mild", "Moderate", "Severe"], index=2, format_func=_sev, key="select_swelling")
+        bleeding = st.selectbox(t("pc_bleeding"), ["None", "Spotting", "Light", "Heavy"], format_func=_bleed, key="select_bleeding")
 
     with col2:
-        bruising = st.selectbox("💜 Bruising", ["None", "Mild", "Moderate", "Severe"], index=1, key="select_bruising")
+        bruising = st.selectbox(t("pc_bruising"), ["None", "Mild", "Moderate", "Severe"], index=1, format_func=_sev, key="select_bruising")
 
     col_check1, col_check2 = st.columns(2)
     with col_check1:
-        has_fever = st.checkbox("🌡️ Fever or feeling feverish", key="check_fever")
+        has_fever = st.checkbox(t("pc_fever"), key="check_fever")
     with col_check2:
-        numbness = st.checkbox("✋ Numbness in surgical area", key="check_numbness")
+        numbness = st.checkbox(t("pc_numbness"), key="check_numbness")
 
     if has_fever:
-        temperature = st.text_input("Temperature if known", placeholder="e.g., 100.5°F", key="input_temperature")
+        temperature = st.text_input(t("pc_temp"), placeholder="e.g., 100.5°F", key="input_temperature")
     else:
         temperature = None
 
     st.markdown("---")
 
-    other_concerns = st.text_area("Anything else you want to share?",
-                                   placeholder="Optional: describe any other symptoms or concerns...",
+    other_concerns = st.text_area(t("pc_other"),
+                                   placeholder=t("pc_other_ph"),
                                    height=80, key="input_concerns")
 
     # Store symptoms
@@ -5962,7 +6187,7 @@ def show_physical_checkin():
 
     col1, col2, col3 = st.columns([1, 2, 1])
     with col2:
-        if st.button("See My Assessment", key="btn_see_assessment", type="primary", use_container_width=True):
+        if st.button(t("pc_see_assessment"), key="btn_see_assessment", type="primary", use_container_width=True):
             st.session_state.step = 'symptom_results'
             st.rerun()
 
@@ -6135,8 +6360,8 @@ def show_emotional_checkin():
 
     st.markdown(f"""
     <div class="wellness-card">
-        <h3>💭 Emotional Check-In</h3>
-        <p style="color: #3D4D3D;">How are you feeling emotionally today, {name}?</p>
+        <h3>{t("em_title")}</h3>
+        <p style="color: #3D4D3D;">{t("em_subtitle", name=name)}</p>
     </div>
     """, unsafe_allow_html=True)
 
@@ -6156,21 +6381,22 @@ def show_emotional_checkin():
     col1, col2, col3 = st.columns(3)
     col4, col5 = st.columns(2)
 
+    # (emoji, stable id, column). id stays English — downstream logic keys off it.
     moods = [
-        ("😊", "Great", col1),
-        ("🙂", "Good", col2),
-        ("😐", "Okay", col3),
-        ("😔", "Down", col4),
-        ("😢", "Struggling", col5),
+        ("😊", "great", col1),
+        ("🙂", "good", col2),
+        ("😐", "okay", col3),
+        ("😔", "down", col4),
+        ("😢", "struggling", col5),
     ]
 
     selected_mood = st.session_state.user_data.get('emotional_state', None)
 
-    for emoji, label, col in moods:
+    for emoji, mid, col in moods:
         with col:
-            btn_style = "primary" if selected_mood == label.lower() else "secondary"
-            if st.button(f"{emoji}\n{label}", key=f"mood_{label}", use_container_width=True):
-                selected_mood = label.lower()
+            btn_style = "primary" if selected_mood == mid else "secondary"
+            if st.button(f"{emoji}\n{t('em_' + mid)}", key=f"emood_{mid}", use_container_width=True):
+                selected_mood = mid
                 st.session_state.user_data['emotional_state'] = selected_mood
                 st.rerun()
 
@@ -6179,25 +6405,25 @@ def show_emotional_checkin():
     # Response based on mood
     if selected_mood:
         if selected_mood in ['down', 'struggling']:
-            st.markdown("""
+            st.markdown(f"""
             <div class="wellness-card" style="background: linear-gradient(135deg, #FDF2F4 0%, #FFFFFF 100%);">
                 <div class="emoji-large">💗</div>
-                <h3 style="text-align: center;">I hear you</h3>
+                <h3 style="text-align: center;">{t("em_hear_you")}</h3>
                 <p style="text-align: center; color: #3D4D3D; line-height: 1.8;">
-                    What you're feeling is completely normal and valid. Post-surgical blues are incredibly common.
+                    {t("em_hear_you_body")}
                 </p>
             </div>
             """, unsafe_allow_html=True)
 
-            st.markdown("""
+            st.markdown(f"""
             <div class="info-box">
-                <p><strong>Here's why you might be feeling this way:</strong></p>
+                <p><strong>{t("em_why_h")}</strong></p>
                 <p style="margin-top: 0.5rem; line-height: 1.8;">
-                    🧠 Anesthesia affects your brain chemistry for days<br>
-                    💊 Pain medications can cause mood changes<br>
-                    ⚡ Your body is using all its energy to heal<br>
-                    🏠 Limited mobility and isolation are hard<br>
-                    🪞 Swelling can make you look/feel unlike yourself
+                    {t("em_why_1")}<br>
+                    {t("em_why_2")}<br>
+                    {t("em_why_3")}<br>
+                    {t("em_why_4")}<br>
+                    {t("em_why_5")}
                 </p>
             </div>
             """, unsafe_allow_html=True)
@@ -6206,58 +6432,47 @@ def show_emotional_checkin():
                 procedure = PROCEDURES[procedure_key]
                 st.markdown(f"""
                 <div class="tip-card">
-                    <h4>Remember</h4>
-                    <p>Final {procedure['name']} results take {procedure['final_results']}. What you see right now is NOT what you'll look like when you're healed. 🌸</p>
+                    <h4>{t("em_remember_h")}</h4>
+                    <p>{t("em_remember_body", name=procedure['name'], results=procedure['final_results'])}</p>
                 </div>
                 """, unsafe_allow_html=True)
 
         elif selected_mood == 'okay':
-            st.markdown("""
+            st.markdown(f"""
             <div class="success-box">
-                <p>💚 <strong>That's perfectly valid!</strong></p>
-                <p style="margin-top: 0.5rem;">Recovery is a marathon, not a sprint. "Okay" is absolutely acceptable when you're healing from surgery.</p>
+                <p>💚 <strong>{t("em_okay_h")}</strong></p>
+                <p style="margin-top: 0.5rem;">{t("em_okay_body")}</p>
             </div>
             """, unsafe_allow_html=True)
 
             if day <= 5:
-                st.markdown("""
+                st.markdown(f"""
                 <div class="info-box">
-                    <p>🌱 The first week is the hardest emotionally for most people. You're almost through it!</p>
+                    <p>{t("em_firstweek")}</p>
                 </div>
                 """, unsafe_allow_html=True)
 
         else:
-            st.markdown("""
+            st.markdown(f"""
             <div class="success-box">
-                <p>🌟 <strong>That's wonderful to hear!</strong></p>
-                <p style="margin-top: 0.5rem;">A positive mindset can really help with healing. Just remember it's also okay to have down moments - recovery isn't linear.</p>
+                <p>🌟 <strong>{t("em_positive_h")}</strong></p>
+                <p style="margin-top: 0.5rem;">{t("em_positive_body")}</p>
             </div>
             """, unsafe_allow_html=True)
 
-        # Universal reminders - rotate randomly
+        # Universal reminders - rotate randomly (localized list)
         import random
-        all_reminders = [
-            "🌸 Swelling distorts your results - don't judge what you see right now",
-            "🦋 Comparison is the thief of joy - everyone heals differently",
-            "📱 It's okay to limit social media and 'transformation' photos",
-            "💕 Reach out to friends, family, or your surgeon if you're struggling",
-            "🌱 Healing takes time - be patient with yourself",
-            "💚 Your body is working hard to heal",
-            "🌙 Rest is productive - don't feel guilty",
-            "☀️ Small progress is still progress",
-            "🌷 Trust the process - your body knows how to heal",
-            "💜 It's okay to have emotional ups and downs during recovery",
-        ]
+        all_reminders = loc_list(EM_REMINDERS)
         # Show 4 random reminders each time
         selected_reminders = random.sample(all_reminders, 4)
 
-        st.markdown("#### Gentle Reminders")
+        st.markdown(f"#### {t('em_gentle_h')}")
         for reminder in selected_reminders:
             st.write(reminder)
 
         col1, col2, col3 = st.columns([1, 2, 1])
         with col2:
-            if st.button("Continue to Daily Tips", key="btn_daily_tips", type="primary", use_container_width=True):
+            if st.button(t("em_continue_tips"), key="btn_daily_tips", type="primary", use_container_width=True):
                 st.session_state.step = 'daily_tip'
                 st.rerun()
 
@@ -6325,25 +6540,25 @@ def show_daily_tip():
         if day in DEFAULT_TIPS:
             tip = DEFAULT_TIPS[day]
         else:
-            tip = "Keep up with your recovery routine! Consistency is key at this stage."
+            tip = t("dw_generic_tip")
 
     st.markdown(f"""
     <div class="wellness-card">
-        <h3>💡 Your Daily Wisdom</h3>
-        <p style="color: #3D4D3D;">Personalized guidance for Day {day}</p>
+        <h3>{t("dw_title")}</h3>
+        <p style="color: #3D4D3D;">{t("dw_subtitle", day=day)}</p>
     </div>
     """, unsafe_allow_html=True)
 
     # Main tip
     st.markdown(f"""
     <div class="tip-card">
-        <h4>Today's Tip</h4>
+        <h4>{t("dw_todays_tip")}</h4>
         <p>{tip}</p>
     </div>
     """, unsafe_allow_html=True)
 
     # Recovery essentials
-    st.markdown("#### Recovery Essentials")
+    st.markdown(f"#### {t('dw_essentials')}")
 
     col1, col2 = st.columns(2)
 
@@ -6661,8 +6876,8 @@ def show_complete():
     st.markdown(f"""
     <div class="wellness-card" style="text-align: center; background: linear-gradient(135deg, #FFFFFF 0%, #E8F0E8 100%);">
         <div class="emoji-large">🌸</div>
-        <h2 style="margin-bottom: 0.5rem;">You're All Set, {name}!</h2>
-        <p style="color: #3D4D3D; font-size: 1.1rem;">Day {day} check-in complete</p>
+        <h2 style="margin-bottom: 0.5rem;">{t("cp_title", name=name)}</h2>
+        <p style="color: #3D4D3D; font-size: 1.1rem;">{t("cp_subtitle", day=day)}</p>
     </div>
     """, unsafe_allow_html=True)
 
@@ -6676,27 +6891,24 @@ def show_complete():
     col1, col2 = st.columns(2)
 
     with col1:
-        st.markdown("""
+        st.markdown(f"""
         <div class="tip-card">
-            <h4 style="text-align: center;">Remember</h4>
+            <h4 style="text-align: center;">{t("cp_remember_h")}</h4>
             <p style="text-align: center; line-height: 1.8;">
-                🌿 Rest is productive<br>
-                🕐 Healing takes time<br>
-                🌊 Trust the process<br>
-                📞 Call your surgeon with concerns
+                {t("cp_remember_1")}<br>
+                {t("cp_remember_2")}<br>
+                {t("cp_remember_3")}<br>
+                {t("cp_remember_4")}
             </p>
         </div>
         """, unsafe_allow_html=True)
 
     with col2:
-        st.markdown("""
+        st.markdown(f"""
         <div class="tip-card">
-            <h4 style="text-align: center;">What's Next</h4>
+            <h4 style="text-align: center;">{t("cp_next_h")}</h4>
             <p style="text-align: center; line-height: 1.8;">
-                Come back tomorrow<br>
-                for your next check-in!<br><br>
-                💚 Wishing you a<br>
-                smooth recovery
+                {t("cp_next_body")}
             </p>
         </div>
         """, unsafe_allow_html=True)
@@ -6704,9 +6916,9 @@ def show_complete():
     st.markdown("<br>", unsafe_allow_html=True)
 
     # ===== JOURNALING PROMPTS =====
-    st.markdown("#### 📝 Reflection Journal")
+    st.markdown(f"#### {t('cp_journal_h')}")
 
-    show_journal = st.checkbox("📓 Click to write in your recovery journal", key="show_journal")
+    show_journal = st.checkbox(t("cp_journal_toggle"), key="show_journal")
     if show_journal:
         # Get random prompt - changes each time journal is opened
         import random
@@ -6764,9 +6976,9 @@ def show_complete():
     st.markdown("<br>", unsafe_allow_html=True)
 
     # ===== PHOTO PROGRESS TRACKER =====
-    st.markdown("#### 📸 Photo Progress Tracker")
+    st.markdown(f"#### {t('cp_photos_h')}")
 
-    show_photos = st.checkbox("📸 Click to track your visual progress", key="show_photos")
+    show_photos = st.checkbox(t("cp_photos_toggle"), key="show_photos")
     if show_photos:
         import base64
 
