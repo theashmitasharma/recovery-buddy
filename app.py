@@ -4376,7 +4376,7 @@ def show_privacy_policy():
 def show_references():
     """Display Medical References page"""
 
-    st.header("📚 Medical Sources & References")
+    st.header("Medical Sources & References")
 
     st.success("✅ Information compiled from board-certified medical sources")
 
@@ -4801,7 +4801,7 @@ def show_dashboard():
     st.markdown("<hr class='section-divider'>", unsafe_allow_html=True)
 
     # ===== JOURNAL ENTRIES =====
-    st.markdown("### 📝 Journal Entries")
+    st.markdown("### Journal Entries")
     journal_entries = [(k, v) for k, v in st.session_state.journal_entries.items() if v and v.strip()]
 
     if journal_entries:
@@ -4829,7 +4829,7 @@ def show_dashboard():
     st.markdown("<hr class='section-divider'>", unsafe_allow_html=True)
 
     # ===== MEDICATIONS =====
-    st.markdown("### 💊 Medications")
+    st.markdown("### Medications")
     today_str = datetime.now().strftime('%Y-%m-%d')
     meds_list = st.session_state.progress_data.get('medications', [])
     # Migrate any legacy plain-string medications to structured entries.
@@ -4904,7 +4904,7 @@ def show_dashboard():
     st.markdown("<hr class='section-divider'>", unsafe_allow_html=True)
 
     # ===== FOLLOW-UP APPOINTMENTS =====
-    st.markdown("### 📅 Follow-up Appointments")
+    st.markdown("### Follow-up Appointments")
     appointments = sorted(st.session_state.progress_data.get('appointments', []), key=lambda a: a.get('date', ''))
     if appointments:
         for idx, appt in enumerate(appointments):
@@ -4973,7 +4973,7 @@ def show_dashboard():
     st.markdown("<hr class='section-divider'>", unsafe_allow_html=True)
 
     # ===== QUESTIONS FOR MY SURGEON =====
-    st.markdown("### ❓ Questions for My Surgeon")
+    st.markdown("### Questions for My Surgeon")
     st.caption("Jot down questions as you think of them, then bring this list to your appointment.")
     questions = st.session_state.progress_data.get('questions', [])
     if questions:
@@ -5010,7 +5010,7 @@ def show_dashboard():
     st.markdown("<hr class='section-divider'>", unsafe_allow_html=True)
 
     # ===== RECOVERY REPORT (print / share with surgeon or caregiver) =====
-    st.markdown("### 📄 Recovery Report")
+    st.markdown("### Recovery Report")
     st.caption("A clean summary you can print or share with your surgeon or a caregiver.")
     st.download_button(
         "📄 Download Recovery Report",
@@ -5023,7 +5023,7 @@ def show_dashboard():
     st.markdown("<hr class='section-divider'>", unsafe_allow_html=True)
 
     # ===== ACTION BUTTONS =====
-    st.markdown("### ⚡ Actions")
+    st.markdown("### Actions")
     col1, col2, col3 = st.columns(3)
 
     with col1:
@@ -5045,7 +5045,7 @@ def show_dashboard():
     # Export data section
     if st.session_state.get('show_export', False):
         st.markdown("---")
-        st.markdown("#### 📤 Export Your Data")
+        st.markdown("#### Export Your Data")
 
         # Create export data
         import json
@@ -5134,7 +5134,7 @@ def show_dashboard():
 def show_about():
     """About page with app info and credits"""
 
-    st.header("🌸 About My Recovery Buddy")
+    st.header("About My Recovery Buddy")
 
     # Two column layout
     col_left, col_right = st.columns(2)
@@ -5190,7 +5190,7 @@ def show_about():
 
     # Share and feedback section
     st.divider()
-    st.subheader("💝 Share & Support")
+    st.subheader("Share & Support")
 
     share_col1, share_col2 = st.columns(2)
     with share_col1:
@@ -5512,11 +5512,11 @@ def show_emergency_contacts():
     st.markdown("<hr class='section-divider'>", unsafe_allow_html=True)
 
     # Surgeon info
-    st.markdown("### 👨‍⚕️ Your Surgeon")
+    st.markdown("### Your Surgeon")
     surgeon_name = st.text_input("Surgeon's Name", value=st.session_state.emergency_contacts.get('surgeon_name', ''), key="surgeon_name_input")
     surgeon_phone = st.text_input("Surgeon's Phone", value=st.session_state.emergency_contacts.get('surgeon_phone', ''), key="surgeon_phone_input")
 
-    st.markdown("### 👥 Emergency Contact")
+    st.markdown("### Emergency Contact")
     emergency_name = st.text_input("Contact Name", value=st.session_state.emergency_contacts.get('emergency_name', ''), key="emergency_name_input")
     emergency_phone = st.text_input("Contact Phone", value=st.session_state.emergency_contacts.get('emergency_phone', ''), key="emergency_phone_input")
 
@@ -5533,7 +5533,7 @@ def show_emergency_contacts():
 
     # Quick dial buttons if contacts exist
     if surgeon_phone:
-        st.markdown("### 📱 Quick Dial")
+        st.markdown("### Quick Dial")
         st.markdown(f"""
         <a href="tel:{surgeon_phone}" style="display: inline-block; background: #A8C5A8; color: white;
            padding: 0.75rem 1.5rem; border-radius: 25px; text-decoration: none; margin-right: 1rem;">
@@ -5903,7 +5903,18 @@ def show_welcome():
             milestone_days = sorted([d for d in RECOVERY_MILESTONES.keys() if d <= recovery_day], reverse=True)
             if milestone_days:
                 milestone = RECOVERY_MILESTONES[milestone_days[0]]
-                st.success(f"{milestone['icon']} **{loc(milestone['title'])}** — {t('home_day_of_recovery', day=recovery_day)}\n\n{loc(milestone['message'])}")
+                st.markdown(f"""
+                <div style="background: linear-gradient(135deg, #F3F8F3 0%, #E8F0E8 100%);
+                            border: 1px solid #CBDCCB; border-left: 4px solid #5A7A5A;
+                            border-radius: 12px; padding: 1rem 1.25rem; margin: 0.5rem 0;">
+                    <p style="margin: 0; color: #3D4D3D; font-weight: 600;">
+                        {milestone['icon']} {loc(milestone['title'])} · {t('home_day_of_recovery', day=recovery_day)}
+                    </p>
+                    <p style="margin: 0.35rem 0 0 0; color: #5C6B5C; font-size: 0.92rem;">
+                        {loc(milestone['message'])}
+                    </p>
+                </div>
+                """, unsafe_allow_html=True)
 
         # Show stats
         last_check = st.session_state.progress_data.get('last_check_in')
@@ -6750,7 +6761,7 @@ def show_daily_tip():
     st.markdown("<br>", unsafe_allow_html=True)
 
     # ===== RECOVERY CHECKLIST =====
-    st.markdown("#### ✅ Daily Recovery Checklist")
+    st.markdown("#### Daily Recovery Checklist")
 
     today_key = datetime.now().strftime("%Y-%m-%d")
     if today_key not in st.session_state.checklist:
@@ -6810,7 +6821,7 @@ def show_daily_tip():
     st.markdown("<br>", unsafe_allow_html=True)
 
     # ===== SURGEON MESSAGE TEMPLATES =====
-    st.markdown("#### 📝 Message Your Surgeon")
+    st.markdown("#### Message Your Surgeon")
 
     show_surgeon_template = st.checkbox("📝 Click to generate a message template", key="show_surgeon_template")
     if show_surgeon_template:
@@ -6861,7 +6872,7 @@ def show_daily_tip():
     st.markdown("<br>", unsafe_allow_html=True)
 
     # ===== SMART NOTIFICATIONS / CALENDAR EXPORT =====
-    st.markdown("#### 📅 Medication Reminder Schedule")
+    st.markdown("#### Medication Reminder Schedule")
 
     show_calendar = st.checkbox("📅 Click to create reminder schedule", key="show_calendar")
     if show_calendar:
