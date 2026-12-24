@@ -50,6 +50,77 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
+# ---- Mobile-friendly layout + Apple-Music-style bottom tab bar ----
+# The app uses layout="wide" (great on a Mac) but that leaves phones cramped
+# and edge-to-edge. These rules add breathing room, bump touch targets, and
+# stack side-by-side columns vertically on small screens — EXCEPT the bottom
+# nav, which stays 4-across as a tab bar. Scoped to the nav via the
+# `st-key-nav_*` container classes Streamlit adds for each button's key.
+st.markdown("""
+<style>
+    /* ===== Phone layout (narrow screens) ===== */
+    @media (max-width: 640px) {
+        .block-container {
+            padding: 1rem 1rem 6rem 1rem !important;  /* roomier; bottom space for the tab bar */
+        }
+        .stMarkdown p, .stMarkdown li, label, .stButton button {
+            font-size: 1.02rem !important;
+            line-height: 1.55 !important;
+        }
+        h1 { font-size: 1.7rem !important; }
+        h2 { font-size: 1.4rem !important; }
+        h3 { font-size: 1.2rem !important; }
+        /* Stack content columns vertically so cards aren't squished side-by-side.
+           Exclude the bottom nav (any horizontal block that contains a nav button). */
+        [data-testid="stHorizontalBlock"]:not(:has([class*="st-key-nav_"])) {
+            flex-wrap: wrap !important;
+            gap: 0.5rem !important;
+        }
+        [data-testid="stHorizontalBlock"]:not(:has([class*="st-key-nav_"])) > [data-testid="stColumn"] {
+            flex: 1 1 100% !important;
+            min-width: 100% !important;
+        }
+        /* Bigger, easier-to-tap buttons */
+        .stButton button { min-height: 44px; }
+    }
+
+    /* ===== Bottom tab bar (Apple Music style) — all screen sizes ===== */
+    /* The four nav buttons share the key prefix "nav_"; each sits in a
+       container with class st-key-nav_home / nav_progress / nav_history / nav_settings. */
+    [class*="st-key-nav_"] .stButton button,
+    [class*="st-key-nav_"] button {
+        display: flex !important;
+        flex-direction: column !important;   /* icon stacked over label */
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 2px !important;
+        white-space: pre-line !important;     /* honor the \\n between icon and label */
+        border-radius: 14px !important;
+        border: 1px solid #E3EAE3 !important;
+        min-height: 58px !important;
+        font-size: 0.82rem !important;
+        font-weight: 600 !important;
+        line-height: 1.15 !important;
+        transition: all 0.15s ease !important;
+    }
+    /* Active tab — filled green so it's obvious which tab you're on */
+    [class*="st-key-nav_"] [data-testid="stBaseButton-primary"],
+    [class*="st-key-nav_"] button[kind="primary"] {
+        background: #5A7A5A !important;
+        color: #FFFFFF !important;
+        border-color: #5A7A5A !important;
+        box-shadow: 0 3px 10px rgba(90,122,90,0.35) !important;
+        transform: translateY(-2px) !important;
+    }
+    /* Inactive tabs — calm, clearly separate cards */
+    [class*="st-key-nav_"] [data-testid="stBaseButton-secondary"],
+    [class*="st-key-nav_"] button[kind="secondary"] {
+        background: #FFFFFF !important;
+        color: #5A7A5A !important;
+    }
+</style>
+""", unsafe_allow_html=True)
+
 # App version
 APP_VERSION = "2.0.0"
 APP_CREATOR = "Ashmita Sharma"
@@ -4120,25 +4191,25 @@ def render_bottom_nav():
 
     with col1:
         btn_type = "primary" if active_nav == "welcome" else "secondary"
-        if st.button(t("nav_home"), key="nav_home", use_container_width=True, type=btn_type):
+        if st.button(f"🏠\n{t('nav_home')}", key="nav_home", use_container_width=True, type=btn_type):
             st.session_state.step = "welcome"
             st.rerun()
 
     with col2:
         btn_type = "primary" if active_nav == "dashboard" else "secondary"
-        if st.button(t("nav_progress"), key="nav_progress", use_container_width=True, type=btn_type):
+        if st.button(f"📊\n{t('nav_progress')}", key="nav_progress", use_container_width=True, type=btn_type):
             st.session_state.step = "dashboard"
             st.rerun()
 
     with col3:
         btn_type = "primary" if active_nav == "history" else "secondary"
-        if st.button(t("nav_history"), key="nav_history", use_container_width=True, type=btn_type):
+        if st.button(f"📜\n{t('nav_history')}", key="nav_history", use_container_width=True, type=btn_type):
             st.session_state.step = "history"
             st.rerun()
 
     with col4:
         btn_type = "primary" if active_nav == "settings" else "secondary"
-        if st.button(t("nav_more"), key="nav_settings", use_container_width=True, type=btn_type):
+        if st.button(f"☰\n{t('nav_more')}", key="nav_settings", use_container_width=True, type=btn_type):
             st.session_state.step = "settings"
             st.rerun()
 
