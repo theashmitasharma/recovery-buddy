@@ -50,44 +50,31 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# ---- Mobile-friendly layout + Apple-Music-style bottom tab bar ----
-# The app uses layout="wide" (great on a Mac) but that leaves phones cramped
-# and edge-to-edge. These rules add breathing room, bump touch targets, and
-# stack side-by-side columns vertically on small screens — EXCEPT the bottom
-# nav, which stays 4-across as a tab bar. Scoped to the nav via the
-# `st-key-nav_*` container classes Streamlit adds for each button's key.
+# ---- Mobile-friendly layout + connected bottom tab bar ----
+# layout="wide" looks great on a Mac but leaves phones cramped/edge-to-edge.
+# We add breathing room on small screens, and build the bottom nav as ONE
+# connected segmented bar. The nav is wrapped in st.container(key="bottomnav"),
+# so we can target it reliably via the .st-key-bottomnav class (no fragile
+# per-button selectors or :has()). We also FORCE it to stay horizontal, since
+# Streamlit otherwise stacks columns vertically on narrow phone screens.
 st.markdown("""
 <style>
-    /* ===== Phone layout (narrow screens) ===== */
+    /* ===== Phone layout (narrow screens) — just breathing room ===== */
     @media (max-width: 640px) {
-        .block-container {
-            padding: 1rem 1rem 6rem 1rem !important;  /* roomier; bottom space for the tab bar */
-        }
-        .stMarkdown p, .stMarkdown li, label, .stButton button {
-            font-size: 1.02rem !important;
-            line-height: 1.55 !important;
-        }
+        .block-container { padding: 1rem 1rem 6rem 1rem !important; }
+        .stMarkdown p, .stMarkdown li, label { font-size: 1.02rem !important; line-height: 1.55 !important; }
         h1 { font-size: 1.7rem !important; }
         h2 { font-size: 1.4rem !important; }
         h3 { font-size: 1.2rem !important; }
-        /* Stack content columns vertically so cards aren't squished side-by-side.
-           Exclude the bottom nav (any horizontal block that contains a nav button). */
-        [data-testid="stHorizontalBlock"]:not(:has([class*="st-key-nav_"])) {
-            flex-wrap: wrap !important;
-            gap: 0.5rem !important;
-        }
-        [data-testid="stHorizontalBlock"]:not(:has([class*="st-key-nav_"])) > [data-testid="stColumn"] {
-            flex: 1 1 100% !important;
-            min-width: 100% !important;
-        }
-        /* Bigger, easier-to-tap buttons */
-        .stButton button { min-height: 44px; }
     }
 
-    /* ===== Bottom tab bar — ONE connected segmented bar ===== */
-    /* The four nav buttons share the key prefix "nav_". Wrap them in a single
-       rounded, bordered bar with no gaps and thin dividers between tabs. */
-    [data-testid="stHorizontalBlock"]:has([class*="st-key-nav_"]) {
+    /* ===== Bottom tab bar: one connected segmented row ===== */
+    /* Force the nav's columns to stay in a single horizontal row even on
+       phones (overrides Streamlit's default column stacking). */
+    .st-key-bottomnav [data-testid="stHorizontalBlock"] {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
         gap: 0 !important;
         border: 1px solid #D8E3D8 !important;
         border-radius: 14px !important;
@@ -95,50 +82,45 @@ st.markdown("""
         box-shadow: 0 2px 8px rgba(90,122,90,0.12) !important;
         background: #FFFFFF !important;
     }
-    /* Remove the per-column padding so segments sit flush */
-    [data-testid="stHorizontalBlock"]:has([class*="st-key-nav_"]) > [data-testid="stColumn"] {
+    .st-key-bottomnav [data-testid="stColumn"] {
+        flex: 1 1 0 !important;
+        min-width: 0 !important;     /* defeat Streamlit's mobile min-width:100% (which stacks them) */
+        width: auto !important;
         padding: 0 !important;
     }
-    [class*="st-key-nav_"] .stButton button,
-    [class*="st-key-nav_"] button {
-        display: flex !important;
-        flex-direction: row !important;        /* icon + label on ONE line */
-        align-items: center !important;
-        justify-content: center !important;
-        gap: 6px !important;
-        white-space: nowrap !important;
-        border-radius: 0 !important;           /* flush segments, not separate cards */
+    .st-key-bottomnav [data-testid="stColumn"]:not(:last-child) {
+        border-right: 1px solid #D8E3D8 !important;   /* divider between tabs */
+    }
+    .st-key-bottomnav button {
+        width: 100% !important;
         border: none !important;
-        border-right: 1px solid #D8E3D8 !important;  /* divider between tabs */
+        border-radius: 0 !important;
         min-height: 52px !important;
-        font-size: 0.85rem !important;
+        font-size: 0.82rem !important;
         font-weight: 600 !important;
-        transition: background 0.15s ease !important;
+        white-space: nowrap !important;
     }
-    /* Last tab (More): no trailing divider */
-    [class*="st-key-nav_settings"] button {
-        border-right: none !important;
-    }
-    /* Active tab — filled green so it's obvious which tab you're on */
-    [class*="st-key-nav_"] [data-testid="stBaseButton-primary"],
-    [class*="st-key-nav_"] button[kind="primary"] {
+    /* Active tab: green background, WHITE text */
+    .st-key-bottomnav button[kind="primary"],
+    .st-key-bottomnav [data-testid="stBaseButton-primary"] {
         background: #5A7A5A !important;
         color: #FFFFFF !important;
     }
-    /* Inactive tabs — white with calm dark-green text */
-    [class*="st-key-nav_"] [data-testid="stBaseButton-secondary"],
-    [class*="st-key-nav_"] button[kind="secondary"] {
+    /* Inactive tabs: white background, GREEN text (never invisible) */
+    .st-key-bottomnav button[kind="secondary"],
+    .st-key-bottomnav [data-testid="stBaseButton-secondary"] {
         background: #FFFFFF !important;
-        color: #3D4D3D !important;
+        color: #5A7A5A !important;
     }
-    /* Tighter labels on small phones so all 4 fit on one line */
+    /* Ensure the inner label text inherits the button color (some themes
+       force a child color, which caused the white-on-white blank tabs). */
+    .st-key-bottomnav button p,
+    .st-key-bottomnav button span,
+    .st-key-bottomnav button div {
+        color: inherit !important;
+    }
     @media (max-width: 640px) {
-        [class*="st-key-nav_"] button {
-            font-size: 0.72rem !important;
-            gap: 3px !important;
-            padding-left: 2px !important;
-            padding-right: 2px !important;
-        }
+        .st-key-bottomnav button { font-size: 0.68rem !important; padding-left: 2px !important; padding-right: 2px !important; }
     }
 </style>
 """, unsafe_allow_html=True)
@@ -4208,32 +4190,35 @@ def render_bottom_nav():
     # Add divider before navigation
     st.divider()
 
-    # Create bottom navigation with Streamlit columns (4 calm, text-only tabs)
-    col1, col2, col3, col4 = st.columns(4)
+    # Bottom navigation as ONE connected segmented bar. Wrapped in a named
+    # container so the CSS (.st-key-bottomnav) can target it reliably and keep
+    # the four tabs horizontal even on phones.
+    with st.container(key="bottomnav"):
+        col1, col2, col3, col4 = st.columns(4)
 
-    with col1:
-        btn_type = "primary" if active_nav == "welcome" else "secondary"
-        if st.button(f"🏠 {t('nav_home')}", key="nav_home", use_container_width=True, type=btn_type):
-            st.session_state.step = "welcome"
-            st.rerun()
+        with col1:
+            btn_type = "primary" if active_nav == "welcome" else "secondary"
+            if st.button(f"🏠 {t('nav_home')}", key="nav_home", use_container_width=True, type=btn_type):
+                st.session_state.step = "welcome"
+                st.rerun()
 
-    with col2:
-        btn_type = "primary" if active_nav == "dashboard" else "secondary"
-        if st.button(f"📊 {t('nav_progress')}", key="nav_progress", use_container_width=True, type=btn_type):
-            st.session_state.step = "dashboard"
-            st.rerun()
+        with col2:
+            btn_type = "primary" if active_nav == "dashboard" else "secondary"
+            if st.button(f"📊 {t('nav_progress')}", key="nav_progress", use_container_width=True, type=btn_type):
+                st.session_state.step = "dashboard"
+                st.rerun()
 
-    with col3:
-        btn_type = "primary" if active_nav == "history" else "secondary"
-        if st.button(f"📜 {t('nav_history')}", key="nav_history", use_container_width=True, type=btn_type):
-            st.session_state.step = "history"
-            st.rerun()
+        with col3:
+            btn_type = "primary" if active_nav == "history" else "secondary"
+            if st.button(f"📜 {t('nav_history')}", key="nav_history", use_container_width=True, type=btn_type):
+                st.session_state.step = "history"
+                st.rerun()
 
-    with col4:
-        btn_type = "primary" if active_nav == "settings" else "secondary"
-        if st.button(f"☰ {t('nav_more')}", key="nav_settings", use_container_width=True, type=btn_type):
-            st.session_state.step = "settings"
-            st.rerun()
+        with col4:
+            btn_type = "primary" if active_nav == "settings" else "secondary"
+            if st.button(f"☰ {t('nav_more')}", key="nav_settings", use_container_width=True, type=btn_type):
+                st.session_state.step = "settings"
+                st.rerun()
 
 
 def render_header():
