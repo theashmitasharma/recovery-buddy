@@ -94,10 +94,13 @@ st.markdown("""
         width: 100% !important;
         border: none !important;
         border-radius: 0 !important;
-        min-height: 52px !important;
-        font-size: 0.82rem !important;
+        min-height: 50px !important;
+        /* Fluid font that shrinks on narrow phones so "Progress"/"History"
+           never clip to just the first letter. */
+        font-size: clamp(0.6rem, 2.7vw, 0.85rem) !important;
         font-weight: 600 !important;
         white-space: nowrap !important;
+        padding: 0.4rem 0.1rem !important;
     }
     /* Active tab: green background, WHITE text */
     .st-key-bottomnav button[kind="primary"],
@@ -117,9 +120,6 @@ st.markdown("""
     .st-key-bottomnav button span,
     .st-key-bottomnav button div {
         color: inherit !important;
-    }
-    @media (max-width: 640px) {
-        .st-key-bottomnav button { font-size: 0.68rem !important; padding-left: 2px !important; padding-right: 2px !important; }
     }
 </style>
 """, unsafe_allow_html=True)
@@ -231,7 +231,7 @@ TRANSLATIONS = {
     },
 
     # --- Settings / More ---
-    "more_title": {"en": "⚙️ More", "es": "⚙️ Más", "zh": "⚙️ 更多", "fr": "⚙️ Plus", "ar": "⚙️ المزيد", "hi": "⚙️ और"},
+    "more_title": {"en": "More", "es": "Más", "zh": "更多", "fr": "Plus", "ar": "المزيد", "hi": "और"},
     "more_subtitle": {
         "en": "Your preferences, data, resources, and help — all in one place.",
         "es": "Tus preferencias, datos, recursos y ayuda, todo en un solo lugar.",
@@ -240,17 +240,17 @@ TRANSLATIONS = {
         "ar": "تفضيلاتك وبياناتك ومواردك والمساعدة، كلها في مكان واحد.",
         "hi": "आपकी प्राथमिकताएँ, डेटा, संसाधन और सहायता — सब एक ही जगह।",
     },
-    "appearance": {"en": "🎨 Appearance", "es": "🎨 Apariencia", "zh": "🎨 外观", "fr": "🎨 Apparence", "ar": "🎨 المظهر", "hi": "🎨 रूप-रंग"},
-    "language_label": {"en": "🌐 Language", "es": "🌐 Idioma", "zh": "🌐 语言", "fr": "🌐 Langue", "ar": "🌐 اللغة", "hi": "🌐 भाषा"},
-    "larger_text": {"en": "🔠 Larger text", "es": "🔠 Texto más grande", "zh": "🔠 更大字体", "fr": "🔠 Texte plus grand", "ar": "🔠 نص أكبر", "hi": "🔠 बड़ा टेक्स्ट"},
-    "celebration_style": {"en": "🎉 Celebration Style", "es": "🎉 Estilo de celebración", "zh": "🎉 庆祝样式", "fr": "🎉 Style de célébration", "ar": "🎉 نمط الاحتفال", "hi": "🎉 उत्सव शैली"},
-    "reminders_h": {"en": "🔔 Reminders", "es": "🔔 Recordatorios", "zh": "🔔 提醒", "fr": "🔔 Rappels", "ar": "🔔 التذكيرات", "hi": "🔔 अनुस्मारक"},
-    "resources_help": {"en": "📖 Resources & Help", "es": "📖 Recursos y ayuda", "zh": "📖 资源与帮助", "fr": "📖 Ressources et aide", "ar": "📖 الموارد والمساعدة", "hi": "📖 संसाधन और सहायता"},
-    "symptom_checker_btn": {"en": "🩺 Symptom Checker", "es": "🩺 Verificador de síntomas", "zh": "🩺 症状自查", "fr": "🩺 Vérificateur de symptômes", "ar": "🩺 فاحص الأعراض", "hi": "🩺 लक्षण जांचकर्ता"},
-    "surgery_resources_btn": {"en": "📚 Surgery Resources", "es": "📚 Recursos quirúrgicos", "zh": "📚 手术资源", "fr": "📚 Ressources chirurgicales", "ar": "📚 موارد الجراحة", "hi": "📚 सर्जरी संसाधन"},
-    "faq_btn": {"en": "❓ FAQ", "es": "❓ Preguntas frecuentes", "zh": "❓ 常见问题", "fr": "❓ FAQ", "ar": "❓ الأسئلة الشائعة", "hi": "❓ अक्सर पूछे जाने वाले प्रश्न"},
-    "about_btn": {"en": "ℹ️ About My Recovery Buddy", "es": "ℹ️ Acerca de My Recovery Buddy", "zh": "ℹ️ 关于 My Recovery Buddy", "fr": "ℹ️ À propos de My Recovery Buddy", "ar": "ℹ️ حول My Recovery Buddy", "hi": "ℹ️ My Recovery Buddy के बारे में"},
-    "data_privacy": {"en": "🔒 Data & Privacy", "es": "🔒 Datos y privacidad", "zh": "🔒 数据与隐私", "fr": "🔒 Données et confidentialité", "ar": "🔒 البيانات والخصوصية", "hi": "🔒 डेटा और गोपनीयता"},
+    "appearance": {"en": "Appearance", "es": "Apariencia", "zh": "外观", "fr": "Apparence", "ar": "المظهر", "hi": "रूप-रंग"},
+    "language_label": {"en": "Language", "es": "Idioma", "zh": "语言", "fr": "Langue", "ar": "اللغة", "hi": "भाषा"},
+    "larger_text": {"en": "Larger text", "es": "Texto más grande", "zh": "更大字体", "fr": "Texte plus grand", "ar": "نص أكبر", "hi": "बड़ा टेक्स्ट"},
+    "celebration_style": {"en": "Celebration Style", "es": "Estilo de celebración", "zh": "庆祝样式", "fr": "Style de célébration", "ar": "نمط الاحتفال", "hi": "उत्सव शैली"},
+    "reminders_h": {"en": "Reminders", "es": "Recordatorios", "zh": "提醒", "fr": "Rappels", "ar": "التذكيرات", "hi": "अनुस्मारक"},
+    "resources_help": {"en": "Resources & Help", "es": "Recursos y ayuda", "zh": "资源与帮助", "fr": "Ressources et aide", "ar": "الموارد والمساعدة", "hi": "संसाधन और सहायता"},
+    "symptom_checker_btn": {"en": "Symptom Checker", "es": "Verificador de síntomas", "zh": "症状自查", "fr": "Vérificateur de symptômes", "ar": "فاحص الأعراض", "hi": "लक्षण जांचकर्ता"},
+    "surgery_resources_btn": {"en": "Surgery Resources", "es": "Recursos quirúrgicos", "zh": "手术资源", "fr": "Ressources chirurgicales", "ar": "موارد الجراحة", "hi": "सर्जरी संसाधन"},
+    "faq_btn": {"en": "FAQ", "es": "Preguntas frecuentes", "zh": "常见问题", "fr": "FAQ", "ar": "الأسئلة الشائعة", "hi": "अक्सर पूछे जाने वाले प्रश्न"},
+    "about_btn": {"en": "About My Recovery Buddy", "es": "Acerca de My Recovery Buddy", "zh": "关于 My Recovery Buddy", "fr": "À propos de My Recovery Buddy", "ar": "حول My Recovery Buddy", "hi": "My Recovery Buddy के बारे में"},
+    "data_privacy": {"en": "Data & Privacy", "es": "Datos y privacidad", "zh": "数据与隐私", "fr": "Données et confidentialité", "ar": "البيانات والخصوصية", "hi": "डेटा और गोपनीयता"},
 
     # --- Onboarding / intake ---
     "ob_title_new": {"en": "Let's Get to Know You", "es": "Conozcámonos", "zh": "让我们了解您", "fr": "Faisons connaissance", "ar": "لنتعرّف عليك", "hi": "आइए आपको जानें"},
@@ -302,8 +302,8 @@ TRANSLATIONS = {
     "home_welcome_title": {"en": "🌸 Welcome to My Recovery Buddy", "es": "🌸 Bienvenido a My Recovery Buddy", "zh": "🌸 欢迎使用 My Recovery Buddy", "fr": "🌸 Bienvenue sur My Recovery Buddy", "ar": "🌸 مرحبًا بك في My Recovery Buddy", "hi": "🌸 My Recovery Buddy में आपका स्वागत है"},
     "home_welcome_sub": {"en": "I'm here to support you through your post-surgery healing journey.", "es": "Estoy aquí para apoyarte en tu recuperación después de la cirugía.", "zh": "我在这里陪伴你度过术后的康复旅程。", "fr": "Je suis là pour vous accompagner dans votre rétablissement après l'opération.", "ar": "أنا هنا لدعمك خلال رحلة تعافيك بعد الجراحة.", "hi": "मैं आपकी सर्जरी के बाद की रिकवरी यात्रा में आपका साथ देने के लिए यहाँ हूँ।"},
     "home_day_of_recovery": {"en": "Day {day} of Recovery", "es": "Día {day} de recuperación", "zh": "康复第 {day} 天", "fr": "Jour {day} du rétablissement", "ar": "اليوم {day} من التعافي", "hi": "रिकवरी का दिन {day}"},
-    "metric_last_checkin": {"en": "📅 Last Check-in", "es": "📅 Último registro", "zh": "📅 上次签到", "fr": "📅 Dernier bilan", "ar": "📅 آخر تسجيل", "hi": "📅 पिछली जांच"},
-    "metric_streak": {"en": "🔥 Streak", "es": "🔥 Racha", "zh": "🔥 连续天数", "fr": "🔥 Série", "ar": "🔥 التتابع", "hi": "🔥 निरंतरता"},
+    "metric_last_checkin": {"en": "Last Check-in", "es": "Último registro", "zh": "上次签到", "fr": "Dernier bilan", "ar": "آخر تسجيل", "hi": "पिछली जांच"},
+    "metric_streak": {"en": "Streak", "es": "Racha", "zh": "连续天数", "fr": "Série", "ar": "التتابع", "hi": "निरंतरता"},
     "metric_days": {"en": "{n} days", "es": "{n} días", "zh": "{n} 天", "fr": "{n} jours", "ar": "{n} يوم", "hi": "{n} दिन"},
     "when_today": {"en": "today", "es": "hoy", "zh": "今天", "fr": "aujourd'hui", "ar": "اليوم", "hi": "आज"},
     "when_tomorrow": {"en": "tomorrow", "es": "mañana", "zh": "明天", "fr": "demain", "ar": "غدًا", "hi": "कल"},
@@ -315,15 +315,15 @@ TRANSLATIONS = {
     "reminder_meds": {"en": "💊 Still to take today: {names}", "es": "💊 Aún por tomar hoy: {names}", "zh": "💊 今天还需服用：{names}", "fr": "💊 Encore à prendre aujourd'hui : {names}", "ar": "💊 ما زال يجب تناوله اليوم: {names}", "hi": "💊 आज अभी भी लेना बाकी: {names}"},
     "care_tip_label": {"en": "🌿 **Care tip (Day {day}):** ", "es": "🌿 **Consejo de cuidado (Día {day}):** ", "zh": "🌿 **护理提示（第 {day} 天）：** ", "fr": "🌿 **Conseil de soin (Jour {day}) :** ", "ar": "🌿 **نصيحة العناية (اليوم {day}):** ", "hi": "🌿 **देखभाल सुझाव (दिन {day}):** "},
     "concern_contact_btn": {"en": "📞 Contact options", "es": "📞 Opciones de contacto", "zh": "📞 联系方式", "fr": "📞 Options de contact", "ar": "📞 خيارات التواصل", "hi": "📞 संपर्क विकल्प"},
-    "home_affirmation_h": {"en": "✨ Today's Affirmation", "es": "✨ Afirmación de hoy", "zh": "✨ 今日肯定语", "fr": "✨ Affirmation du jour", "ar": "✨ تأكيد اليوم", "hi": "✨ आज की प्रेरणा"},
-    "home_wedo_h": {"en": "🌟 What We Do Together", "es": "🌟 Lo que hacemos juntos", "zh": "🌟 我们一起做的事", "fr": "🌟 Ce que nous faisons ensemble", "ar": "🌟 ما نقوم به معًا", "hi": "🌟 हम मिलकर क्या करते हैं"},
+    "home_affirmation_h": {"en": "Today's Affirmation", "es": "Afirmación de hoy", "zh": "今日肯定语", "fr": "Affirmation du jour", "ar": "تأكيد اليوم", "hi": "आज की प्रेरणा"},
+    "home_wedo_h": {"en": "What We Do Together", "es": "Lo que hacemos juntos", "zh": "我们一起做的事", "fr": "Ce que nous faisons ensemble", "ar": "ما نقوم به معًا", "hi": "हम मिलकर क्या करते हैं"},
     "home_wedo_1": {"en": "• Check your physical symptoms", "es": "• Revisar tus síntomas físicos", "zh": "• 检查你的身体症状", "fr": "• Vérifier vos symptômes physiques", "ar": "• فحص أعراضك الجسدية", "hi": "• आपके शारीरिक लक्षणों की जांच"},
     "home_wedo_2": {"en": "• Support your emotional wellbeing", "es": "• Apoyar tu bienestar emocional", "zh": "• 支持你的情绪健康", "fr": "• Soutenir votre bien-être émotionnel", "ar": "• دعم صحتك العاطفية", "hi": "• आपकी भावनात्मक भलाई का समर्थन"},
     "home_wedo_3": {"en": "• Provide personalized daily tips", "es": "• Ofrecer consejos diarios personalizados", "zh": "• 提供个性化的每日建议", "fr": "• Fournir des conseils quotidiens personnalisés", "ar": "• تقديم نصائح يومية مخصصة", "hi": "• व्यक्तिगत दैनिक सुझाव देना"},
     "home_wedo_4": {"en": "• Track your healing progress", "es": "• Seguir tu progreso de recuperación", "zh": "• 跟踪你的康复进展", "fr": "• Suivre vos progrès de guérison", "ar": "• متابعة تقدّم تعافيك", "hi": "• आपकी रिकवरी प्रगति को ट्रैक करना"},
     "begin_checkin_btn": {"en": "Begin Check-In", "es": "Comenzar registro", "zh": "开始签到", "fr": "Commencer le bilan", "ar": "ابدأ التسجيل", "hi": "जांच शुरू करें"},
     "tip_of_day_h": {"en": "Tip of the Day", "es": "Consejo del día", "zh": "每日小贴士", "fr": "Astuce du jour", "ar": "نصيحة اليوم", "hi": "आज का सुझाव"},
-    "quick_mood_h": {"en": "😊 Quick Mood Check", "es": "😊 Chequeo rápido de ánimo", "zh": "😊 快速心情检查", "fr": "😊 Vérification rapide de l'humeur", "ar": "😊 فحص سريع للمزاج", "hi": "😊 त्वरित मूड जांच"},
+    "quick_mood_h": {"en": "Quick Mood Check", "es": "Chequeo rápido de ánimo", "zh": "快速心情检查", "fr": "Vérification rapide de l'humeur", "ar": "فحص سريع للمزاج", "hi": "त्वरित मूड जांच"},
     "mood_q": {"en": "How are you feeling right now?", "es": "¿Cómo te sientes ahora mismo?", "zh": "你现在感觉如何？", "fr": "Comment vous sentez-vous en ce moment ?", "ar": "كيف تشعر الآن؟", "hi": "आप अभी कैसा महसूस कर रहे हैं?"},
     "mood_struggling": {"en": "😢 Struggling", "es": "😢 Con dificultad", "zh": "😢 很难受", "fr": "😢 En difficulté", "ar": "😢 أعاني", "hi": "😢 संघर्ष"},
     "mood_okay": {"en": "😐 Okay", "es": "😐 Regular", "zh": "😐 还行", "fr": "😐 Correct", "ar": "😐 لا بأس", "hi": "😐 ठीक-ठाक"},
@@ -331,7 +331,7 @@ TRANSLATIONS = {
     "mood_great": {"en": "😊 Great", "es": "😊 Genial", "zh": "😊 很好", "fr": "😊 Très bien", "ar": "😊 رائع", "hi": "😊 बहुत बढ़िया"},
     "log_mood_btn": {"en": "Log Mood", "es": "Registrar ánimo", "zh": "记录心情", "fr": "Enregistrer l'humeur", "ar": "سجّل المزاج", "hi": "मूड दर्ज करें"},
     "mood_logged": {"en": "✅ Mood logged: {mood}", "es": "✅ Ánimo registrado: {mood}", "zh": "✅ 心情已记录：{mood}", "fr": "✅ Humeur enregistrée : {mood}", "ar": "✅ تم تسجيل المزاج: {mood}", "hi": "✅ मूड दर्ज किया गया: {mood}"},
-    "todays_basics_h": {"en": "🌿 Today's Basics", "es": "🌿 Lo básico de hoy", "zh": "🌿 今日基础事项", "fr": "🌿 L'essentiel du jour", "ar": "🌿 أساسيات اليوم", "hi": "🌿 आज की बुनियादी बातें"},
+    "todays_basics_h": {"en": "Today's Basics", "es": "Lo básico de hoy", "zh": "今日基础事项", "fr": "L'essentiel du jour", "ar": "أساسيات اليوم", "hi": "आज की बुनियादी बातें"},
     "water_today": {"en": "💧 Water today: **{n}** glasses", "es": "💧 Agua hoy: **{n}** vasos", "zh": "💧 今日饮水：**{n}** 杯", "fr": "💧 Eau aujourd'hui : **{n}** verres", "ar": "💧 الماء اليوم: **{n}** أكواب", "hi": "💧 आज पानी: **{n}** गिलास"},
     "add_water_btn": {"en": "➕ Add a glass of water", "es": "➕ Agregar un vaso de agua", "zh": "➕ 添加一杯水", "fr": "➕ Ajouter un verre d'eau", "ar": "➕ أضف كوب ماء", "hi": "➕ एक गिलास पानी जोड़ें"},
     "rested_today": {"en": "😴 Rested well today", "es": "😴 Descansé bien hoy", "zh": "😴 今天休息得好", "fr": "😴 Bien reposé aujourd'hui", "ar": "😴 ارتحت جيدًا اليوم", "hi": "😴 आज अच्छा आराम किया"},
@@ -340,14 +340,14 @@ TRANSLATIONS = {
     "home_disclaimer_caption": {"en": "💚 Remember: I'm here to support you, not replace medical advice. Always follow your surgeon's instructions.", "es": "💚 Recuerda: estoy aquí para apoyarte, no para reemplazar el consejo médico. Sigue siempre las instrucciones de tu cirujano.", "zh": "💚 请记住：我在这里支持你，而不是替代医疗建议。请始终遵循外科医生的指示。", "fr": "💚 N'oubliez pas : je suis là pour vous soutenir, pas pour remplacer un avis médical. Suivez toujours les instructions de votre chirurgien.", "ar": "💚 تذكّر: أنا هنا لدعمك، لا لأحلّ محل النصيحة الطبية. اتبع دائمًا تعليمات جرّاحك.", "hi": "💚 याद रखें: मैं आपका साथ देने के लिए हूँ, चिकित्सीय सलाह की जगह लेने के लिए नहीं। हमेशा अपने सर्जन के निर्देशों का पालन करें।"},
 
     # --- Mood tracker ---
-    "mt_title": {"en": "😊 How Are You Feeling?", "es": "😊 ¿Cómo te sientes?", "zh": "😊 你感觉如何？", "fr": "😊 Comment vous sentez-vous ?", "ar": "😊 كيف تشعر؟", "hi": "😊 आप कैसा महसूस कर रहे हैं?"},
+    "mt_title": {"en": "How Are You Feeling?", "es": "¿Cómo te sientes?", "zh": "你感觉如何？", "fr": "Comment vous sentez-vous ?", "ar": "كيف تشعر؟", "hi": "आप कैसा महसूस कर रहे हैं?"},
     "mt_subtitle": {"en": "Track your emotional wellbeing during recovery.", "es": "Haz seguimiento de tu bienestar emocional durante la recuperación.", "zh": "在康复期间记录你的情绪健康。", "fr": "Suivez votre bien-être émotionnel pendant la convalescence.", "ar": "تابع صحتك العاطفية أثناء التعافي.", "hi": "रिकवरी के दौरान अपनी भावनात्मक भलाई को ट्रैक करें।"},
-    "mt_selfcare_btn": {"en": "💚 Self-Care Ideas", "es": "💚 Ideas de autocuidado", "zh": "💚 自我关怀建议", "fr": "💚 Idées de soins personnels", "ar": "💚 أفكار للعناية بالذات", "hi": "💚 आत्म-देखभाल के सुझाव"},
+    "mt_selfcare_btn": {"en": "Self-Care Ideas", "es": "Ideas de autocuidado", "zh": "自我关怀建议", "fr": "Idées de soins personnels", "ar": "أفكار للعناية بالذات", "hi": "आत्म-देखभाल के सुझाव"},
     "mt_select": {"en": "Select your mood today:", "es": "Selecciona tu estado de ánimo de hoy:", "zh": "选择你今天的心情：", "fr": "Sélectionnez votre humeur du jour :", "ar": "اختر مزاجك اليوم:", "hi": "आज का अपना मूड चुनें:"},
     "mt_recent": {"en": "Recent Mood History", "es": "Historial reciente de ánimo", "zh": "近期心情记录", "fr": "Historique récent de l'humeur", "ar": "سجل المزاج الأخير", "hi": "हाल का मूड इतिहास"},
 
     # --- Physical check-in ---
-    "pc_title": {"en": "🩺 Physical Check-In", "es": "🩺 Revisión física", "zh": "🩺 身体检查", "fr": "🩺 Bilan physique", "ar": "🩺 الفحص الجسدي", "hi": "🩺 शारीरिक जांच"},
+    "pc_title": {"en": "Physical Check-In", "es": "Revisión física", "zh": "身体检查", "fr": "Bilan physique", "ar": "الفحص الجسدي", "hi": "शारीरिक जांच"},
     "pc_subtitle": {"en": "Day {day} — Let's see how your body is healing, {name}.", "es": "Día {day} — Veamos cómo está sanando tu cuerpo, {name}.", "zh": "第 {day} 天——来看看你的身体恢复得怎么样，{name}。", "fr": "Jour {day} — Voyons comment votre corps guérit, {name}.", "ar": "اليوم {day} — لنرَ كيف يتعافى جسدك يا {name}.", "hi": "दिन {day} — देखते हैं आपका शरीर कैसे ठीक हो रहा है, {name}।"},
     "pc_not_diagnosis": {"en": "<strong>Not a Diagnosis Tool:</strong> This check-in helps you track symptoms for your records. It does not diagnose conditions. Always consult your surgeon about any concerns.", "es": "<strong>No es una herramienta de diagnóstico:</strong> Esta revisión te ayuda a registrar síntomas para tu historial. No diagnostica enfermedades. Consulta siempre a tu cirujano ante cualquier inquietud.", "zh": "<strong>这不是诊断工具：</strong>此检查帮助你记录症状以作参考。它不会诊断病情。如有任何疑虑，请务必咨询你的外科医生。", "fr": "<strong>Pas un outil de diagnostic :</strong> Ce bilan vous aide à suivre vos symptômes pour vos dossiers. Il ne diagnostique pas de pathologies. Consultez toujours votre chirurgien en cas de préoccupation.", "ar": "<strong>ليست أداة تشخيص:</strong> يساعدك هذا الفحص على تتبّع الأعراض لسجلّاتك. وهو لا يشخّص الحالات. استشر جرّاحك دائمًا بشأن أي مخاوف.", "hi": "<strong>यह निदान उपकरण नहीं है:</strong> यह जांच आपके रिकॉर्ड के लिए लक्षणों को ट्रैक करने में मदद करती है। यह स्थितियों का निदान नहीं करती। किसी भी चिंता के लिए हमेशा अपने सर्जन से परामर्श करें।"},
     "pc_pain_q": {"en": "How's your pain level?", "es": "¿Cuál es tu nivel de dolor?", "zh": "你的疼痛程度如何？", "fr": "Quel est votre niveau de douleur ?", "ar": "ما مستوى ألمك؟", "hi": "आपके दर्द का स्तर कैसा है?"},
@@ -367,9 +367,9 @@ TRANSLATIONS = {
     "pd_9": {"en": "😫 Very severe", "es": "😫 Muy intenso", "zh": "😫 非常严重", "fr": "😫 Très sévère", "ar": "😫 شديد جدًا", "hi": "😫 बहुत गंभीर"},
     "pd_10": {"en": "😰 Worst possible", "es": "😰 El peor posible", "zh": "😰 最严重", "fr": "😰 La pire possible", "ar": "😰 الأسوأ على الإطلاق", "hi": "😰 सबसे भयानक"},
     "pc_symptoms_h": {"en": "Current Symptoms", "es": "Síntomas actuales", "zh": "当前症状", "fr": "Symptômes actuels", "ar": "الأعراض الحالية", "hi": "वर्तमान लक्षण"},
-    "pc_swelling": {"en": "💧 Swelling", "es": "💧 Hinchazón", "zh": "💧 肿胀", "fr": "💧 Gonflement", "ar": "💧 تورّم", "hi": "💧 सूजन"},
-    "pc_bleeding": {"en": "🩸 Bleeding", "es": "🩸 Sangrado", "zh": "🩸 出血", "fr": "🩸 Saignement", "ar": "🩸 نزيف", "hi": "🩸 रक्तस्राव"},
-    "pc_bruising": {"en": "💜 Bruising", "es": "💜 Moretones", "zh": "💜 淤青", "fr": "💜 Ecchymoses", "ar": "💜 كدمات", "hi": "💜 नील"},
+    "pc_swelling": {"en": "Swelling", "es": "Hinchazón", "zh": "肿胀", "fr": "Gonflement", "ar": "تورّم", "hi": "सूजन"},
+    "pc_bleeding": {"en": "Bleeding", "es": "Sangrado", "zh": "出血", "fr": "Saignement", "ar": "نزيف", "hi": "रक्तस्राव"},
+    "pc_bruising": {"en": "Bruising", "es": "Moretones", "zh": "淤青", "fr": "Ecchymoses", "ar": "كدمات", "hi": "नील"},
     "sev_none": {"en": "None", "es": "Ninguno", "zh": "无", "fr": "Aucun", "ar": "لا شيء", "hi": "कोई नहीं"},
     "sev_mild": {"en": "Mild", "es": "Leve", "zh": "轻微", "fr": "Léger", "ar": "خفيف", "hi": "हल्का"},
     "sev_moderate": {"en": "Moderate", "es": "Moderado", "zh": "中度", "fr": "Modéré", "ar": "متوسط", "hi": "मध्यम"},
@@ -378,8 +378,8 @@ TRANSLATIONS = {
     "bleed_spotting": {"en": "Spotting", "es": "Manchado", "zh": "点滴出血", "fr": "Gouttes", "ar": "تنقيط", "hi": "हल्की बूंदें"},
     "bleed_light": {"en": "Light", "es": "Leve", "zh": "少量", "fr": "Faible", "ar": "خفيف", "hi": "थोड़ा"},
     "bleed_heavy": {"en": "Heavy", "es": "Abundante", "zh": "大量", "fr": "Abondant", "ar": "غزير", "hi": "अधिक"},
-    "pc_fever": {"en": "🌡️ Fever or feeling feverish", "es": "🌡️ Fiebre o sensación febril", "zh": "🌡️ 发烧或感觉发热", "fr": "🌡️ Fièvre ou sensation fébrile", "ar": "🌡️ حمّى أو شعور بالحمّى", "hi": "🌡️ बुखार या बुखार जैसा महसूस होना"},
-    "pc_numbness": {"en": "✋ Numbness in surgical area", "es": "✋ Entumecimiento en la zona quirúrgica", "zh": "✋ 手术部位麻木", "fr": "✋ Engourdissement dans la zone opérée", "ar": "✋ خدر في منطقة الجراحة", "hi": "✋ सर्जरी वाले क्षेत्र में सुन्नता"},
+    "pc_fever": {"en": "Fever or feeling feverish", "es": "Fiebre o sensación febril", "zh": "发烧或感觉发热", "fr": "Fièvre ou sensation fébrile", "ar": "حمّى أو شعور بالحمّى", "hi": "बुखार या बुखार जैसा महसूस होना"},
+    "pc_numbness": {"en": "Numbness in surgical area", "es": "Entumecimiento en la zona quirúrgica", "zh": "手术部位麻木", "fr": "Engourdissement dans la zone opérée", "ar": "خدر في منطقة الجراحة", "hi": "सर्जरी वाले क्षेत्र में सुन्नता"},
     "pc_temp": {"en": "Temperature if known", "es": "Temperatura si la conoces", "zh": "体温（如已知）", "fr": "Température si connue", "ar": "درجة الحرارة إن عُرفت", "hi": "तापमान यदि ज्ञात हो"},
     "pc_other": {"en": "Anything else you want to share?", "es": "¿Algo más que quieras compartir?", "zh": "还有什么想分享的吗？", "fr": "Souhaitez-vous partager autre chose ?", "ar": "هل من شيء آخر تودّ مشاركته؟", "hi": "क्या कुछ और साझा करना चाहते हैं?"},
     "pc_other_ph": {"en": "Optional: describe any other symptoms or concerns...", "es": "Opcional: describe cualquier otro síntoma o inquietud...", "zh": "可选：描述任何其他症状或疑虑……", "fr": "Facultatif : décrivez tout autre symptôme ou préoccupation...", "ar": "اختياري: صف أي أعراض أو مخاوف أخرى...", "hi": "वैकल्पिक: किसी अन्य लक्षण या चिंता का वर्णन करें..."},
@@ -412,50 +412,50 @@ TRANSLATIONS = {
     "em_continue_tips": {"en": "Continue to Daily Tips", "es": "Continuar a los consejos diarios", "zh": "继续查看每日建议", "fr": "Continuer vers les astuces du jour", "ar": "المتابعة إلى النصائح اليومية", "hi": "दैनिक सुझावों पर जारी रखें"},
 
     # --- Self-care checklist ---
-    "sc_title": {"en": "💚 Daily Self-Care Checklist", "es": "💚 Lista diaria de autocuidado", "zh": "💚 每日自我关怀清单", "fr": "💚 Liste de soins personnels du jour", "ar": "💚 قائمة العناية الذاتية اليومية", "hi": "💚 दैनिक आत्म-देखभाल सूची"},
+    "sc_title": {"en": "Daily Self-Care Checklist", "es": "Lista diaria de autocuidado", "zh": "每日自我关怀清单", "fr": "Liste de soins personnels du jour", "ar": "قائمة العناية الذاتية اليومية", "hi": "दैनिक आत्म-देखभाल सूची"},
     "sc_subtitle": {"en": "Take care of yourself today! Check off what you've done.", "es": "¡Cuídate hoy! Marca lo que ya hiciste.", "zh": "今天好好照顾自己！勾选你已完成的事项。", "fr": "Prenez soin de vous aujourd'hui ! Cochez ce que vous avez fait.", "ar": "اعتنِ بنفسك اليوم! حدّد ما أنجزته.", "hi": "आज अपना ख्याल रखें! जो किया है उसे चिह्नित करें।"},
     "sc_completed": {"en": "{done}/{total} completed today ({pct}%)", "es": "{done}/{total} completados hoy ({pct}%)", "zh": "今日已完成 {done}/{total}（{pct}%）", "fr": "{done}/{total} terminés aujourd'hui ({pct} %)", "ar": "{done}/{total} أُنجزت اليوم ({pct}%)", "hi": "आज {done}/{total} पूरा ({pct}%)"},
     "sc_all_done": {"en": "🎉 Amazing! You completed all your self-care tasks! 🎉", "es": "🎉 ¡Increíble! ¡Completaste todas tus tareas de autocuidado! 🎉", "zh": "🎉 太棒了！你完成了所有自我关怀任务！🎉", "fr": "🎉 Incroyable ! Vous avez accompli toutes vos tâches de soins personnels ! 🎉", "ar": "🎉 رائع! لقد أكملت جميع مهام العناية بنفسك! 🎉", "hi": "🎉 शानदार! आपने अपनी सभी आत्म-देखभाल गतिविधियां पूरी कीं! 🎉"},
 
     # --- History ---
-    "hist_title": {"en": "📜 Your History", "es": "📜 Tu historial", "zh": "📜 你的历史", "fr": "📜 Votre historique", "ar": "📜 سجلّك", "hi": "📜 आपका इतिहास"},
+    "hist_title": {"en": "Your History", "es": "Tu historial", "zh": "你的历史", "fr": "Votre historique", "ar": "سجلّك", "hi": "आपका इतिहास"},
     "hist_subtitle": {"en": "Look back on your check-ins and moods over time.", "es": "Revisa tus registros y estados de ánimo a lo largo del tiempo.", "zh": "回顾你一段时间以来的签到和心情。", "fr": "Revenez sur vos bilans et vos humeurs au fil du temps.", "ar": "استعرض تسجيلاتك وحالاتك المزاجية عبر الوقت.", "hi": "समय के साथ अपनी जांच और मूड पर नज़र डालें।"},
     "hist_log_mood": {"en": "😊 Log Today's Mood", "es": "😊 Registrar el ánimo de hoy", "zh": "😊 记录今天的心情", "fr": "😊 Enregistrer l'humeur du jour", "ar": "😊 سجّل مزاج اليوم", "hi": "😊 आज का मूड दर्ज करें"},
-    "hist_checkins_h": {"en": "📋 Check-in History", "es": "📋 Historial de registros", "zh": "📋 签到记录", "fr": "📋 Historique des bilans", "ar": "📋 سجل التسجيلات", "hi": "📋 जांच इतिहास"},
+    "hist_checkins_h": {"en": "Check-in History", "es": "Historial de registros", "zh": "签到记录", "fr": "Historique des bilans", "ar": "سجل التسجيلات", "hi": "जांच इतिहास"},
     "hist_day": {"en": "Day {day}", "es": "Día {day}", "zh": "第 {day} 天", "fr": "Jour {day}", "ar": "اليوم {day}", "hi": "दिन {day}"},
     "hist_pain": {"en": "Pain {pain}/10", "es": "Dolor {pain}/10", "zh": "疼痛 {pain}/10", "fr": "Douleur {pain}/10", "ar": "الألم {pain}/10", "hi": "दर्द {pain}/10"},
     "hist_no_checkins": {"en": "No check-ins yet. Tap **Begin Check-In** on the Home screen to start tracking.", "es": "Aún no hay registros. Toca **Comenzar registro** en la pantalla de inicio para empezar.", "zh": "还没有签到。点击主页上的**开始签到**开始记录。", "fr": "Aucun bilan pour l'instant. Appuyez sur **Commencer le bilan** sur l'accueil pour commencer.", "ar": "لا توجد تسجيلات بعد. اضغط **ابدأ التسجيل** في الشاشة الرئيسية للبدء.", "hi": "अभी तक कोई जांच नहीं। ट्रैक करना शुरू करने के लिए होम स्क्रीन पर **जांच शुरू करें** दबाएं।"},
-    "hist_moods_h": {"en": "😊 Mood History", "es": "😊 Historial de ánimo", "zh": "😊 心情记录", "fr": "😊 Historique de l'humeur", "ar": "😊 سجل المزاج", "hi": "😊 मूड इतिहास"},
+    "hist_moods_h": {"en": "Mood History", "es": "Historial de ánimo", "zh": "心情记录", "fr": "Historique de l'humeur", "ar": "سجل المزاج", "hi": "मूड इतिहास"},
     "hist_no_moods": {"en": "No moods logged yet. Use **Log Today's Mood** above.", "es": "Aún no hay ánimos registrados. Usa **Registrar el ánimo de hoy** arriba.", "zh": "还没有记录心情。使用上面的**记录今天的心情**。", "fr": "Aucune humeur enregistrée. Utilisez **Enregistrer l'humeur du jour** ci-dessus.", "ar": "لا توجد حالات مزاجية مسجّلة بعد. استخدم **سجّل مزاج اليوم** بالأعلى.", "hi": "अभी तक कोई मूड दर्ज नहीं। ऊपर **आज का मूड दर्ज करें** का उपयोग करें।"},
 
     # --- Dashboard / My Data ---
-    "db_title": {"en": "📊 My Data", "es": "📊 Mis datos", "zh": "📊 我的数据", "fr": "📊 Mes données", "ar": "📊 بياناتي", "hi": "📊 मेरा डेटा"},
+    "db_title": {"en": "My Data", "es": "Mis datos", "zh": "我的数据", "fr": "Mes données", "ar": "بياناتي", "hi": "मेरा डेटा"},
     "db_subtitle": {"en": "View and manage all your recovery information in one place.", "es": "Consulta y gestiona toda tu información de recuperación en un solo lugar.", "zh": "在一处查看和管理你的所有康复信息。", "fr": "Consultez et gérez toutes vos informations de rétablissement au même endroit.", "ar": "اعرض وأدر جميع معلومات تعافيك في مكان واحد.", "hi": "अपनी सारी रिकवरी जानकारी एक ही जगह देखें और प्रबंधित करें।"},
     "db_privacy": {"en": "🔒 All data is stored locally on your device only - never sent to any server", "es": "🔒 Todos los datos se guardan solo en tu dispositivo, nunca se envían a ningún servidor", "zh": "🔒 所有数据仅保存在你的设备上——绝不发送到任何服务器", "fr": "🔒 Toutes les données sont stockées uniquement sur votre appareil, jamais envoyées à un serveur", "ar": "🔒 تُخزَّن جميع البيانات على جهازك فقط - ولا تُرسل إلى أي خادم", "hi": "🔒 सारा डेटा केवल आपके डिवाइस पर संग्रहीत होता है — किसी सर्वर पर नहीं भेजा जाता"},
-    "db_quick_stats": {"en": "📈 Quick Stats", "es": "📈 Estadísticas rápidas", "zh": "📈 快速统计", "fr": "📈 Statistiques rapides", "ar": "📈 إحصاءات سريعة", "hi": "📈 त्वरित आँकड़े"},
+    "db_quick_stats": {"en": "Quick Stats", "es": "Estadísticas rápidas", "zh": "快速统计", "fr": "Statistiques rapides", "ar": "إحصاءات سريعة", "hi": "त्वरित आँकड़े"},
     "db_stat_day": {"en": "Recovery Day", "es": "Día de recuperación", "zh": "康复天数", "fr": "Jour de rétablissement", "ar": "يوم التعافي", "hi": "रिकवरी दिन"},
     "db_stat_streak": {"en": "Day Streak", "es": "Racha de días", "zh": "连续天数", "fr": "Série de jours", "ar": "سلسلة الأيام", "hi": "दिनों की श्रृंखला"},
     "db_stat_checkins": {"en": "Check-ins", "es": "Registros", "zh": "签到", "fr": "Bilans", "ar": "التسجيلات", "hi": "जांच"},
     "db_stat_journals": {"en": "Journal Entries", "es": "Entradas del diario", "zh": "日记条目", "fr": "Entrées de journal", "ar": "مدخلات اليوميات", "hi": "जर्नल प्रविष्टियां"},
-    "db_my_info": {"en": "👤 My Information", "es": "👤 Mi información", "zh": "👤 我的信息", "fr": "👤 Mes informations", "ar": "👤 معلوماتي", "hi": "👤 मेरी जानकारी"},
+    "db_my_info": {"en": "My Information", "es": "Mi información", "zh": "我的信息", "fr": "Mes informations", "ar": "معلوماتي", "hi": "मेरी जानकारी"},
     "db_name": {"en": "Name", "es": "Nombre", "zh": "姓名", "fr": "Nom", "ar": "الاسم", "hi": "नाम"},
     "db_age": {"en": "Age", "es": "Edad", "zh": "年龄", "fr": "Âge", "ar": "العمر", "hi": "उम्र"},
     "db_surgeon": {"en": "Surgeon", "es": "Cirujano", "zh": "外科医生", "fr": "Chirurgien", "ar": "الجرّاح", "hi": "सर्जन"},
     "db_procedure": {"en": "Procedure", "es": "Procedimiento", "zh": "手术", "fr": "Intervention", "ar": "الإجراء", "hi": "प्रक्रिया"},
     "db_surgery_date": {"en": "Surgery Date", "es": "Fecha de la cirugía", "zh": "手术日期", "fr": "Date de l'opération", "ar": "تاريخ الجراحة", "hi": "सर्जरी की तारीख"},
     "db_recovery_day": {"en": "Recovery Day", "es": "Día de recuperación", "zh": "康复天数", "fr": "Jour de rétablissement", "ar": "يوم التعافي", "hi": "रिकवरी दिन"},
-    "db_progress_h": {"en": "🎯 Recovery Progress", "es": "🎯 Progreso de recuperación", "zh": "🎯 康复进展", "fr": "🎯 Progrès du rétablissement", "ar": "🎯 تقدّم التعافي", "hi": "🎯 रिकवरी प्रगति"},
+    "db_progress_h": {"en": "Recovery Progress", "es": "Progreso de recuperación", "zh": "康复进展", "fr": "Progrès du rétablissement", "ar": "تقدّم التعافي", "hi": "रिकवरी प्रगति"},
     "db_progress_checkins": {"en": "Check-ins completed: {n}", "es": "Registros completados: {n}", "zh": "已完成签到：{n}", "fr": "Bilans effectués : {n}", "ar": "التسجيلات المكتملة: {n}", "hi": "पूरी की गई जांच: {n}"},
     "db_progress_journals": {"en": "Journal entries written: {n}", "es": "Entradas del diario escritas: {n}", "zh": "已写日记：{n}", "fr": "Entrées de journal écrites : {n}", "ar": "مدخلات اليوميات المكتوبة: {n}", "hi": "लिखी गई जर्नल प्रविष्टियां: {n}"},
     "db_progress_streak": {"en": "Current streak: {n} days", "es": "Racha actual: {n} días", "zh": "当前连续：{n} 天", "fr": "Série actuelle : {n} jours", "ar": "التتابع الحالي: {n} يوم", "hi": "वर्तमान श्रृंखला: {n} दिन"},
-    "db_pain_trend": {"en": "📈 Pain Trend", "es": "📈 Tendencia del dolor", "zh": "📈 疼痛趋势", "fr": "📈 Tendance de la douleur", "ar": "📈 اتجاه الألم", "hi": "📈 दर्द की प्रवृत्ति"},
+    "db_pain_trend": {"en": "Pain Trend", "es": "Tendencia del dolor", "zh": "疼痛趋势", "fr": "Tendance de la douleur", "ar": "اتجاه الألم", "hi": "दर्द की प्रवृत्ति"},
     "db_avg_pain": {"en": "**Average pain level:** {avg}/10", "es": "**Nivel de dolor promedio:** {avg}/10", "zh": "**平均疼痛程度：** {avg}/10", "fr": "**Niveau de douleur moyen :** {avg}/10", "ar": "**متوسط مستوى الألم:** {avg}/10", "hi": "**औसत दर्द स्तर:** {avg}/10"},
     "db_no_pain": {"en": "📊 No pain data recorded yet. Complete a daily check-in to start tracking your pain levels.", "es": "📊 Aún no hay datos de dolor. Completa un registro diario para empezar a seguir tu nivel de dolor.", "zh": "📊 还没有疼痛数据。完成每日签到以开始记录你的疼痛程度。", "fr": "📊 Aucune donnée de douleur pour l'instant. Effectuez un bilan quotidien pour suivre vos niveaux de douleur.", "ar": "📊 لا توجد بيانات ألم بعد. أكمل تسجيلاً يوميًا لبدء تتبّع مستويات ألمك.", "hi": "📊 अभी तक कोई दर्द डेटा नहीं। अपने दर्द स्तर को ट्रैक करना शुरू करने के लिए दैनिक जांच पूरी करें।"},
-    "db_checkin_history": {"en": "📋 Check-in History", "es": "📋 Historial de registros", "zh": "📋 签到记录", "fr": "📋 Historique des bilans", "ar": "📋 سجل التسجيلات", "hi": "📋 जांच इतिहास"},
+    "db_checkin_history": {"en": "Check-in History", "es": "Historial de registros", "zh": "签到记录", "fr": "Historique des bilans", "ar": "سجل التسجيلات", "hi": "जांच इतिहास"},
 
     # --- Daily wisdom / daily tip ---
     "dw_generic_tip": {"en": "Keep up with your recovery routine! Consistency is key at this stage.", "es": "¡Mantén tu rutina de recuperación! La constancia es clave en esta etapa.", "zh": "坚持你的康复日常！在这个阶段，持之以恒是关键。", "fr": "Poursuivez votre routine de rétablissement ! La régularité est essentielle à ce stade.", "ar": "واظب على روتين تعافيك! الانتظام هو المفتاح في هذه المرحلة.", "hi": "अपनी रिकवरी दिनचर्या बनाए रखें! इस चरण में निरंतरता ही कुंजी है।"},
-    "dw_title": {"en": "💡 Your Daily Wisdom", "es": "💡 Tu sabiduría diaria", "zh": "💡 你的每日智慧", "fr": "💡 Votre sagesse du jour", "ar": "💡 حكمتك اليومية", "hi": "💡 आपकी दैनिक सीख"},
+    "dw_title": {"en": "Your Daily Wisdom", "es": "Tu sabiduría diaria", "zh": "你的每日智慧", "fr": "Votre sagesse du jour", "ar": "حكمتك اليومية", "hi": "आपकी दैनिक सीख"},
     "dw_subtitle": {"en": "Personalized guidance for Day {day}", "es": "Orientación personalizada para el día {day}", "zh": "第 {day} 天的个性化指导", "fr": "Conseils personnalisés pour le jour {day}", "ar": "إرشادات مخصصة لليوم {day}", "hi": "दिन {day} के लिए व्यक्तिगत मार्गदर्शन"},
     "dw_todays_tip": {"en": "Today's Tip", "es": "Consejo de hoy", "zh": "今日提示", "fr": "Astuce du jour", "ar": "نصيحة اليوم", "hi": "आज का सुझाव"},
     "dw_essentials": {"en": "Recovery Essentials", "es": "Esenciales de recuperación", "zh": "康复要点", "fr": "L'essentiel du rétablissement", "ar": "أساسيات التعافي", "hi": "रिकवरी की ज़रूरी बातें"},
@@ -470,9 +470,9 @@ TRANSLATIONS = {
     "cp_remember_4": {"en": "📞 Call your surgeon with concerns", "es": "📞 Llama a tu cirujano si tienes dudas", "zh": "📞 有疑虑请联系外科医生", "fr": "📞 Appelez votre chirurgien en cas de doute", "ar": "📞 اتصل بجرّاحك عند وجود مخاوف", "hi": "📞 चिंता होने पर अपने सर्जन को कॉल करें"},
     "cp_next_h": {"en": "What's Next", "es": "Qué sigue", "zh": "接下来", "fr": "Et ensuite", "ar": "ما التالي", "hi": "आगे क्या"},
     "cp_next_body": {"en": "Come back tomorrow<br>for your next check-in!<br><br>💚 Wishing you a<br>smooth recovery", "es": "¡Vuelve mañana<br>para tu próximo registro!<br><br>💚 Te deseamos una<br>recuperación tranquila", "zh": "明天再回来<br>进行下一次签到！<br><br>💚 祝你<br>顺利康复", "fr": "Revenez demain<br>pour votre prochain bilan !<br><br>💚 Nous vous souhaitons<br>un bon rétablissement", "ar": "عُد غدًا<br>لتسجيلك التالي!<br><br>💚 نتمنى لك<br>تعافيًا سلسًا", "hi": "कल फिर आएं<br>अपनी अगली जांच के लिए!<br><br>💚 आपकी सहज<br>रिकवरी की कामना"},
-    "cp_journal_h": {"en": "📝 Reflection Journal", "es": "📝 Diario de reflexión", "zh": "📝 反思日记", "fr": "📝 Journal de réflexion", "ar": "📝 يوميات التأمل", "hi": "📝 चिंतन जर्नल"},
+    "cp_journal_h": {"en": "Reflection Journal", "es": "Diario de reflexión", "zh": "反思日记", "fr": "Journal de réflexion", "ar": "يوميات التأمل", "hi": "चिंतन जर्नल"},
     "cp_journal_toggle": {"en": "📓 Click to write in your recovery journal", "es": "📓 Haz clic para escribir en tu diario de recuperación", "zh": "📓 点击以在你的康复日记中写下", "fr": "📓 Cliquez pour écrire dans votre journal de rétablissement", "ar": "📓 انقر للكتابة في يوميات تعافيك", "hi": "📓 अपनी रिकवरी जर्नल में लिखने के लिए क्लिक करें"},
-    "cp_photos_h": {"en": "📸 Photo Progress Tracker", "es": "📸 Seguimiento visual del progreso", "zh": "📸 照片进展记录", "fr": "📸 Suivi photo des progrès", "ar": "📸 متتبّع التقدّم بالصور", "hi": "📸 फ़ोटो प्रगति ट्रैकर"},
+    "cp_photos_h": {"en": "Photo Progress Tracker", "es": "Seguimiento visual del progreso", "zh": "照片进展记录", "fr": "Suivi photo des progrès", "ar": "متتبّع التقدّم بالصور", "hi": "फ़ोटो प्रगति ट्रैकर"},
     "cp_photos_toggle": {"en": "📸 Click to track your visual progress", "es": "📸 Haz clic para seguir tu progreso visual", "zh": "📸 点击以记录你的视觉进展", "fr": "📸 Cliquez pour suivre vos progrès en images", "ar": "📸 انقر لتتبّع تقدّمك بالصور", "hi": "📸 अपनी दृश्य प्रगति ट्रैक करने के लिए क्लिक करें"},
 }
 
