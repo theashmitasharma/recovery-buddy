@@ -88,9 +88,8 @@ st.markdown("""
         width: auto !important;
         padding: 0 !important;
     }
-    .st-key-bottomnav [data-testid="stColumn"]:not(:last-child) {
-        border-right: 1px solid #D8E3D8 !important;   /* divider between tabs */
-    }
+    /* No internal divider lines — one clean rectangle; the active green fill
+       is the only separation. */
     .st-key-bottomnav button {
         width: 100% !important;
         border: none !important;
@@ -4198,25 +4197,25 @@ def render_bottom_nav():
 
         with col1:
             btn_type = "primary" if active_nav == "welcome" else "secondary"
-            if st.button(f"🏠 {t('nav_home')}", key="nav_home", use_container_width=True, type=btn_type):
+            if st.button(t('nav_home'), key="nav_home", use_container_width=True, type=btn_type):
                 st.session_state.step = "welcome"
                 st.rerun()
 
         with col2:
             btn_type = "primary" if active_nav == "dashboard" else "secondary"
-            if st.button(f"📊 {t('nav_progress')}", key="nav_progress", use_container_width=True, type=btn_type):
+            if st.button(t('nav_progress'), key="nav_progress", use_container_width=True, type=btn_type):
                 st.session_state.step = "dashboard"
                 st.rerun()
 
         with col3:
             btn_type = "primary" if active_nav == "history" else "secondary"
-            if st.button(f"📜 {t('nav_history')}", key="nav_history", use_container_width=True, type=btn_type):
+            if st.button(t('nav_history'), key="nav_history", use_container_width=True, type=btn_type):
                 st.session_state.step = "history"
                 st.rerun()
 
         with col4:
             btn_type = "primary" if active_nav == "settings" else "secondary"
-            if st.button(f"☰ {t('nav_more')}", key="nav_settings", use_container_width=True, type=btn_type):
+            if st.button(t('nav_more'), key="nav_settings", use_container_width=True, type=btn_type):
                 st.session_state.step = "settings"
                 st.rerun()
 
