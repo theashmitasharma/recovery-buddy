@@ -474,6 +474,12 @@ TRANSLATIONS = {
     "cp_journal_toggle": {"en": "📓 Click to write in your recovery journal", "es": "📓 Haz clic para escribir en tu diario de recuperación", "zh": "📓 点击以在你的康复日记中写下", "fr": "📓 Cliquez pour écrire dans votre journal de rétablissement", "ar": "📓 انقر للكتابة في يوميات تعافيك", "hi": "📓 अपनी रिकवरी जर्नल में लिखने के लिए क्लिक करें"},
     "cp_photos_h": {"en": "Photo Progress Tracker", "es": "Seguimiento visual del progreso", "zh": "照片进展记录", "fr": "Suivi photo des progrès", "ar": "متتبّع التقدّم بالصور", "hi": "फ़ोटो प्रगति ट्रैकर"},
     "cp_photos_toggle": {"en": "📸 Click to track your visual progress", "es": "📸 Haz clic para seguir tu progreso visual", "zh": "📸 点击以记录你的视觉进展", "fr": "📸 Cliquez pour suivre vos progrès en images", "ar": "📸 انقر لتتبّع تقدّمك بالصور", "hi": "📸 अपनी दृश्य प्रगति ट्रैक करने के लिए क्लिक करें"},
+
+    # --- Surgeon's own instructions (credibility feature) ---
+    "ob_instructions": {"en": "Your surgeon's instructions (optional)", "es": "Instrucciones de tu cirujano (opcional)", "zh": "您外科医生的指示（可选）", "fr": "Les instructions de votre chirurgien (facultatif)", "ar": "تعليمات جرّاحك (اختياري)", "hi": "आपके सर्जन के निर्देश (वैकल्पिक)"},
+    "ob_instructions_ph": {"en": "e.g. No lifting over 10 lbs for 6 weeks; wear compression garment 23 hrs/day; sleep elevated...", "es": "p. ej. No levantar más de 5 kg durante 6 semanas; usar prenda de compresión 23 h/día; dormir elevado...", "zh": "例如：6 周内不要提起超过 10 磅的重物；每天穿戴加压衣物 23 小时；垫高睡觉……", "fr": "p. ex. Ne rien soulever de plus de 5 kg pendant 6 semaines ; porter le vêtement de compression 23 h/j ; dormir surélevé...", "ar": "مثال: لا ترفع أكثر من 5 كغ لمدة 6 أسابيع؛ ارتدِ ملابس الضغط 23 ساعة يوميًا؛ نم مع رفع الرأس...", "hi": "उदा. 6 हफ्ते तक 5 किलो से ज़्यादा न उठाएं; रोज़ 23 घंटे कम्प्रेशन गारमेंट पहनें; सिर ऊँचा करके सोएं..."},
+    "home_surgeon_instructions_h": {"en": "Your Surgeon's Instructions", "es": "Instrucciones de tu cirujano", "zh": "您外科医生的指示", "fr": "Instructions de votre chirurgien", "ar": "تعليمات جرّاحك", "hi": "आपके सर्जन के निर्देश"},
+    "home_warning_signs_btn": {"en": "⚠️ Warning signs — when to get help", "es": "⚠️ Señales de alarma: cuándo buscar ayuda", "zh": "⚠️ 警示信号——何时就医", "fr": "⚠️ Signes d'alerte — quand consulter", "ar": "⚠️ علامات تحذيرية — متى تطلب المساعدة", "hi": "⚠️ चेतावनी संकेत — मदद कब लें"},
 }
 
 
@@ -4557,6 +4563,7 @@ def build_recovery_report():
     procedure = PROCEDURES.get(proc_key, {}).get('name', proc_key) or '—'
     surgery_date = pd.get('surgery_date', '—')
     surgeon = pd.get('surgeon_name') or '—'
+    instructions = pd.get('surgeon_instructions', '').strip()
     day = st.session_state.user_data.get('day', pd.get('day', 0))
     entries = pd.get(name, {}).get('entries', [])
     meds = pd.get('medications', [])
@@ -4595,6 +4602,10 @@ def build_recovery_report():
         for q in questions
     ) or '<li>None</li>'
 
+    instr_html = ''
+    if instructions:
+        instr_html = "<h2>Surgeon's Instructions</h2><p>" + esc(instructions).replace(chr(10), '<br>') + "</p>"
+
     return f"""<!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>My Recovery Buddy - Report for {esc(name)}</title>
 <style>
@@ -4610,6 +4621,7 @@ th{{background:#F5F0E8;}} .muted{{color:#6B7B6B;font-size:0.9em;}}
 <strong>Procedure:</strong> {esc(procedure)}<br>
 <strong>Surgery date:</strong> {esc(surgery_date)} &nbsp; <strong>Recovery day:</strong> Day {esc(day)}<br>
 <strong>Surgeon:</strong> {esc(surgeon)}</p>
+{instr_html}
 <h2>Check-in History</h2>
 <table><tr><th>Day</th><th>Date</th><th>Pain</th><th>Mood</th></tr>{rows_checkins}</table>
 <h2>Medications</h2><ul>{meds_rows}</ul>
@@ -5153,19 +5165,22 @@ def show_about():
         st.write("💬 **Feedback:** feedback@recoverybuddy.app")
 
     with col_right:
-        st.subheader("Medical Sources")
-        st.write("Our information is compiled from board-certified medical sources:")
-        st.write("• American Society of Plastic Surgeons")
+        st.subheader("Content & Medical Sources")
+        st.write("Recovery guidance is compiled from board-certified medical sources:")
+        st.write("• American Society of Plastic Surgeons (ASPS)")
         st.write("• Mayo Clinic")
         st.write("• Cleveland Clinic")
-        st.write("• WebMD")
-        st.write("• RealSelf")
+        st.write("• WebMD · RealSelf")
 
         st.subheader("Privacy & Data")
-        st.info("🔒 **Your data stays on your device.** We do not collect, store, or share your personal information on external servers.")
+        st.success("🔒 **Nothing leaves your device.** Your name, check-ins, photos, and notes live only in your browser on your own phone — never uploaded to or stored on any server. We don't collect, store, or share your personal information.")
+        st.caption("Because no personal health information is sent to a server, the app is designed to avoid creating data-custody risk for you or your care team.")
+
+        st.subheader("For Your Care Team")
+        st.info("Patients can record their surgeon's own post-op instructions, track pain and symptoms, and generate a recovery summary to bring to follow-up visits — helping conversations with their surgeon, not replacing them.")
 
         st.subheader("Disclaimer")
-        st.warning("This app provides general information only and is NOT medical advice. Always consult your surgeon or healthcare provider.")
+        st.warning("This app provides general recovery information and support only and is NOT medical advice, diagnosis, or treatment. Always follow your surgeon's instructions and contact your surgeon or healthcare provider with any concerns.")
 
     st.divider()
 
@@ -5991,6 +6006,19 @@ def show_welcome():
             st.session_state.step = 'emergency_contacts'
             st.rerun()
 
+    # Your surgeon's own instructions, front and center (reinforces THEIR protocol)
+    _surg_instr = st.session_state.progress_data.get('surgeon_instructions', '').strip()
+    if _surg_instr:
+        _instr_html = _surg_instr.replace('\n', '<br>')
+        st.markdown(f"""
+        <div style="background: linear-gradient(135deg, #FFFFFF 0%, #F3F8F3 100%);
+                    border: 1px solid #CBDCCB; border-left: 4px solid #5A7A5A;
+                    border-radius: 12px; padding: 1rem 1.25rem; margin: 0.5rem 0;">
+            <p style="margin: 0 0 0.35rem 0; color: #3D4D3D; font-weight: 600;">{t("home_surgeon_instructions_h")}</p>
+            <p style="margin: 0; color: #3D4D3D; line-height: 1.6;">{_instr_html}</p>
+        </div>
+        """, unsafe_allow_html=True)
+
     st.divider()
 
     # Two column layout
@@ -6066,6 +6094,13 @@ def show_welcome():
             st.rerun()
 
     st.divider()
+
+    # Prominent, always-available access to the warning-signs triage.
+    st.markdown('<div class="danger-btn">', unsafe_allow_html=True)
+    if st.button(t("home_warning_signs_btn"), key="home_warning_signs", use_container_width=True):
+        st.session_state.step = 'symptom_checker'
+        st.rerun()
+    st.markdown('</div>', unsafe_allow_html=True)
 
     # Privacy and disclaimer
     st.info(t("home_privacy"))
@@ -6165,6 +6200,14 @@ def show_onboarding():
             t("ob_procedure"), proc_keys,
             index=default_proc_index, format_func=lambda k: PROCEDURES[k]['name']
         )
+        # Surgeon's own post-op instructions — so the app reinforces THEIR
+        # protocol, not just generic guidance. Stored on-device like everything else.
+        surgeon_instructions = st.text_area(
+            t("ob_instructions"),
+            value=pd.get('surgeon_instructions', ''),
+            placeholder=t("ob_instructions_ph"),
+            height=110,
+        )
         submitted = st.form_submit_button(
             t("ob_save") if editing else t("ob_start"),
             type="primary", use_container_width=True
@@ -6180,6 +6223,7 @@ def show_onboarding():
         pd['surgeon_name'] = surgeon.strip()
         pd['surgery_date'] = surgery_date.strftime('%Y-%m-%d')
         pd['procedure'] = procedure
+        pd['surgeon_instructions'] = surgeon_instructions.strip()
         pd['day'] = recovery_day
         pd['onboarded'] = True
         # Mirror surgeon into emergency contacts so the Emergency page is prefilled.
