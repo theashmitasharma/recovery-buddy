@@ -480,6 +480,7 @@ TRANSLATIONS = {
     "ob_instructions_ph": {"en": "e.g. No lifting over 10 lbs for 6 weeks; wear compression garment 23 hrs/day; sleep elevated...", "es": "p. ej. No levantar más de 5 kg durante 6 semanas; usar prenda de compresión 23 h/día; dormir elevado...", "zh": "例如：6 周内不要提起超过 10 磅的重物；每天穿戴加压衣物 23 小时；垫高睡觉……", "fr": "p. ex. Ne rien soulever de plus de 5 kg pendant 6 semaines ; porter le vêtement de compression 23 h/j ; dormir surélevé...", "ar": "مثال: لا ترفع أكثر من 5 كغ لمدة 6 أسابيع؛ ارتدِ ملابس الضغط 23 ساعة يوميًا؛ نم مع رفع الرأس...", "hi": "उदा. 6 हफ्ते तक 5 किलो से ज़्यादा न उठाएं; रोज़ 23 घंटे कम्प्रेशन गारमेंट पहनें; सिर ऊँचा करके सोएं..."},
     "home_surgeon_instructions_h": {"en": "Your Surgeon's Instructions", "es": "Instrucciones de tu cirujano", "zh": "您外科医生的指示", "fr": "Instructions de votre chirurgien", "ar": "تعليمات جرّاحك", "hi": "आपके सर्जन के निर्देश"},
     "home_warning_signs_btn": {"en": "⚠️ Warning signs — when to get help", "es": "⚠️ Señales de alarma: cuándo buscar ayuda", "zh": "⚠️ 警示信号——何时就医", "fr": "⚠️ Signes d'alerte — quand consulter", "ar": "⚠️ علامات تحذيرية — متى تطلب المساعدة", "hi": "⚠️ चेतावनी संकेत — मदद कब लें"},
+    "general_guidance_note": {"en": "These are general tips for your procedure — your surgeon's specific instructions always come first.", "es": "Estos son consejos generales para tu procedimiento; las instrucciones específicas de tu cirujano siempre tienen prioridad.", "zh": "这些是针对你手术的一般性建议——你外科医生的具体指示始终优先。", "fr": "Ce sont des conseils généraux pour votre intervention — les instructions spécifiques de votre chirurgien priment toujours.", "ar": "هذه نصائح عامة لإجرائك — تعليمات جرّاحك المحددة لها الأولوية دائمًا.", "hi": "ये आपकी प्रक्रिया के लिए सामान्य सुझाव हैं — आपके सर्जन के विशिष्ट निर्देश हमेशा प्राथमिकता रखते हैं।"},
 }
 
 
@@ -3185,8 +3186,8 @@ PROCEDURES = {
         "tips": {
             1: "Stay hunched - trying to stand straight too soon can stress your incisions. Walk like a question mark!",
             4: "You may be able to stand slightly straighter. Let your body guide you - don't force it.",
-            7: "You should be able to stand much straighter now. Gentle walks are your best friend!",
-            14: "Swelling can fluctuate for weeks. Compression garment is essential right now.",
+            7: "Many people can stand noticeably straighter around now. Gentle walks can help — if your surgeon agrees.",
+            14: "Swelling can fluctuate for weeks. Your surgeon may have you keep wearing a compression garment right now.",
         },
         "warning_signs": ["fever over 101°F", "severe pain not controlled by meds", "opening of incision", "foul smell from incision", "excessive drain output suddenly"],
     },
@@ -5995,6 +5996,7 @@ def show_welcome():
             if _eligible:
                 _tip_day = max(_eligible, key=lambda d: int(d))
                 st.success(f"{t('care_tip_label', day=_tip_day)}{_tips[_tip_day]}")
+                st.caption(t("general_guidance_note"))
         except (TypeError, ValueError):
             pass
 
@@ -6721,6 +6723,7 @@ def show_daily_tip():
         <p>{tip}</p>
     </div>
     """, unsafe_allow_html=True)
+    st.caption(t("general_guidance_note"))
 
     # Recovery essentials
     st.markdown(f"#### {t('dw_essentials')}")
